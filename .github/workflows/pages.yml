@@ -43,6 +43,10 @@ jobs:
         with:
           path: dist
 
+      # Artifact registration can lag briefly behind a completed upload.
+      - name: Allow Pages artifact registration
+        run: sleep 20
+
       - name: Publish KonoLab
         id: deployment
         uses: actions/deploy-pages@v4
