@@ -2,9 +2,8 @@
   "use strict";
 
   const ORCID = "0000-0001-7062-5450";
-  const OPENALEX_API = `https://api.openalex.org/works?filter=authorships.author.orcid:${ORCID}&per_page=100&sort=publication_date:desc`;
-  const CACHE_KEY = "konolab-openalex-publications-v2";
-  const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
+  // GitHub Actions fetches OpenAlex once daily. Visitors consume the same
+  // dated, reproducible JSON instead of each making their own API requests.
   const VALID_TYPES = new Set(["article", "review", "book-chapter", "preprint"]);
   const YEAR_OVERRIDES = new Map([
     // These two articles appeared online in 2024, but belong to 2025 journal volumes.
@@ -117,9 +116,12 @@
   if (!results || !searchInput || !yearSelect) return;
 
   let publications = [];
-  let sourceTimestamp = "2026-11-18";
+  let sourceTimestamp = "2026-11-26";
   let sourceKind = "snapshot";
   let snapshotRecords = [];
+  let annualCitations = [];
+  let currentTrend = "works";
+  let trendObserver;
 
   const language = () => document.documentElement.lang.startsWith("pt") ? "pt" : "en";
   const translation = (en, pt) => language() === "pt" ? pt : en;
@@ -161,14 +163,6 @@
       doi,
       citations: Math.max(0, Number(record.citations ?? record.cited_by_count) || 0)
     };
-  }
-
-  function validateOpenAlexAuthor(record) {
-    return Array.isArray(record.authorships) && record.authorships.some(authorship => {
-      const author = authorship.author || {};
-      return String(author.orcid || "").endsWith(ORCID) ||
-        (Array.isArray(author.observed_orcids) && author.observed_orcids.some(id => String(id).endsWith(ORCID)));
-    });
   }
 
   function uniqueSorted(records) {
@@ -280,8 +274,101 @@
     byId("home-pub-count").textContent = formatNumber(publications.length);
     setTranslatedText(byId("pub-updated"), `Last update: ${formatDate(sourceTimestamp)}`, `Última atualização: ${formatDate(sourceTimestamp)}`);
     setTranslatedText(byId("pub-sync-state"),
-      sourceKind === "live" ? "Synced with OpenAlex via ORCID" : "Verified catalog snapshot · live refresh pending",
-      sourceKind === "live" ? "Sincronizado com OpenAlex via ORCID" : "Catálogo salvo · consulta ao vivo pendente");
+      sourceKind === "daily" ? "OpenAlex · daily update via GitHub Actions" : "Verified bibliography · last available snapshot",
+      sourceKind === "daily" ? "OpenAlex · atualização diária pelo GitHub Actions" : "Bibliografia verificada · último catálogo disponível");
+  }
+
+  function renderTrend() {
+    const chart = byId("pub-trend-chart");
+    if (!chart) return;
+    const citations = currentTrend === "citations";
+    const now = new Date().getFullYear();
+    const years = citations
+      ? annualCitations.map(row => ({ year: row.year, value: row.citations }))
+      : (() => {
+          if (!publications.length) return [];
+          const counts = new Map();
+          publications.forEach(p => counts.set(p.year, (counts.get(p.year) || 0) + 1));
+          const earliest = Math.min(...publications.map(p => p.year));
+          const latest = Math.max(now, ...publications.map(p => p.year));
+          return Array.from({ length: latest - earliest + 1 }, (_, index) => ({
+            year: earliest + index, value: counts.get(earliest + index) || 0
+          }));
+        })();
+    const total = years.reduce((sum, point) => sum + point.value, 0);
+    const largest = Math.max(1, ...years.map(point => point.value));
+    const formatNumber = value => new Intl.NumberFormat(language() === "pt" ? "pt-BR" : "en-US").format(value);
+    const worksButton = byId("pub-trend-works");
+    const citationsButton = byId("pub-trend-citations");
+    worksButton.setAttribute("aria-pressed", String(!citations));
+    citationsButton.setAttribute("aria-pressed", String(citations));
+    chart.dataset.series = currentTrend;
+    chart.classList.remove("is-inview");
+    setTranslatedText(byId("pub-trend-caption"),
+      citations ? "Citations in the available period" : "Publications by year",
+      citations ? "Citações no período disponível" : "Publicações por ano");
+    byId("pub-trend-total").textContent = years.length ? formatNumber(total) : "—";
+    byId("pub-trend-range").textContent = years.length ? `${years[0].year} — ${years[years.length - 1].year}` : "";
+    const note = byId("pub-trend-note");
+    if (citations && !years.length) {
+      setTranslatedText(note,
+        "Annual citations will appear after the first successful daily OpenAlex synchronization.",
+        "As citações anuais aparecerão após a primeira sincronização diária bem-sucedida com o OpenAlex.");
+    } else if (citations) {
+      setTranslatedText(note,
+        "OpenAlex author profile: citations RECEIVED in each year (not papers published that year). Coverage starts in 2012. This series may cover works outside the curated bibliography and differs from Google Scholar.",
+        "Perfil do autor no OpenAlex: citações RECEBIDAS em cada ano (não artigos publicados naquele ano). Cobertura desde 2012. A série pode incluir trabalhos fora da bibliografia revisada e difere do Google Scholar.");
+    } else {
+      setTranslatedText(note,
+        "Counts from the curated DOI bibliography below, including reviewed journal-year corrections. Select a nonempty bar to filter the articles by that year.",
+        "Contagem da bibliografia de DOIs revisada abaixo, incluindo correções do ano dos periódicos. Selecione uma barra com artigos para filtrar a lista por ano.");
+    }
+    setTranslatedText(byId("pub-trend-date"),
+      `Source: OpenAlex · ${formatDate(sourceTimestamp)}`,
+      `Fonte: OpenAlex · ${formatDate(sourceTimestamp)}`);
+    const fragment = document.createDocumentFragment();
+    for (const [index, point] of years.entries()) {
+      const column = makeText("div", "pub-trend-column", "");
+      column.title = `${point.year} · ${formatNumber(point.value)}`;
+      const value = makeText("span", "pub-trend-value", point.value ? formatNumber(point.value) : "·");
+      const track = makeText("div", "pub-trend-track", "");
+      const bar = makeText("span", "pub-trend-bar", "");
+      bar.style.height = `${Math.max(1.5, point.value / largest * 100)}%`;
+      bar.style.setProperty("--bar-delay", `${Math.min(index * 33, 500)}ms`);
+      if (!citations && point.value) {
+        const button = makeText("button", "pub-trend-bar-button", "");
+        button.type = "button";
+        button.setAttribute("aria-label", translation(
+          `Show ${point.value} publication(s) from ${point.year}`,
+          `Ver ${point.value} publicação(ões) de ${point.year}`));
+        button.title = `${point.year} · ${point.value}`;
+        button.append(bar);
+        button.addEventListener("click", () => {
+          yearSelect.value = String(point.year);
+          renderResults();
+          byId("pub-results").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        track.append(button);
+      } else {
+        track.append(bar);
+      }
+      const year = makeText("span", "pub-trend-year", String(point.year).slice(-2));
+      year.title = String(point.year);
+      column.append(value, track, year);
+      fragment.append(column);
+    }
+    chart.replaceChildren(fragment);
+    chart.setAttribute("aria-label", translation(
+      `${citations ? "Citations received" : "Publications"} by year: ${years.map(p => `${p.year}: ${p.value}`).join(", ")}`,
+      `${citations ? "Citações recebidas" : "Publicações"} por ano: ${years.map(p => `${p.year}: ${p.value}`).join(", ")}`));
+    if (!trendObserver && "IntersectionObserver" in window) {
+      trendObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add("is-inview"); });
+      }, { threshold: 0.1 });
+      trendObserver.observe(chart);
+    } else if (!trendObserver || (!chart.closest(".page")?.hidden && chart.getBoundingClientRect().top < window.innerHeight)) {
+      requestAnimationFrame(() => chart.classList.add("is-inview"));
+    }
   }
 
   function loadRecords(records, timestamp, kind) {
@@ -293,6 +380,7 @@
     updateYearOptions();
     updateMetrics();
     renderResults();
+    renderTrend();
   }
 
   async function init() {
@@ -307,32 +395,22 @@
       setTranslatedText(byId("pub-sync-state"), "Publication snapshot unavailable", "Catálogo inicial indisponível");
     }
 
-    try {
-      const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
-      if (cached && Array.isArray(cached.records) && Date.now() - cached.savedAt < CACHE_TTL_MS) {
-        loadRecords([...cached.records, ...snapshotRecords], cached.timestamp, "live");
-        return;
-      }
-    } catch (_) { /* Browsers may disable local storage. */ }
-
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 16000);
     try {
-      const response = await fetch(OPENALEX_API, { signal: controller.signal, headers: { Accept: "application/json" } });
-      if (!response.ok) throw new Error(`OpenAlex status ${response.status}`);
+      const response = await fetch("./openalex-daily.json", { signal: controller.signal, cache: "no-cache" });
+      if (!response.ok) throw new Error(`Daily data status ${response.status}`);
       const payload = await response.json();
-      if (!Array.isArray(payload.results)) throw new Error("Invalid OpenAlex response");
-      const records = payload.results.filter(validateOpenAlexAuthor).filter(p => VALID_TYPES.has(p.type) && safeDoiLink(p.doi));
-      if (records.length < 10) throw new Error("Suspiciously incomplete OpenAlex response");
-      const timestamp = new Date().toISOString();
-      // Preserve newly verified papers that may not yet be indexed by OpenAlex.
-      // Live records come first, so their citation counts take precedence.
-      loadRecords([...records, ...snapshotRecords], timestamp, "live");
-      try { localStorage.setItem(CACHE_KEY, JSON.stringify({ records, timestamp, savedAt: Date.now() })); } catch (_) { /* Ignore cache errors. */ }
+      if (payload.orcid !== ORCID || !Array.isArray(payload.records) || payload.records.length < 10 ||
+          !Array.isArray(payload.annual_citations) || !payload.annual_citations.length || !payload.fetched_at) {
+        throw new Error("Invalid daily OpenAlex bundle");
+      }
+      annualCitations = payload.annual_citations.filter(row => Number.isInteger(row.year) &&
+        Number.isInteger(row.citations) && row.citations >= 0).sort((a, b) => a.year - b.year);
+      // The manually verified snapshot fills gaps not yet indexed by OpenAlex.
+      loadRecords([...payload.records, ...snapshotRecords], payload.fetched_at, "daily");
     } catch (_) {
-      setTranslatedText(byId("pub-sync-state"),
-        "Using the verified catalog snapshot · OpenAlex temporarily unavailable",
-        "Exibindo catálogo salvo · consulta ao OpenAlex indisponível no momento");
+      // Deliberately retain the dated, reviewed snapshot without inventing numbers.
     } finally {
       clearTimeout(timeout);
     }
@@ -340,11 +418,14 @@
 
   searchInput.addEventListener("input", renderResults);
   yearSelect.addEventListener("change", renderResults);
+  byId("pub-trend-works")?.addEventListener("click", () => { currentTrend = "works"; renderTrend(); });
+  byId("pub-trend-citations")?.addEventListener("click", () => { currentTrend = "citations"; renderTrend(); });
   window.addEventListener("konolab:language", () => {
     searchInput.placeholder = translation(searchInput.dataset.placeholderEn, searchInput.dataset.placeholderPt);
     updateYearOptions();
     updateMetrics();
     renderResults();
+    renderTrend();
   });
   searchInput.placeholder = translation(searchInput.dataset.placeholderEn, searchInput.dataset.placeholderPt);
   init();

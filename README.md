@@ -10,14 +10,28 @@ research directions. The static files live in `dist/`.
 ## Publishing
 
 The workflow `.github/workflows/pages.yml` deploys `dist/` on each push to
-`main`. In the repository's **Settings → Pages**, set **Build and deployment →
-Source** to **GitHub Actions**. The repository should be public if GitHub Pages
-on the current GitHub plan requires public repositories.
+`main` **and every morning at 06:17 in Matão (09:17 UTC)**. In the repository's
+**Settings → Pages**, set **Build and deployment → Source** to **GitHub Actions**.
+GitHub Actions scheduled runs can occasionally be delayed or skipped.
 
-No build step or API secret is necessary. `dist/publications.js` queries public
-OpenAlex endpoints in the visitor's browser and uses
-`dist/publications-snapshot.json` as a fallback. Its bibliography should be
-reviewed for scientific accuracy independently of the hosting platform.
+Before each deployment, `scripts/update_openalex.py` fetches Filipe's OpenAlex
+author profile and DOI-bearing works matched by ORCID `0000-0001-7062-5450`.
+It produces `dist/openalex-daily.json` inside the deployed Pages artifact.
+Neither an API key nor any Python dependencies are required at this scale.
+If the fetch fails, the workflow fails instead of silently publishing a
+fabricated or incomplete refresh; the previously deployed site remains online.
+
+The public `dist/publications.js` uses the daily data first and merges it with
+the editorially reviewed `dist/publications-snapshot.json` for papers not yet
+indexed by OpenAlex. The list only includes Filipe's ORCID-matched works.
+DOI/year corrections, duplicate suppression and research-line tags are preserved
+in `publications.js` across updates.
+
+The animated annual production chart counts records in the curated website
+bibliography. The citation chart uses the author's OpenAlex `counts_by_year`
+(citations received per calendar year, coverage starting in 2012), which may
+include additional works and will **not** equal Google Scholar figures. The
+Google Scholar indicators remain a dated, researcher-provided snapshot.
 
 ## Planned institutional domain
 

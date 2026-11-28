@@ -3,6 +3,9 @@ name: Deploy KonoLab to GitHub Pages
 on:
   push:
     branches: [main]
+  # 06:17 in Matão (America/Sao_Paulo), every day.
+  schedule:
+    - cron: '17 9 * * *'
   workflow_dispatch:
 
 permissions:
@@ -24,9 +27,14 @@ jobs:
       - name: Check out website
         uses: actions/checkout@v6
 
+      - name: Refresh publications and annual citations from OpenAlex
+        run: python3 scripts/update_openalex.py
+
       - name: Validate KonoLab static files
         run: |
           test -s dist/index.html
+          test -s dist/openalex-daily.json
+          python3 -m unittest discover -s scripts -p 'test_*.py'
           for file in dist/*.js; do node --check "$file"; done
           for file in redox-visuals active-endonuclease active-bod-qmmm multiscale-advanced-materials multiscale-methods electrodes-cases; do
             test -s "dist/$file.html"

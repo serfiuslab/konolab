@@ -9,10 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?rev=research-mobile-32" />
+  <link rel="stylesheet" href="./styles.css?rev=openalex-daily-1" />
   <script defer src="./app.js"></script>
   <script defer src="./research-navigator.js?rev=research-mobile-32"></script>
-  <script defer src="./publications.js"></script>
+  <script defer src="./publications.js?rev=openalex-daily-1"></script>
   <script defer src="./redox-embed.js"></script>
   <script defer src="./active-sites-embed.js"></script>
   <script defer src="./multiscale-embed.js"></script>
@@ -559,6 +559,25 @@
           <div class="scholar-table-wrap"><table class="scholar-metrics-table"><thead><tr><th scope="col" data-en="Metric" data-pt="Indicador">Metric</th><th scope="col" data-en="All years" data-pt="Todos os anos">All years</th><th scope="col" data-en="Since 2021" data-pt="Desde 2021">Since 2021</th></tr></thead><tbody><tr><th scope="row" data-en="Citations" data-pt="Citações">Citations</th><td>740</td><td>573</td></tr><tr><th scope="row">h-index</th><td>17</td><td>16</td></tr><tr><th scope="row">i10-index</th><td>25</td><td>22</td></tr></tbody></table></div>
           <div class="scholar-bottom"><small data-en="Last update: 18 Nov 2026 · researcher-provided snapshot" data-pt="Última atualização: 18/11/2026 · valores informados pelo pesquisador">Last update: 18 Nov 2026 · researcher-provided snapshot</small><a href="https://scholar.google.com/citations?user=gV2Pnn0AAAAJ&amp;hl=pt-BR" class="scholar-link" target="_blank" rel="noopener noreferrer"><span data-en="Check live profile" data-pt="Consultar perfil atual">Check live profile</span><span aria-hidden="true">↗</span></a></div>
         </div>
+        <section class="pub-trends" aria-labelledby="pub-trends-title">
+          <div class="pub-trends-heading">
+            <div><span class="section-marker"><span class="square green"></span> <span data-en="SCIENTIFIC TRAJECTORY / OPENALEX" data-pt="TRAJETÓRIA CIENTÍFICA / OPENALEX">SCIENTIFIC TRAJECTORY / OPENALEX</span></span>
+              <h2 id="pub-trends-title" data-en="Science, year by year." data-pt="Ciência, ano a ano.">Science, year by year.</h2>
+              <p data-en="Explore our annual production and the evolution of citations to Filipe's research." data-pt="Explore nossa produção anual e a evolução das citações recebidas pelas pesquisas de Filipe.">Explore our annual production and the evolution of citations to Filipe's research.</p>
+            </div>
+            <div class="pub-trend-tabs" role="group" aria-label="Bibliometric series">
+              <button type="button" id="pub-trend-works" aria-pressed="true" data-en="Publications" data-pt="Publicações">Publications</button>
+              <button type="button" id="pub-trend-citations" aria-pressed="false" data-en="Citations received" data-pt="Citações recebidas">Citations received</button>
+            </div>
+          </div>
+          <div class="pub-trend-panel">
+            <div class="pub-trend-topline"><div><span id="pub-trend-caption" data-en="Publications by year" data-pt="Publicações por ano">Publications by year</span><strong id="pub-trend-total" aria-live="polite">—</strong></div><span id="pub-trend-range"></span></div>
+            <div class="pub-trend-scroll" id="pub-trend-scroll" role="region" tabindex="0" aria-label="Annual publication and citation chart">
+              <div class="pub-trend-chart" id="pub-trend-chart" role="group" aria-label="Annual bibliometric chart"></div>
+            </div>
+            <div class="pub-trend-bottom"><p id="pub-trend-note" aria-live="polite"></p><span id="pub-trend-date"></span></div>
+          </div>
+        </section>
         <div class="pub-section-title"><div><span class="section-marker"><span class="square yellow"></span> <span data-en="BIBLIOGRAPHY" data-pt="BIBLIOGRAFIA">BIBLIOGRAPHY</span></span><h2 data-en="The publication archive." data-pt="Nosso acervo científico.">The publication archive.</h2></div><span class="pub-record-summary" id="pub-record-summary">ORCID / OPENALEX</span></div>
         <div class="pub-toolbar"><label for="pub-search" class="sr-only" data-en="Search publications" data-pt="Pesquisar publicações">Search publications</label><input id="pub-search" type="search" autocomplete="off" placeholder="Search title, journal or DOI" data-placeholder-en="Search title, journal or DOI" data-placeholder-pt="Busque por título, periódico ou DOI"/><label for="pub-year" class="sr-only" data-en="Filter by year" data-pt="Filtrar por ano">Filter by year</label><select id="pub-year"><option value="all" data-en="All years" data-pt="Todos os anos">All years</option></select></div>
         <div class="pub-feed-meta"><span id="pub-sync-state" aria-live="polite" data-en="Loading publication metadata…" data-pt="Carregando metadados de publicações…">Loading publication metadata…</span><span id="pub-updated" data-en="Catalog snapshot: 18 Nov 2026" data-pt="Catálogo inicial: 18/11/2026">Catalog snapshot: 18 Nov 2026</span></div>

@@ -678,3 +678,37 @@
 @media(prefers-reduced-motion:reduce){.research-axis-card{transition:none}.research-axis-card:hover{transform:none}}
 @media(max-width:850px){.founder-teaser{grid-template-columns:170px 1fr;gap:32px}.founder-teaser-mark{height:220px;font-size:140px}.founder-endcap{align-items:flex-start;flex-direction:column}}
 @media(max-width:580px){.founder-teaser{grid-template-columns:1fr;gap:25px;padding:48px 0 66px}.founder-teaser-mark{height:125px;font-size:104px}.founder-teaser-copy h2{font-size:45px}.founder-teaser-copy p{font-size:16px}.founder-profile-hero{padding-bottom:45px}.bio-memory{padding:17px}.founder-endcap{padding-bottom:80px}}
+
+/* Daily OpenAlex — paired annual series, one calm visualization at a time. */
+.pub-trends{margin:0 0 95px;padding:0;border:1px solid #353b40;background:linear-gradient(145deg,#171a1f,#111317 75%)}
+.pub-trends-heading{padding:35px 37px 29px;display:flex;align-items:end;justify-content:space-between;gap:26px;border-bottom:1px solid #343940}
+.pub-trends-heading h2{font:400 clamp(40px,4.4vw,62px)/1.08 "Instrument Serif",Georgia,serif;letter-spacing:-.025em;margin:17px 0 15px;color:#f5f1e8}
+.pub-trends-heading p{font-size:16px;line-height:1.6;color:#aeb5bc;max-width:580px;margin:0}
+.pub-trend-tabs{display:flex;flex-wrap:wrap;gap:7px;flex-shrink:0}
+.pub-trend-tabs button{font:500 13px/1.4 "DM Sans",sans-serif;cursor:pointer;border:1px solid #4a4e55;background:#21252b;color:#c4c8ce;padding:12px 17px;transition:background .2s,border-color .2s,color .2s}
+.pub-trend-tabs button[aria-pressed="true"]{background:#f4c93b;color:#131313;border-color:#f4c93b}
+.pub-trend-tabs button:focus-visible,.pub-trend-scroll:focus-visible,.pub-trend-bar-button:focus-visible{outline:2px solid #ffe07a;outline-offset:3px}
+.pub-trend-panel{padding:31px 37px 28px}
+.pub-trend-topline{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:24px;color:#bdc4cd;font:12px "DM Mono",monospace}
+.pub-trend-topline>div{display:flex;align-items:baseline;gap:17px;flex-wrap:wrap}
+.pub-trend-topline strong{font:400 50px/1 "Instrument Serif",serif;color:var(--yellow)}
+.pub-trend-scroll{width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#6b6660 #24272b}
+.pub-trend-chart{min-width:100%;height:248px;display:flex;align-items:stretch;justify-content:space-between;gap:8px;padding:12px 0 0;border-bottom:1px solid #464c50}
+.pub-trend-column{flex:1 0 28px;max-width:72px;min-width:28px;display:flex;flex-direction:column;justify-content:end;align-items:stretch;gap:0}
+.pub-trend-value{font:12px/1.4 "DM Mono",monospace;color:#e4d6b4;text-align:center;margin-bottom:8px;min-height:17px}
+.pub-trend-track{height:170px;display:flex;align-items:end;border-bottom:1px solid #484e53;position:relative}
+.pub-trend-track::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:#343a40}
+.pub-trend-bar{display:block;width:100%;min-height:2px;transform-origin:bottom;transform:scaleY(0);background:linear-gradient(0deg,#be9230,#f8cb41);border-radius:3px 3px 0 0;box-shadow:0 0 22px rgba(248,201,40,.07)}
+.pub-trend-chart[data-series="citations"] .pub-trend-bar{background:linear-gradient(0deg,#327968,#54d3b2);box-shadow:0 0 23px rgba(83,197,167,.12)}
+.pub-trend-chart.is-inview .pub-trend-bar{animation:pub-rise 750ms cubic-bezier(.2,.7,.15,1) both;animation-delay:var(--bar-delay)}
+@keyframes pub-rise{from{transform:scaleY(0);opacity:.45}to{transform:scaleY(1);opacity:1}}
+.pub-trend-year{font:12px/1.4 "DM Mono",monospace;text-align:center;color:#b8bfc6;padding-top:13px;white-space:nowrap}
+.pub-trend-bar-button{padding:0;border:0;background:transparent;color:inherit;cursor:pointer;display:flex;width:100%;height:100%;align-items:end}
+.pub-trend-bar-button .pub-trend-bar{transition:filter .2s}
+.pub-trend-bar-button:hover .pub-trend-bar{filter:brightness(1.3)}
+.pub-trend-bottom{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap;margin-top:24px}
+.pub-trend-bottom p{font-size:13px;color:#acb5bd;line-height:1.6;margin:0;max-width:780px}
+.pub-trend-bottom>span{font:11px/1.7 "DM Mono",monospace;color:#d5c18c;white-space:nowrap}
+@media(max-width:980px){.pub-trends-heading{align-items:start;flex-direction:column}.pub-trend-tabs{width:100%}}
+@media(max-width:650px){.pub-trends{margin-bottom:70px}.pub-trends-heading{padding:27px 19px 25px;gap:21px}.pub-trends-heading h2{font-size:46px}.pub-trends-heading p{font-size:15px}.pub-trend-tabs button{flex:1;padding:11px 9px;font-size:12px}.pub-trend-panel{padding:23px 18px 22px}.pub-trend-chart{min-width:630px}.pub-trend-scroll{margin-right:-10px}.pub-trend-topline strong{font-size:43px}.pub-trend-bottom>span{white-space:normal}}
+@media(prefers-reduced-motion:reduce){.pub-trend-bar,.pub-trend-chart.is-inview .pub-trend-bar{animation:none;transform:scaleY(1);transition:none}}
