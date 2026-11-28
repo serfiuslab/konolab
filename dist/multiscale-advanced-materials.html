@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="KonoLab — protótipo científico interativo sobre INP–BOD, predição estrutural, hidropatia e validação experimental.">
+  <title>KonoLab · Advanced Materials | Modelagem multiescala e inteligência artificial</title>
+  <style>
+    :root {
+      --bg:#070d0d;--surface:#101a19;--surface2:#13221f;--line:#294038;
+      --text:#eaf4ef;--muted:#a7b8ad;--soft:#789184;--green:#99de86;
+      --green2:#62c7a3;--yellow:#f4ca65;--purple:#b79ce8;--blue:#78bce1;
+      --red:#df888a;--serif:Georgia,Cambria,"Times New Roman",serif;
+      --sans:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;min-width:320px;background:radial-gradient(ellipse 850px 510px at 72% 4%,#13352b 0%,transparent 63%),radial-gradient(ellipse 600px 330px at 9% 66%,#14241b 0%,transparent 70%),var(--bg);color:var(--text);font-family:var(--sans);line-height:1.55}
+    body:before{content:"";pointer-events:none;position:fixed;inset:0;opacity:.17;background-image:linear-gradient(#a3d9a40a 1px,transparent 1px),linear-gradient(90deg,#a3d9a40a 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent)}
+    button,a{ -webkit-tap-highlight-color:transparent}
+    a{color:var(--green)}
+    a:hover{text-decoration-color:var(--yellow)}
+    button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--yellow);outline-offset:4px}
+    button{font:inherit;cursor:pointer}
+    .frame{max-width:1560px;padding:0 clamp(18px,4vw,70px);margin:0 auto;position:relative}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid #38504483;padding:19px 0}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
+    .brand-icon{width:43px;height:43px;flex:none}
+    .brand-name{font-size:19px;font-weight:850;letter-spacing:.025em;line-height:1.1}
+    .brand-name .lab{color:var(--yellow)}
+    .brand-sub{font-size:10px;letter-spacing:.12em;color:var(--soft);font-weight:750;margin-top:4px}
+    .top-right{display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:flex-end}
+    .top-label{color:var(--muted);font-size:11px;letter-spacing:.17em;font-weight:800}
+    .language{border:1px solid var(--line);border-radius:50px;padding:3px;display:flex;gap:3px;background:#0b1412}
+    .language button{padding:7px 13px;border:0;background:transparent;color:#829b8e;border-radius:28px;font-size:12px;font-weight:800;transition:background .2s,color .2s}
+    .language button[aria-pressed="true"]{background:var(--green);color:#082017}
+    .hero{padding:55px 0 28px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(235px,.55fr);gap:24px;align-items:end}
+    .eyebrow{display:flex;align-items:center;gap:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--green);font-size:11px;font-weight:900}
+    .eyebrow:before{content:"";width:25px;height:2px;background:var(--green);box-shadow:0 0 14px #8bdd7a88}
+    h1{font-family:var(--serif);font-weight:500;max-width:900px;font-size:clamp(34px,4.4vw,67px);line-height:1.09;letter-spacing:-.045em;margin:18px 0 18px}
+    h1 em{font-style:normal;color:var(--green)}
+    .hero-description{max-width:820px;color:#b7c6bd;font-size:clamp(14px,1.22vw,17px);line-height:1.78;margin:0}
+    .hero-side{padding:22px 24px 20px;border:1px solid #426452;background:linear-gradient(140deg,#162d25c9,#101b18c7);border-radius:18px;box-shadow:inset 0 1px 0 #cce7d21a}
+    .hero-side .rule{height:1px;background:linear-gradient(90deg,var(--green),transparent);margin:15px 0}
+    .hero-side strong{display:block;color:var(--text);font-size:15px;line-height:1.45}
+    .hero-side p{font-size:12px;color:var(--muted);margin:9px 0 0;line-height:1.6}
+    .chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:23px}
+    .chip{font-size:10px;letter-spacing:.12em;font-weight:800;border:1px solid #395b49;color:#a1dcb7;background:#15251e;padding:7px 11px;border-radius:30px}
+    .chip.yellow{color:var(--yellow);border-color:#716035;background:#242014}
+    .chip.purple{color:var(--purple);border-color:#50436b;background:#211e2b}
+    .workshop{margin:24px 0 0;border:1px solid #395847;border-radius:22px;background:linear-gradient(110deg,#101b18,#0a1311 46%,#0e1b17);box-shadow:0 25px 70px #0006,0 1px 0 #cbe8c31c inset;overflow:hidden}
+    .workshop-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 24px;border-bottom:1px solid #304739;background:#14221c8f;color:#a7c3b2;font-size:11px;letter-spacing:.11em;font-weight:800}
+    .workshop-head .live{display:flex;align-items:center;gap:8px}
+    .live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+    .workshop-head .draft{color:#d8c58b}
+    .workshop-body{display:grid;grid-template-columns:206px minmax(0,1fr) 310px;min-height:550px}
+    .chapters{border-right:1px solid #284037;padding:24px 13px 20px 17px;display:flex;flex-direction:column}
+    .sidebar-label{font-size:10px;font-weight:850;letter-spacing:.18em;text-transform:uppercase;color:#87b39a;padding:0 9px 16px}
+    .steps{display:grid;gap:7px}
+    .step{display:flex;align-items:flex-start;gap:10px;text-align:left;border:1px solid transparent;border-radius:12px;background:transparent;color:#91a99b;padding:11px 9px;min-height:58px;transition:.2s}
+    .step:hover{background:#1b3025;color:var(--text)}
+    .step[aria-current="step"]{color:#f2f8ec;border-color:#477459;background:#244230}
+    .step-number{font-size:10px;letter-spacing:.08em;font-weight:800;padding-top:4px;color:var(--green);opacity:.8;flex:0 0 23px}
+    .step-name{font-size:12px;line-height:1.35;font-weight:720}
+    .chapters-bottom{margin-top:auto;padding:19px 9px 0;border-top:1px solid #253a30;color:var(--soft);font-size:11px;line-height:1.7}
+    .chapters-bottom svg{vertical-align:middle;margin-right:5px}
+    .art-area{display:flex;flex-direction:column;min-width:0;border-right:1px solid #284037}
+    .art-meta{padding:21px 22px 10px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+    .art-title{font-size:11px;letter-spacing:.19em;color:var(--green);font-weight:850;text-transform:uppercase}
+    .art-count{font-size:11px;color:#829f8a;font-variant-numeric:tabular-nums}
+    .artboard{min-height:392px;position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden}
+    .artboard:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 56% 48% at 50% 45%,#204e3973,transparent 83%);z-index:-1}
+    .artboard:after{content:"";position:absolute;inset:0;opacity:.24;pointer-events:none;background-image:radial-gradient(#a5c1b433 .7px,transparent .7px);background-size:17px 17px;z-index:-1}
+    .scene{display:none;align-items:center;justify-content:center;width:100%;height:100%;padding:1px 10px}
+    .scene.is-active{display:flex;animation:sceneEnter .48s ease both}
+    .scene svg{width:100%;max-width:850px;height:auto;max-height:410px;overflow:visible;font-family:var(--sans)}
+    .svg-small{fill:#a5c5ad;font-size:12px;letter-spacing:.06em;font-weight:700}
+    .svg-micro{fill:#7eaa90;font-size:10px;letter-spacing:.09em;font-weight:700}
+    .svg-head{fill:#e7f4e8;font-size:17px;font-weight:800}
+    .svg-muted{fill:#a1bca9;font-size:11px}
+    .svg-tag{fill:#11221b;stroke:#3a7654;stroke-width:1.2}
+    .svg-line{fill:none;stroke:#658c78;stroke-width:1.5}
+    .figure-caption{padding:7px 22px 19px;font-size:11px;color:#799684;line-height:1.7;border-top:1px solid #23372e;min-height:64px}
+    .details{padding:24px 24px 21px;display:flex;flex-direction:column;gap:14px;min-width:0}
+    .detail-overline{font-size:10px;letter-spacing:.2em;color:var(--green);text-transform:uppercase;font-weight:900}
+    .details h2{font-family:var(--serif);font-size:28px;line-height:1.18;letter-spacing:-.03em;margin:0;font-weight:500}
+    .details p{margin:0;font-size:13px;color:#b2c5ba;line-height:1.75}
+    .mode-label{font-size:10px;letter-spacing:.16em;color:#8daf97;text-transform:uppercase;font-weight:800;padding-top:7px}
+    .modes{display:flex;flex-wrap:wrap;gap:7px}
+    .mode{border-radius:8px;padding:8px 10px;font-size:11px;border:1px solid #355240;color:#b7cfbd;background:#15231a;font-weight:750;transition:.2s}
+    .mode:hover{border-color:var(--green)}
+    .mode[aria-pressed="true"]{background:var(--green);color:#102719;border-color:var(--green)}
+    .mode-description{border-left:2px solid var(--green);padding:8px 0 8px 12px;color:#d7e6d8!important;background:linear-gradient(90deg,#18332677,transparent)}
+    .takeaway,.boundary{padding:12px 13px;border-radius:10px;font-size:11.5px;line-height:1.65}
+    .takeaway{background:#1b3827;border:1px solid #345d3e;color:#d9ecd7}
+    .takeaway strong{color:var(--green);display:block;text-transform:uppercase;letter-spacing:.12em;font-size:10px;margin-bottom:5px}
+    .boundary{background:#231e19;border:1px solid #554633;color:#d5c8b0}
+    .boundary strong{color:var(--yellow);display:block;text-transform:uppercase;letter-spacing:.12em;font-size:10px;margin-bottom:5px}
+    .detail-controls{margin-top:auto;padding-top:10px;border-top:1px solid #2c4436;display:flex;gap:9px}
+    .navbutton{border-radius:10px;background:transparent;border:1px solid #3c5945;color:#d5e3d7;padding:10px 12px;font-weight:750;font-size:12px;flex:1}
+    .navbutton.next{background:var(--green);color:#0b2618;border-color:var(--green)}
+    .navbutton:disabled{opacity:.35;cursor:default}
+    .under{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0 50px}
+    .under-card{border:1px solid #334e3d;padding:21px 24px;border-radius:15px;background:#101b17b8}
+    .under-card h3{font-size:13px;letter-spacing:.13em;text-transform:uppercase;color:var(--yellow);margin:0 0 8px}
+    .under-card p{font-size:12px;color:#adc2b2;line-height:1.75;margin:0}
+    .glossary{border-top:1px solid #31493a;padding-top:22px;margin-top:16px}
+    .glossary h3{font-family:var(--serif);font-weight:500;font-size:28px;margin:0 0 15px}
+    .term-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+    .term{background:#101e17;border:1px solid #2d4a36;border-radius:11px;overflow:hidden}
+    .term summary{cursor:pointer;list-style:none;padding:13px 15px;color:var(--green);font-size:12px;font-weight:850}
+    .term summary::-webkit-details-marker{display:none}
+    .term summary:after{content:"+";float:right;color:var(--yellow)}
+    .term[open] summary:after{content:"−"}
+    .term p{margin:0;padding:0 15px 15px;color:#b1c7b4;font-size:11px;line-height:1.7}
+    footer{border-top:1px solid #31493a;padding:22px 0 36px;margin-top:35px;display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap}
+    footer p{font-size:11px;color:#839f8b;line-height:1.75;margin:0;max-width:830px}
+    footer a{font-size:11px;color:var(--yellow)}
+    .shadow-ring{fill:none;stroke:#9adb9a44;stroke-width:1;stroke-dasharray:4 9}
+    .glow-point{filter:drop-shadow(0 0 7px #8ddcb88c)}
+    .cell-shape{fill:#143e31;stroke:#75dba4;stroke-width:3}
+    .membrane-top{stroke:#84d5a1;stroke-width:6;stroke-linecap:round}
+    .membrane-under{stroke:#4ba17d;stroke-width:5;stroke-linecap:round}
+    .lipid{stroke:#4ba17d;stroke-width:2}
+    .protein{fill:#295d53;stroke:#84c9b5;stroke-width:2;filter:drop-shadow(0 0 12px #336f5766)}
+    .protein-internal{fill:none;stroke:#7cbdab;stroke-width:3;opacity:.45}
+    .inp{stroke:#f0c66a;stroke-width:7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .inp-core{stroke:#f5d996;stroke-width:2;fill:none;stroke-linecap:round}
+    .copper{fill:#e8b978;stroke:#ffedbc;stroke-width:2;filter:drop-shadow(0 0 8px #ffbc6d8a)}
+    .callout{fill:#0d1b15;stroke:#48785b;stroke-width:1}
+    .focus{transition:opacity .3s,filter .3s,transform .3s;transform-box:fill-box;transform-origin:center}
+    .artboard[data-mode="cell"] .layer-membrane,.artboard[data-mode="cell"] .layer-site{opacity:.36}
+    .artboard[data-mode="membrane"] .layer-cell,.artboard[data-mode="membrane"] .layer-site{opacity:.32}
+    .artboard[data-mode="site"] .layer-cell,.artboard[data-mode="site"] .layer-membrane{opacity:.28}
+    .artboard[data-mode="membrane"] .layer-membrane,.artboard[data-mode="site"] .layer-site{filter:drop-shadow(0 0 10px #97eea68f)}
+    .artboard[data-mode="anchor"] .f-inp,.artboard[data-mode="enzyme"] .f-anchor,.artboard[data-mode="membrane-anchor"] .f-enzyme{opacity:.42}
+    .artboard[data-mode="anchor"] .f-anchor,.artboard[data-mode="enzyme"] .f-enzyme,.artboard[data-mode="membrane-anchor"] .f-inp{filter:drop-shadow(0 0 10px #f4d774af)}
+    .artboard[data-mode="sequence"] .f-fold,.artboard[data-mode="fold"] .f-sequence{opacity:.25}
+    .artboard[data-mode="limits"] .f-fold,.artboard[data-mode="limits"] .f-sequence{opacity:.6}
+    .artboard[data-mode="limits"] .f-warning{filter:drop-shadow(0 0 8px #f4ca65ad)}
+    .artboard[data-mode="hydrophilic"] .water-field{opacity:1}
+    .artboard[data-mode="hydrophobic"] .water-field{opacity:.25}
+    .artboard[data-mode="hydrophobic"] .hydro-positive{filter:drop-shadow(0 0 7px #f4ca65a8)}
+    .artboard[data-mode="hydrophilic"] .hydro-negative{filter:drop-shadow(0 0 7px #91d6e0a8)}
+    .artboard[data-mode="hypothesis"] .hypothesis-mark{filter:drop-shadow(0 0 9px #9bd1b5)}
+    .artboard[data-mode="geometry"] .f-transfer{opacity:.16}
+    .artboard[data-mode="transfer"] .f-transfer{opacity:1;filter:drop-shadow(0 0 9px #b5dba48f)}
+    .artboard[data-mode="unknown"] .f-unknown{filter:drop-shadow(0 0 8px #f4ca65b8)}
+    .artboard[data-mode="geometry"] .f-unknown,.artboard[data-mode="transfer"] .f-unknown{opacity:.3}
+    .experimental-block{transition:opacity .25s,filter .25s}
+    .artboard[data-mode="question"] .exp1,.artboard[data-mode="build"] .exp2,.artboard[data-mode="measure"] .exp3,.artboard[data-mode="feedback"] .exp4{filter:drop-shadow(0 0 11px #8dde97b8)}
+    .artboard[data-mode="question"] .experimental-block:not(.exp1),.artboard[data-mode="build"] .experimental-block:not(.exp2),.artboard[data-mode="measure"] .experimental-block:not(.exp3),.artboard[data-mode="feedback"] .experimental-block:not(.exp4){opacity:.28}
+    .ribbon{fill:none;stroke:#82c5b0;stroke-width:12;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+    .ribbon-light{fill:none;stroke:#c1e7bd;stroke-width:4;stroke-linecap:round}
+    .ribbon-alt{fill:none;stroke:#77aee2;stroke-width:10;stroke-linecap:round;stroke-linejoin:round;opacity:.74}
+    .water{animation:waterFloat 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+    .water:nth-of-type(even){animation-delay:-1.5s}
+    .water:nth-of-type(3n){animation-duration:4.3s}
+    .water-o{fill:#70c7ee;stroke:#aedff7;stroke-width:1.5}
+    .water-h{fill:#d3eaf9}
+    .pulse-ring{animation:circlePulse 3.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+    .arrow-flow{stroke-dasharray:7 9;animation:flow 13s linear infinite}
+    .dna-sequence{font-family:ui-monospace,Consolas,monospace;letter-spacing:3px;font-size:14px;font-weight:800;fill:#d5e6d5}
+    @keyframes flow{to{stroke-dashoffset:-160}}
+    @keyframes circlePulse{50%{opacity:.22;transform:scale(1.12)}}
+    @keyframes waterFloat{50%{transform:translateY(-7px) rotate(6deg)}}
+    @keyframes sceneEnter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:1240px){.workshop-body{grid-template-columns:170px minmax(0,1fr) 276px}.step{padding:10px 6px}.details{padding:22px 17px}.details h2{font-size:25px}.chapters{padding-left:9px;padding-right:9px}}
+    @media(max-width:980px){.hero{grid-template-columns:1fr}.hero-side{max-width:560px}.workshop-body{grid-template-columns:1fr 290px}.chapters{grid-column:1/-1;flex-direction:row;gap:15px;align-items:center;border-right:0;border-bottom:1px solid #284037;padding:10px 15px}.sidebar-label{display:none}.steps{grid-template-columns:repeat(6,minmax(0,1fr));width:100%;gap:5px}.step{flex-direction:column;gap:4px;min-height:67px;padding:8px 6px}.step-number{padding:0}.step-name{font-size:10px}.chapters-bottom{display:none}.artboard{min-height:350px}.term-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:700px){.topbar{align-items:flex-start}.top-label{display:none}.hero{padding-top:40px}.hero-side{padding:17px}.workshop-head{font-size:9px;padding:12px 14px}.workshop-body{display:block}.chapters{overflow-x:auto;padding:10px}.steps{display:flex;width:max-content}.step{width:115px}.art-area{border-right:0}.artboard{min-height:320px}.art-area svg{min-height:250px}.details{border-top:1px solid #2d4938;padding:20px}.details h2{font-size:26px}.detail-controls{margin-top:7px}.under{grid-template-columns:1fr}.term-grid{grid-template-columns:1fr 1fr}.figure-caption{padding:10px 15px 15px}.art-meta{padding:14px 16px 0}.workshop{border-radius:16px}}
+    @media(max-width:420px){.brand-sub{font-size:8px}.brand-name{font-size:17px}.brand-icon{width:37px;height:37px}.language button{padding:6px 9px}.term-grid{grid-template-columns:1fr}.workshop-head .draft{display:none}.svg-small{font-size:11px}.svg-head{font-size:15px}}
+    body.embedded{background:#0c1512}
+    body.embedded:before{display:none}
+    body.embedded .frame{padding:0;max-width:none}
+    body.embedded .topbar,body.embedded .hero,body.embedded .under,body.embedded .glossary,body.embedded footer{display:none!important}
+    body.embedded .workshop{margin:0;border:0;border-radius:0;box-shadow:none}
+    body.embedded .workshop-body{min-height:510px}
+    body.embedded .workshop-head{border-top:1px solid #42624e}
+    body.embedded .details p{font-size:14px}
+    body.embedded .figure-caption{font-size:12px}
+    @media(max-width:700px){body.embedded .workshop-body{min-height:0}body.embedded .artboard{min-height:280px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+  </style>
+  <link rel="stylesheet" href="./research-mobile-explorer.css?rev=research-mobile-31">
+</head>
+<body>
+<div class="frame">
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="KonoLab">
+      <svg class="brand-icon" viewBox="0 0 50 50" aria-hidden="true">
+        <path d="M19 5h12M22 5v15L10 38a6 6 0 0 0 5 8h20a6 6 0 0 0 5-8L28 20V5" fill="none" stroke="#f4ca65" stroke-width="3.7" stroke-linecap="round"/>
+        <path d="M14 36c7-7 14 4 22-2l3 6-3 5H15l-4-5z" fill="#9cdb86"/>
+        <circle cx="23" cy="34" r="2" fill="#0b2219"/><circle cx="30" cy="39" r="1.8" fill="#0b2219"/>
+        <path d="M23 15h4" stroke="#b49be0" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span><span class="brand-name">Kono<span class="lab">Lab</span></span><span class="brand-sub">KNOWLEDGE-ORIENTED NUMERICAL OBSERVATION LABORATORY</span></span>
+    </a>
+    <div class="top-right">
+      <span class="top-label" data-i18n="draft">PROTÓTIPO CIENTÍFICO · ISOLADO</span>
+      <div class="language" role="group" aria-label="Language / Idioma">
+        <button id="pt" type="button" aria-pressed="true" lang="pt-BR">PT</button>
+        <button id="en" type="button" aria-pressed="false" lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <div class="eyebrow" data-i18n="greenLine">LINHA VERDE · MODELAGEM MULTIESCALA E INTELIGÊNCIA ARTIFICIAL</div>
+        <h1 id="hero-title" data-rich="heroTitle">Antes do elétron,<br>vem a <em>arquitetura.</em></h1>
+        <p class="hero-description" data-i18n="heroText">Como a engenharia de uma superfície bacteriana, a predição de estruturas proteicas, a hidropatia e os dados experimentais se encontram para investigar a transferência de carga e a seletividade redox.</p>
+        <div class="chip-row" aria-label="Research themes">
+          <span class="chip yellow">ADVANCED MATERIALS · 2025</span>
+          <span class="chip">INP–BOD</span>
+          <span class="chip">ALPHAFOLD</span>
+          <span class="chip purple">KYTE–DOOLITTLE</span>
+          <span class="chip" data-i18n="chipEvidence">GUIADA POR DADOS EXPERIMENTAIS</span>
+        </div>
+      </div>
+      <aside class="hero-side">
+        <div class="detail-overline" data-i18n="researchQuestionLabel">QUESTÃO CENTRAL</div>
+        <strong data-i18n="researchQuestion">Como a organização de uma enzima na interface célula–água pode modificar o microambiente e favorecer uma reação redox?</strong>
+        <div class="rule"></div>
+        <div class="detail-overline" data-i18n="scienceCompassLabel">BÚSSOLA CIENTÍFICA</div>
+        <p data-i18n="scienceCompass">O experimento apresenta o fenômeno. O modelo ajuda a formular uma explicação. Novas medidas decidem o que permanece de pé.</p>
+      </aside>
+    </section>
+
+    <section class="workshop" aria-label="Interactive scientific prototype">
+      <div class="workshop-head">
+        <span class="live"><span class="live-dot"></span><span data-i18n="labLabel">ATLAS INTERATIVO · UM ESTUDO DE CASO</span></span>
+        <span class="draft" data-i18n="schematicLabel">VISUALIZAÇÕES ESQUEMÁTICAS · NÃO ATÔMICAS</span>
+      </div>
+      <div class="workshop-body">
+        <nav class="chapters" aria-label="Cenas do protótipo">
+          <div class="sidebar-label" data-i18n="navLabel">Percurso científico</div>
+          <div id="steps" class="steps"></div>
+          <div class="chapters-bottom"><span data-i18n="navFoot">Da pergunta multiescala à evidência experimental.</span></div>
+        </nav>
+
+        <section class="art-area" aria-label="Scientific illustration">
+          <div class="art-meta"><span id="figureOverline" class="art-title">01 / PROBLEMA MULTIESCALA</span><span id="figureCount" class="art-count">01 — 06</span></div>
+          <div class="artboard" id="artboard" data-mode="cell">
+
+            <!-- 01: different length scales -->
+            <div class="scene is-active" data-scene="0">
+              <svg viewBox="0 0 720 435" role="img" aria-label="Scientific schematic showing an E. coli bacterium, a membrane, and a copper active site at successively smaller scales">
+                <defs><linearGradient id="bcell" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1e634a"/><stop offset="1" stop-color="#102720"/></linearGradient></defs>
+                <g class="layer-cell focus">
+                  <rect x="30" y="125" width="285" height="180" rx="86" fill="url(#bcell)" stroke="#79c79c" stroke-width="3"/>
+                  <rect x="40" y="135" width="265" height="160" rx="78" fill="none" stroke="#3e9975" stroke-width="5" stroke-dasharray="9 5"/>
+                  <path d="M113 198C155 157 202 253 255 200S174 152 140 235" fill="none" stroke="#8ec6ad" stroke-width="5" opacity=".55"/>
+                  <path d="M42 192C3 183 19 142 4 132M303 232c39 12 42 44 60 51M86 132c-6-30 16-40 16-58" fill="none" stroke="#519d7b" stroke-width="3" stroke-linecap="round"/>
+                  <g fill="#8cc8aa" opacity=".7"><circle cx="99" cy="260" r="4"/><circle cx="170" cy="175" r="4"/><circle cx="254" cy="259" r="5"/><circle cx="237" cy="177" r="3"/><circle cx="141" cy="225" r="3"/></g>
+                  <text x="173" y="343" text-anchor="middle" class="svg-small">E. coli</text>
+                  <text x="173" y="361" text-anchor="middle" class="svg-micro" data-svg-pt="ESCALA CELULAR" data-svg-en="CELLULAR SCALE">ESCALA CELULAR</text>
+                </g>
+                <path d="M315 177C362 172 361 129 405 129" class="svg-line" stroke-dasharray="5 5"/>
+                <path d="M315 246C362 254 361 300 405 300" class="svg-line" stroke-dasharray="5 5"/>
+                <g class="layer-membrane focus">
+                  <rect x="413" y="100" width="270" height="85" rx="12" fill="#1a332a" stroke="#46725a"/>
+                  <path d="M431 129H662M431 155H662" stroke="#71c89b" stroke-width="6" stroke-linecap="round"/>
+                  <path d="M437 135v15m16-15v15m16-15v15m16-15v15m16-15v15m16-15v15m16-15v15m16-15v15m16-15v15m16-15v15m16-15v15m16-15v15m16-15v15m16-15v15" class="lipid"/>
+                  <path d="M534 128v-20q-18-14 0-22t3-26" class="inp" stroke-width="4"/>
+                  <ellipse cx="539" cy="49" rx="31" ry="23" class="protein"/>
+                  <text x="547" y="216" text-anchor="middle" class="svg-small" data-svg-pt="MEMBRANA + ENZIMA" data-svg-en="MEMBRANE + ENZYME">MEMBRANA + ENZIMA</text>
+                  <text x="547" y="233" text-anchor="middle" class="svg-micro" data-svg-pt="ESCALA MOLECULAR" data-svg-en="MOLECULAR SCALE">ESCALA MOLECULAR</text>
+                </g>
+                <g class="layer-site focus">
+                  <rect x="413" y="270" width="270" height="110" rx="12" fill="#14251e" stroke="#537b57"/>
+                  <path d="M450 314Q482 280 521 316T610 304Q625 293 646 324" class="ribbon" stroke-width="8"/>
+                  <path d="M466 348Q493 321 519 339T583 343" class="ribbon-alt" stroke-width="7"/>
+                  <g class="glow-point"><circle cx="527" cy="307" r="9" class="copper"/><circle cx="574" cy="324" r="8" class="copper"/><circle cx="591" cy="337" r="8" class="copper"/><circle cx="571" cy="349" r="8" class="copper"/></g>
+                  <text x="546" y="406" text-anchor="middle" class="svg-small" data-svg-pt="CENTROS DE COBRE" data-svg-en="COPPER CENTERS">CENTROS DE COBRE</text>
+                  <text x="546" y="423" text-anchor="middle" class="svg-micro" data-svg-pt="ESCALA DE SÍTIO ATIVO" data-svg-en="ACTIVE-SITE SCALE">ESCALA DE SÍTIO ATIVO</text>
+                </g>
+                <path d="M310 213h104" class="svg-line arrow-flow" stroke="#8ed49a" stroke-width="2" stroke-dasharray="6 8"/>
+                <path d="M406 208l-9-6v12z" fill="#9ddd88"/>
+              </svg>
+            </div>
+
+            <!-- 02: INP anchor on the bacterial surface -->
+            <div class="scene" data-scene="1">
+              <svg viewBox="0 0 720 435" role="img" aria-label="Schematic showing INP N-terminal anchoring and extracellular BOD on a bacterial membrane">
+                <defs><linearGradient id="bodfill" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#477f71"/><stop offset="1" stop-color="#1f514d"/></linearGradient></defs>
+                <g class="f-enzyme focus">
+                  <path d="M308 114q-35-54 5-79 30-24 60-5 29-29 66 0 34-8 50 25 27 14 18 43 20 27-11 49-4 32-36 39-19 28-56 12-33 23-54-8-30 8-43-23-27-21 1-53z" fill="url(#bodfill)" stroke="#92d0bc" stroke-width="3"/>
+                  <path d="M330 80c31-37 52 50 87-16s62 60 22 91M342 154c49-65 51 16 95 17" class="protein-internal"/>
+                  <circle cx="437" cy="75" r="9" class="copper"/><circle cx="405" cy="124" r="7" class="copper"/><circle cx="420" cy="133" r="7" class="copper"/><circle cx="408" cy="146" r="7" class="copper"/>
+                  <rect x="474" y="48" width="96" height="29" rx="15" class="svg-tag"/><text x="522" y="67" text-anchor="middle" class="svg-small">BOD</text>
+                  <path d="M470 81l-15 3" stroke="#7ea992" stroke-width="1.5"/>
+                </g>
+                <g class="f-inp focus">
+                  <path d="M355 191q-33 32-7 53t-1 38q-24 16-5 42" class="inp"/>
+                  <path d="M355 194q-33 32-7 53t-1 38q-24 16-5 42" class="inp-core"/>
+                  <circle cx="342" cy="323" r="9" fill="#f4ca65"/>
+                  <path d="M310 224H235" stroke="#ad9869" stroke-width="1.6" stroke-dasharray="4 5"/>
+                  <rect x="120" y="207" width="115" height="35" rx="9" fill="#2b2819" stroke="#a99152"/>
+                  <text x="177" y="230" text-anchor="middle" class="svg-small" fill="#f6dd9c">INP C</text>
+                </g>
+                <g class="f-anchor focus">
+                  <path d="M52 340H666M52 382H666" stroke="#73c396" stroke-width="9" stroke-linecap="round"/>
+                  <path d="M80 350v22m23-22v22m23-22v22m23-22v22m23-22v22m23-22v22m23-22v22m23-22v22m23-22v22m23-22v22m23-22v22m23-22v22m23-22v22m23-22v22m23-22v22m23-22v22m23-22v22m23-22v22m23-22v22m23-22v22m23-22v22m23-22v22m23-22v22" class="lipid"/>
+                  <path d="M342 322v49" stroke="#f4ca65" stroke-width="12" stroke-linecap="round"/>
+                  <rect x="405" y="346" width="125" height="28" rx="14" class="svg-tag"/>
+                  <text x="468" y="365" text-anchor="middle" class="svg-small">INP N</text>
+                  <path d="M405 358h-48" stroke="#83b392" stroke-width="1.5" stroke-dasharray="4 4"/>
+                  <text x="359" y="422" text-anchor="middle" class="svg-small" data-svg-pt="MEMBRANA EXTERNA · E. COLI" data-svg-en="OUTER MEMBRANE · E. COLI">MEMBRANA EXTERNA · E. COLI</text>
+                </g>
+                <g><path d="M82 70h165" stroke="#4d8060" stroke-dasharray="4 7"/><text x="82" y="62" class="svg-micro" data-svg-pt="MEIO AQUOSO" data-svg-en="AQUEOUS MEDIUM">MEIO AQUOSO</text><text x="82" y="83" fill="#9abbac" font-size="12" data-svg-pt="Proteína exposta" data-svg-en="Exposed protein">Proteína exposta</text></g>
+              </svg>
+            </div>
+
+            <!-- 03: structural AI and confidence limits -->
+            <div class="scene" data-scene="2">
+              <svg viewBox="0 0 720 435" role="img" aria-label="Illustrative protein amino-acid sequence and AlphaFold-style protein fold, with a confidence caution">
+                <g class="f-sequence focus">
+                  <rect x="29" y="101" width="250" height="240" rx="17" fill="#12231c" stroke="#385e46"/>
+                  <text x="51" y="132" class="svg-micro" data-svg-pt="ENTRADA · SEQUÊNCIA" data-svg-en="INPUT · SEQUENCE">ENTRADA · SEQUÊNCIA</text>
+                  <text x="51" y="166" class="dna-sequence">M V A R E K</text>
+                  <text x="51" y="193" class="dna-sequence">L D F K G Q</text>
+                  <text x="51" y="220" class="dna-sequence">W V N T L P</text>
+                  <text x="51" y="247" class="dna-sequence">S G M R A ...</text>
+                  <path d="M51 267h176" stroke="#2f674b"/>
+                  <text x="51" y="292" class="svg-muted" data-svg-pt="Letras = aminoácidos" data-svg-en="Letters = amino acids">Letras = aminoácidos</text>
+                  <text x="51" y="312" class="svg-muted" data-svg-pt="Sequência apenas ilustrativa" data-svg-en="Illustrative sequence only">Sequência apenas ilustrativa</text>
+                </g>
+                <path d="M285 218H361" stroke="#89d5a1" stroke-width="3" stroke-dasharray="7 6" class="arrow-flow"/>
+                <path d="M355 212l10 6-10 6" fill="none" stroke="#89d5a1" stroke-width="3"/>
+                <g class="f-fold focus">
+                  <rect x="375" y="84" width="313" height="276" rx="17" fill="#12241e" stroke="#3d674c"/>
+                  <text x="395" y="112" class="svg-micro" data-svg-pt="MODELO · ESTRUTURA PREDITA" data-svg-en="MODEL · PREDICTED STRUCTURE">MODELO · ESTRUTURA PREDITA</text>
+                  <path d="M443 199c-48-61 41-103 72-36s-73 106-38 39 99-48 82 23-116 32-71-29 115 59 42 74" class="ribbon-alt"/>
+                  <path d="M443 199c-48-61 41-103 72-36s-73 106-38 39 99-48 82 23-116 32-71-29 115 59 42 74" class="ribbon-light"/>
+                  <path d="M499 162q-19-38 27-43M545 260q33-15 55 9" stroke="#f4ca65" stroke-width="7" fill="none" stroke-linecap="round" opacity=".82"/>
+                  <circle cx="489" cy="199" r="8" class="copper"/>
+                  <rect x="398" y="307" width="267" height="37" rx="9" fill="#19392a" stroke="#416d4e"/>
+                  <text x="530" y="331" text-anchor="middle" fill="#bceab7" font-size="13" font-weight="800">pLDDT ≈ 94.66*</text>
+                </g>
+                <g class="f-warning focus">
+                  <circle cx="622" cy="73" r="24" fill="#28271d" stroke="#e3c171"/>
+                  <text x="622" y="81" text-anchor="middle" fill="#f4ca65" font-size="24" font-weight="800">?</text>
+                  <text x="350" y="408" text-anchor="middle" class="svg-micro" data-svg-pt="* VALOR REPORTADO PARA A ESTRUTURA CONSULTADA NO ESTUDO" data-svg-en="* REPORTED VALUE FOR THE STRUCTURE CONSULTED IN THE STUDY">* VALOR REPORTADO PARA A ESTRUTURA CONSULTADA NO ESTUDO</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- 04: Kyte–Doolittle hydropathy and hydration hypothesis -->
+            <div class="scene" data-scene="3">
+              <svg viewBox="0 0 720 435" role="img" aria-label="Qualitative Kyte–Doolittle hydropathy plot with hydrophilic and hydrophobic regions and schematic water molecules">
+                <defs>
+                  <linearGradient id="negativeArea" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#60bde38c"/><stop offset="1" stop-color="#60bde30a"/></linearGradient>
+                  <linearGradient id="positiveArea" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#f2ca6a22"/><stop offset="1" stop-color="#f2ca6a80"/></linearGradient>
+                  <clipPath id="positiveHydropathy"><rect x="80" y="95" width="350" height="107"/></clipPath>
+                  <clipPath id="negativeHydropathy"><rect x="80" y="202" width="350" height="114"/></clipPath>
+                  <g id="waterGlyph"><circle r="7" class="water-o"/><circle cx="-8" cy="-6" r="3.8" class="water-h"/><circle cx="8" cy="-6" r="3.8" class="water-h"/><path d="M-6-5L0 0 6-5" stroke="#d3eafa" stroke-width="2" fill="none"/></g>
+                </defs>
+                <g class="hydro-positive focus">
+                  <rect x="39" y="59" width="417" height="284" rx="12" fill="#14241c" stroke="#36533b"/>
+                  <path d="M80 95V316H429" stroke="#729784" stroke-width="2" fill="none"/>
+                  <path d="M80 202H429" stroke="#92c8a0" stroke-width="1.5" stroke-dasharray="6 5"/>
+                  <path d="M80 202L99 173 120 136 143 147 163 184 185 218 206 253 228 246 250 207 272 169 290 124 312 137 334 195 355 241 377 256 401 223 429 204V202H80" fill="url(#positiveArea)" opacity=".92" clip-path="url(#positiveHydropathy)"/>
+                  <path d="M80 202L99 173 120 136 143 147 163 184 185 218 206 253 228 246 250 207 272 169 290 124 312 137 334 195 355 241 377 256 401 223 429 204" stroke="#e5c579" stroke-width="3" fill="none" stroke-linejoin="round"/>
+                  <text x="92" y="84" class="svg-micro" data-svg-pt="PERFIL QUALITATIVO · KYTE–DOOLITTLE" data-svg-en="QUALITATIVE PROFILE · KYTE–DOOLITTLE">PERFIL QUALITATIVO · KYTE–DOOLITTLE</text>
+                  <text x="96" y="119" fill="#f3ce82" font-size="11" data-svg-pt="MAIS HIDROFÓBICO  (+)" data-svg-en="MORE HYDROPHOBIC  (+)">MAIS HIDROFÓBICO (+)</text>
+                </g>
+                <g class="hydro-negative focus">
+                  <text x="95" y="286" fill="#8accf0" font-size="11" data-svg-pt="MAIS HIDROFÍLICO  (−)" data-svg-en="MORE HYDROPHILIC  (−)">MAIS HIDROFÍLICO (−)</text>
+                  <path d="M80 202L99 173 120 136 143 147 163 184 185 218 206 253 228 246 250 207 272 169 290 124 312 137 334 195 355 241 377 256 401 223 429 204V202H80" fill="url(#negativeArea)" opacity=".95" clip-path="url(#negativeHydropathy)"/>
+                </g>
+                <text x="260" y="369" text-anchor="middle" class="svg-micro" data-svg-pt="POSIÇÃO NA SEQUÊNCIA (ESQUEMÁTICA)" data-svg-en="SEQUENCE POSITION (SCHEMATIC)">POSIÇÃO NA SEQUÊNCIA (ESQUEMÁTICA)</text>
+                <g class="water-field focus">
+                  <path d="M504 327q-36-52 6-104t-5-96" class="inp" stroke-width="8"/>
+                  <path d="M523 327q39-57 2-100t5-99" stroke="#aad4af" stroke-width="3" fill="none" stroke-dasharray="4 9"/>
+                  <use href="#waterGlyph" x="488" y="83" class="water"/><use href="#waterGlyph" x="561" y="122" class="water"/><use href="#waterGlyph" x="598" y="165" class="water"/><use href="#waterGlyph" x="475" y="171" class="water"/><use href="#waterGlyph" x="564" y="204" class="water"/><use href="#waterGlyph" x="625" y="239" class="water"/><use href="#waterGlyph" x="460" y="256" class="water"/><use href="#waterGlyph" x="567" y="290" class="water"/><use href="#waterGlyph" x="644" y="311" class="water"/>
+                  <text x="565" y="67" text-anchor="middle" class="svg-small" data-svg-pt="ÁGUA LOCAL" data-svg-en="LOCAL WATER">ÁGUA LOCAL</text>
+                  <text x="565" y="363" text-anchor="middle" class="svg-small">INP</text>
+                </g>
+                <g class="hypothesis-mark focus">
+                  <rect x="465" y="384" width="211" height="33" rx="10" fill="#1d362b" stroke="#4f8063"/>
+                  <text x="570" y="405" text-anchor="middle" class="svg-micro" data-svg-pt="HIDRATAÇÃO = HIPÓTESE MECANÍSTICA" data-svg-en="HYDRATION = MECHANISTIC HYPOTHESIS">HIDRATAÇÃO = HIPÓTESE MECANÍSTICA</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- 05: BOD copper and potential charge transfer mechanism -->
+            <div class="scene" data-scene="4">
+              <svg viewBox="0 0 720 435" role="img" aria-label="Conceptual active site of BOD showing one type-one copper and a type-two/type-three trinuclear cluster, with possible PCET question">
+                <path d="M64 297q-53-81 21-151t124-30q69-54 132 3t29 125q-19 82-123 72t-125 22q-51 8-58-41z" fill="#1e4d44" stroke="#78bda9" stroke-width="3"/>
+                <path d="M98 222q48-78 81-26t67-15q39-71 88 3M127 272q44-29 69-5t72-12" class="protein-internal"/>
+                <path d="M79 356H371" stroke="#4e8f71" stroke-width="3" stroke-dasharray="7 6"/>
+                <g class="f-transfer focus">
+                  <path d="M247 200Q366 125 488 207" stroke="#eac974" stroke-width="3" stroke-dasharray="7 8" fill="none" class="arrow-flow"/>
+                  <path d="M478 193l15 17-23 2" fill="none" stroke="#eac974" stroke-width="3"/>
+                  <text x="361" y="137" text-anchor="middle" fill="#e8d18d" font-size="15" font-weight="800">ET / PCET ?</text>
+                </g>
+                <g>
+                  <circle cx="191" cy="213" r="18" class="copper pulse-ring"/>
+                  <circle cx="191" cy="213" r="9" fill="#ffdc9c"/>
+                  <text x="190" y="217" text-anchor="middle" fill="#654322" font-size="12" font-weight="900">Cu</text>
+                  <rect x="141" y="242" width="98" height="31" rx="15" class="svg-tag"/>
+                  <text x="190" y="263" text-anchor="middle" class="svg-small">T1 · 1 Cu</text>
+                </g>
+                <g>
+                  <path d="M525 147q57-34 107 19t13 112q-31 38-100 29t-72-66q-16-53 52-94z" fill="#244a40" stroke="#6ab392" stroke-width="3"/>
+                  <circle cx="544" cy="213" r="16" class="copper"/><circle cx="585" cy="204" r="16" class="copper"/><circle cx="568" cy="250" r="16" class="copper"/>
+                  <path d="M544 213l41-9-17 46-24-37" stroke="#f3d5a5" stroke-width="2" fill="none" stroke-dasharray="3 5"/>
+                  <text x="580" y="342" text-anchor="middle" class="svg-small">T2 / T3 · 3 Cu</text>
+                </g>
+                <g class="f-unknown focus">
+                  <rect x="187" y="49" width="340" height="46" rx="12" fill="#251f16" stroke="#a1844e"/>
+                  <text x="357" y="77" text-anchor="middle" fill="#f5d58b" font-size="13" font-weight="750" data-svg-pt="GEOMETRIA ≠ MECANISMO COMPROVADO" data-svg-en="GEOMETRY ≠ PROVEN MECHANISM">GEOMETRIA ≠ MECANISMO COMPROVADO</text>
+                </g>
+                <text x="355" y="407" text-anchor="middle" class="svg-micro" data-svg-pt="POSIÇÕES, DISTÂNCIAS E SETA NÃO REPRESENTAM UMA ESTRUTURA MEDIDA" data-svg-en="POSITIONS, DISTANCES, AND ARROW DO NOT REPRESENT A MEASURED STRUCTURE">POSIÇÕES, DISTÂNCIAS E SETA NÃO REPRESENTAM UMA ESTRUTURA MEDIDA</text>
+              </svg>
+            </div>
+
+            <!-- 06: experimental feedback -->
+            <div class="scene" data-scene="5">
+              <svg viewBox="0 0 720 435" role="img" aria-label="Research cycle from structural hypothesis through genetic construction and electrochemical measurements to new models">
+                <defs><marker id="arrowCycle" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0 0L6 3 0 6" fill="none" stroke="#88c993" stroke-width="1.5"/></marker></defs>
+                <path d="M114 122H603V318H114Z" rx="18" fill="none" stroke="#3d6750" stroke-width="2" stroke-dasharray="8 10"/>
+                <path d="M262 177H451M600 239V292M450 324H261M112 286V236" fill="none" stroke="#8ccc91" stroke-width="2.5" stroke-dasharray="6 8" marker-end="url(#arrowCycle)" class="arrow-flow"/>
+                <g class="experimental-block exp1">
+                  <rect x="35" y="65" width="262" height="151" rx="18" fill="#1b3529" stroke="#76aa79" stroke-width="2"/>
+                  <circle cx="73" cy="100" r="17" fill="#376f4e"/><text x="73" y="105" text-anchor="middle" fill="#e4f5e2" font-size="13" font-weight="900">01</text>
+                  <path d="M141 126q-27-38 10-47t43 29-9 42 20 14" class="ribbon-light" stroke-width="5"/>
+                  <text x="166" y="176" text-anchor="middle" class="svg-small" data-svg-pt="HIPÓTESE E MODELO" data-svg-en="HYPOTHESIS &amp; MODEL">HIPÓTESE E MODELO</text>
+                  <text x="166" y="195" text-anchor="middle" class="svg-micro">INP · BOD · αFold</text>
+                </g>
+                <g class="experimental-block exp2">
+                  <rect x="419" y="65" width="263" height="151" rx="18" fill="#1b3529" stroke="#76aa79" stroke-width="2"/>
+                  <circle cx="457" cy="100" r="17" fill="#376f4e"/><text x="457" y="105" text-anchor="middle" fill="#e4f5e2" font-size="13" font-weight="900">02</text>
+                  <path d="M507 121q0-33 34-33t34 33-34 33-34-33z" fill="none" stroke="#89c19d" stroke-width="4"/>
+                  <path d="M514 98l54 45M514 143l54-45" stroke="#d7c37b" stroke-width="3"/>
+                  <text x="551" y="176" text-anchor="middle" class="svg-small" data-svg-pt="CONSTRUÇÃO BIOLÓGICA" data-svg-en="BIOLOGICAL CONSTRUCTION">CONSTRUÇÃO BIOLÓGICA</text>
+                  <text x="551" y="195" text-anchor="middle" class="svg-micro" data-svg-pt="EXPRESSÃO + COBRE" data-svg-en="EXPRESSION + COPPER">EXPRESSÃO + COBRE</text>
+                </g>
+                <g class="experimental-block exp3">
+                  <rect x="419" y="238" width="263" height="153" rx="18" fill="#1b3529" stroke="#76aa79" stroke-width="2"/>
+                  <circle cx="457" cy="275" r="17" fill="#376f4e"/><text x="457" y="280" text-anchor="middle" fill="#e4f5e2" font-size="13" font-weight="900">03</text>
+                  <path d="M490 316h22l16-35 21 52 20-25h37" fill="none" stroke="#c7d37c" stroke-width="3" stroke-linejoin="round"/>
+                  <text x="551" y="349" text-anchor="middle" class="svg-small" data-svg-pt="DADOS EXPERIMENTAIS" data-svg-en="EXPERIMENTAL DATA">DADOS EXPERIMENTAIS</text>
+                  <text x="551" y="367" text-anchor="middle" class="svg-micro" data-svg-pt="ELETROQUÍMICA / CONTROLES" data-svg-en="ELECTROCHEMISTRY / CONTROLS">ELETROQUÍMICA / CONTROLES</text>
+                </g>
+                <g class="experimental-block exp4">
+                  <rect x="35" y="238" width="262" height="153" rx="18" fill="#1b3529" stroke="#76aa79" stroke-width="2"/>
+                  <circle cx="73" cy="275" r="17" fill="#376f4e"/><text x="73" y="280" text-anchor="middle" fill="#e4f5e2" font-size="13" font-weight="900">04</text>
+                  <circle cx="150" cy="312" r="27" fill="none" stroke="#84c895" stroke-width="3"/><path d="M138 314l8 9 19-24" fill="none" stroke="#e5d58b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <text x="166" y="349" text-anchor="middle" class="svg-small" data-svg-pt="REVISÃO DA HIPÓTESE" data-svg-en="REVISE THE HYPOTHESIS">REVISÃO DA HIPÓTESE</text>
+                  <text x="166" y="367" text-anchor="middle" class="svg-micro" data-svg-pt="PRÓXIMA PERGUNTA" data-svg-en="NEXT QUESTION">PRÓXIMA PERGUNTA</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+          <div class="figure-caption" id="figureCaption">Esquema conceitual, sem coordenadas atômicas nem distâncias extraídas do estudo.</div>
+        </section>
+
+        <aside class="details" aria-live="polite" aria-atomic="false">
+          <div class="detail-overline" id="detailOverline">CASO 01 / ADVANCED MATERIALS</div>
+          <h2 id="detailTitle">Uma pergunta em muitas escalas</h2>
+          <p id="detailBody">...</p>
+          <div class="mode-label" data-i18n="exploreLabel">EXPLORE A FIGURA</div>
+          <div class="modes" id="modes" role="group" aria-label="Visual focus"></div>
+          <p class="mode-description" id="modeDescription">...</p>
+          <div class="takeaway"><strong data-i18n="takeawayLabel">IDEIA-CHAVE</strong><span id="takeawayText"></span></div>
+          <div class="boundary"><strong data-i18n="boundaryLabel">O QUE AINDA NÃO SABEMOS?</strong><span id="boundaryText"></span></div>
+          <div class="detail-controls">
+            <button class="navbutton" id="prev" type="button" data-i18n="prev">← Anterior</button>
+            <button class="navbutton next" id="next" type="button" data-i18n="next">Próxima →</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="under" aria-label="Scientific context">
+      <div class="under-card">
+        <h3 data-i18n="methodHeading">A identidade da linha verde</h3>
+        <p data-i18n="methodText">A modelagem multiescala combina descritores de sequência, predição de estrutura e raciocínio físico-químico com dados experimentais. Aqui, a inteligência artificial é uma ferramenta dentro de uma investigação mais ampla: compreender como arquitetura e microambiente influenciam mecanismos de transferência de carga.</p>
+      </div>
+      <div class="under-card">
+        <h3 data-i18n="paperHeading">O trabalho que inspira este caso</h3>
+        <p><cite>Genetic Surfaceome <i>E. coli</i> Reprogramming Enables Selective Water Oxidation</cite>. <i>Advanced Materials</i> (2025). <a href="https://doi.org/10.1002/adma.202508100" target="_blank" rel="noopener noreferrer">doi:10.1002/adma.202508100</a>. <span data-i18n="paperText">O estudo relata a apresentação de BOD na superfície de E. coli via INP e comprova eletroquimicamente a oxidação seletiva da água no sistema preparado.</span></p>
+      </div>
+    </section>
+
+    <section class="glossary" aria-labelledby="glossaryTitle">
+      <h3 id="glossaryTitle" data-i18n="glossaryTitle">Miniglossário para curiosos</h3>
+      <div class="term-grid">
+        <details class="term"><summary>INP</summary><p data-i18n="glossINP">Ice nucleation protein: proteína de nucleação de gelo. Neste estudo, segmentos da INP foram utilizados para ancorar a BOD na superfície da bactéria; sua afinidade pela água também motiva hipóteses de hidratação local.</p></details>
+        <details class="term"><summary>BOD</summary><p data-i18n="glossBOD">Bilirrubina oxidase: enzima multicobre que participa de reações de oxirredução. A localização e a reconstituição de cobre são parte do problema experimental.</p></details>
+        <details class="term"><summary>pLDDT</summary><p data-i18n="glosspLDDT">Medida de confiança local de uma predição estrutural. Não mede velocidade de transferência de carga, hidratação da interface, estabilidade experimental ou atividade catalítica.</p></details>
+        <details class="term"><summary data-i18n="glossHydroTitle">Hidropatia</summary><p data-i18n="glossHydro">Tendência dos aminoácidos a interagir favoravelmente ou desfavoravelmente com água. O perfil de Kyte–Doolittle calcula médias móveis ao longo de uma sequência; não é uma imagem direta de moléculas de água.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p data-i18n="disclaimer">Protótipo didático: todas as moléculas, curvas, posições e setas são ilustrações qualitativas, sem coordenadas atômicas importadas, sem perfil real de hidropatia e sem dados eletroquímicos simulados. Não reproduz a Figura 1 do artigo. É uma peça separada do site do KonoLab.</p>
+    <div>
+      <a href="https://doi.org/10.1002/adma.202508100" target="_blank" rel="noopener noreferrer">Advanced Materials · 2025</a><span style="color:#55725c"> · </span>
+      <a href="https://doi.org/10.1016/0022-2836(82)90515-0" target="_blank" rel="noopener noreferrer">Kyte &amp; Doolittle · 1982</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+  (function(){
+    'use strict';
+    const ui = {
+      pt:{
+        draft:'PROTÓTIPO CIENTÍFICO · ISOLADO',
+        greenLine:'LINHA VERDE · MODELAGEM MULTIESCALA E INTELIGÊNCIA ARTIFICIAL',
+        heroTitle:'Antes do elétron,<br>vem a <em>arquitetura.</em>',
+        heroText:'Como a engenharia de uma superfície bacteriana, a predição de estruturas proteicas, a hidropatia e os dados experimentais se encontram para investigar a transferência de carga e a seletividade redox.',
+        chipEvidence:'GUIADA POR DADOS EXPERIMENTAIS',
+        researchQuestionLabel:'QUESTÃO CENTRAL',
+        researchQuestion:'Como a organização de uma enzima na interface célula–água pode modificar o microambiente e favorecer uma reação redox?',
+        scienceCompassLabel:'BÚSSOLA CIENTÍFICA',
+        scienceCompass:'O experimento apresenta o fenômeno. O modelo ajuda a formular uma explicação. Novas medidas decidem o que permanece de pé.',
+        labLabel:'ATLAS INTERATIVO · UM ESTUDO DE CASO',
+        schematicLabel:'VISUALIZAÇÕES ESQUEMÁTICAS · NÃO ATÔMICAS',
+        navLabel:'Percurso científico',
+        navFoot:'Da pergunta multiescala à evidência experimental.',
+        exploreLabel:'EXPLORE A FIGURA',
+        takeawayLabel:'IDEIA-CHAVE',
+        boundaryLabel:'O QUE AINDA NÃO SABEMOS?',
+        prev:'← Anterior',next:'Próxima →',finish:'Recomeçar ↺',
+        methodHeading:'A identidade da linha verde',
+        methodText:'A modelagem multiescala combina descritores de sequência, predição de estrutura e raciocínio físico-químico com dados experimentais. Aqui, a inteligência artificial é uma ferramenta dentro de uma investigação mais ampla: compreender como arquitetura e microambiente influenciam mecanismos de transferência de carga.',
+        paperHeading:'O trabalho que inspira este caso',
+        paperText:'O estudo relata a apresentação de BOD na superfície de E. coli via INP e comprova eletroquimicamente a oxidação seletiva da água no sistema preparado.',
+        glossaryTitle:'Miniglossário para curiosos',
+        glossINP:'Ice nucleation protein: proteína de nucleação de gelo. Neste estudo, segmentos da INP foram utilizados para ancorar a BOD na superfície da bactéria; sua afinidade pela água também motiva hipóteses de hidratação local.',
+        glossBOD:'Bilirrubina oxidase: enzima multicobre que participa de reações de oxirredução. A localização e a reconstituição de cobre são parte do problema experimental.',
+        glosspLDDT:'Medida de confiança local de uma predição estrutural. Não mede velocidade de transferência de carga, hidratação da interface, estabilidade experimental ou atividade catalítica.',
+        glossHydroTitle:'Hidropatia',
+        glossHydro:'Tendência dos aminoácidos a interagir favoravelmente ou desfavoravelmente com água. O perfil de Kyte–Doolittle calcula médias móveis ao longo de uma sequência; não é uma imagem direta de moléculas de água.',
+        disclaimer:'Protótipo didático: todas as moléculas, curvas, posições e setas são ilustrações qualitativas, sem coordenadas atômicas importadas, sem perfil real de hidropatia e sem dados eletroquímicos simulados. Não reproduz a Figura 1 do artigo. É uma peça separada do site do KonoLab.'
+      },
+      en:{
+        draft:'SCIENTIFIC PROTOTYPE · STANDALONE',
+        greenLine:'GREEN RESEARCH LINE · MULTISCALE MODELING AND ARTIFICIAL INTELLIGENCE',
+        heroTitle:'Before the electron,<br>comes the <em>architecture.</em>',
+        heroText:'How bacterial surface engineering, protein structure prediction, hydropathy, and experimental data come together to investigate charge-transfer mechanisms and redox selectivity.',
+        chipEvidence:'GUIDED BY EXPERIMENTAL DATA',
+        researchQuestionLabel:'CENTRAL QUESTION',
+        researchQuestion:'Can positioning an enzyme at a cell–water interface alter its microenvironment and favor a particular redox reaction?',
+        scienceCompassLabel:'SCIENTIFIC COMPASS',
+        scienceCompass:'Experiments reveal the phenomenon. Models help formulate an explanation. New measurements challenge and refine the hypothesis.',
+        labLabel:'INTERACTIVE ATLAS · ONE CASE STUDY',
+        schematicLabel:'SCHEMATIC VISUALS · NOT ATOMIC MODELS',
+        navLabel:'Scientific journey',
+        navFoot:'From a multiscale question to experimental evidence.',
+        exploreLabel:'EXPLORE THE FIGURE',
+        takeawayLabel:'KEY IDEA',
+        boundaryLabel:'WHAT REMAINS UNKNOWN?',
+        prev:'← Previous',next:'Next →',finish:'Restart ↺',
+        methodHeading:'What defines the green research line',
+        methodText:'Multiscale modeling connects sequence-based descriptors, structure prediction, and physicochemical reasoning with experimental measurements. Artificial intelligence is one tool within a broader investigation: understanding how architecture and microenvironment influence charge-transfer mechanisms.',
+        paperHeading:'The study behind this case',
+        paperText:'The study reports INP-mediated display of BOD at the E. coli surface and experimentally demonstrates selective water oxidation in the engineered system.',
+        glossaryTitle:'A tiny glossary for curious minds',
+        glossINP:'Ice nucleation protein. Segments of INP act as a surface anchor for BOD in this study; INP interactions with water also motivate local hydration hypotheses.',
+        glossBOD:'Bilirubin oxidase: a multicopper enzyme involved in redox reactions. Its surface localization and copper reconstitution are experimental challenges.',
+        glosspLDDT:'A local confidence estimate for predicted protein structures. It does not measure electron-transfer rates, interfacial hydration, experimental stability, or catalytic activity.',
+        glossHydroTitle:'Hydropathy',
+        glossHydro:'Amino-acid tendencies to interact favorably or unfavorably with water. A Kyte–Doolittle plot averages such tendencies across a moving sequence window; it is not a direct image of water molecules.',
+        disclaimer:'Educational prototype: all molecules, profiles, positions, and arrows are qualitative illustrations. No atomic coordinates, measured hydropathy profile, or simulated electrochemical data are included. This is not a reproduction of Figure 1 from the paper. It is separate from the KonoLab website.'
+      }
+    };
+
+    const scenes = {
+      pt:[
+        {
+          label:'O problema multiescala',overline:'01 / A PERGUNTA',
+          title:'Uma pergunta em muitas escalas',
+          body:'Nossa pergunta começa em uma bactéria, passa pela membrana e chega a um conjunto de átomos de cobre. A atividade observada depende da organização dessas escalas, que não cabem em um único modelo.',
+          caption:'Esquema conceitual da bactéria, da proteína exposta e dos centros de cobre. Escalas e posições não proporcionais.',
+          takeaway:'O mesmo fenômeno conecta biologia celular, estrutura proteica e química redox.',
+          boundary:'Uma imagem bonita da proteína não basta para explicar corrente, seletividade ou transferência de carga.',
+          modes:[
+            {id:'cell',label:'Bactéria',text:'A E. coli funciona como plataforma biológica: sua superfície é parte do material que queremos estudar.'},
+            {id:'membrane',label:'Membrana',text:'O ponto de ancoragem controla onde a enzima fica exposta ao meio aquoso.'},
+            {id:'site',label:'Cobre',text:'No nível do sítio ativo, processos químicos e eletrônicos entram em jogo.'}
+          ]
+        },
+        {
+          label:'A arquitetura INP–BOD',overline:'02 / ARQUITETURA',
+          title:'Uma proteína para posicionar outra',
+          body:'A INP, de ice nucleation protein, pode ser usada como âncora para apresentar a bilirrubina oxidase (BOD) na superfície externa de E. coli. O projeto combina uma região de associação à membrana com uma região exposta à água.',
+          caption:'Desenho livre da fusão INP–BOD. Forma, orientação e distâncias não reproduzem a estrutura publicada.',
+          takeaway:'A INP não é gelo: é uma proteína cuja arquitetura pode ancorar a BOD e alterar a vizinhança aquosa da interface.',
+          boundary:'A figura, sozinha, não demonstra que a enzima será expressa corretamente nem que seu centro catalítico estará funcional.',
+          modes:[
+            {id:'anchor',label:'INP N',text:'A região N-terminal participa da ancoragem à membrana externa; isso ajuda a localizar a enzima no sistema.'},
+            {id:'membrane-anchor',label:'INP C',text:'A região extracelular da INP conecta a ancoragem e a BOD, trazendo uma interface fortemente relacionada ao contato com água.'},
+            {id:'enzyme',label:'BOD',text:'A BOD fica voltada ao meio externo no desenho conceitual, onde seu arranjo e cofatores precisam preservar a função catalítica.'}
+          ]
+        },
+        {
+          label:'O que a IA prevê',overline:'03 / PREDIÇÃO ESTRUTURAL',
+          title:'A IA propõe uma geometria',
+          body:'Modelos de estrutura ajudam a verificar se uma construção genética faz sentido antes de prepará-la. No trabalho, uma estrutura consultada na base AlphaFold foi usada para avaliar a possível organização INP–BOD e sua relação com o sítio de cobre.',
+          caption:'Fita proteica fictícia. A sequência de letras também é fictícia; pLDDT 94,66 é o valor médio reportado para a estrutura consultada no estudo, não um selo de validação da interface completa.',
+          takeaway:'A predição reduz incertezas de projeto e levanta hipóteses testáveis, mas não substitui caracterização experimental.',
+          boundary:'pLDDT é confiança estrutural local. Não prova orientação real na membrana, estabilidade de fusão, hidratação, seletividade catalítica ou taxa de transferência de elétrons.',
+          modes:[
+            {id:'sequence',label:'Sequência',text:'A informação inicial é a sequência de aminoácidos, que codifica possibilidades estruturais.'},
+            {id:'fold',label:'Dobramento',text:'A estrutura predita orienta perguntas sobre exposição, acessibilidade e possíveis interferências entre domínios.'},
+            {id:'limits',label:'Incertezas',text:'A qualidade predita de um dobramento não é evidência experimental do mecanismo físico-químico.'}
+          ]
+        },
+        {
+          label:'Hidropatia e água',overline:'04 / DESCRITORES FÍSICO-QUÍMICOS',
+          title:'E se a água for parte da história?',
+          body:'O modelo de Kyte–Doolittle traduz a sequência proteica em um perfil de hidropatia: regiões mais hidrofílicas ou hidrofóbicas. Ele ajuda a formular perguntas sobre como a INP interage com água e como uma camada de hidratação poderia participar do microambiente redox.',
+          caption:'Curva construída apenas para demonstrar como se lê um perfil de Kyte–Doolittle. NÃO são valores calculados para a INP, para a BOD ou para o artigo. Moléculas de água ilustrativas.',
+          takeaway:'Dados, descritores e teoria se encontram: a distribuição de hidropatia pode motivar hipóteses sobre hidratação, disponibilidade de água e transferência próton–elétron (PCET).',
+          boundary:'Hidropatia não mede diretamente uma camada de hidratação. O papel mecanístico da água na seletividade é uma interpretação a ser testada, não uma imagem observada pelo algoritmo.',
+          modes:[
+            {id:'hydrophobic',label:'Hidrofóbico',text:'No perfil clássico, valores relativamente positivos apontam segmentos com maior caráter hidrofóbico.'},
+            {id:'hydrophilic',label:'Hidrofílico',text:'Regiões relativamente negativas indicam maior caráter hidrofílico, favorecendo perguntas sobre contato com a água.'},
+            {id:'hypothesis',label:'Hipótese',text:'A INP pode organizar água próxima à BOD e influenciar a reação. Essa relação é uma proposta mecanística, apoiada por contexto físico-químico e comparações experimentais.'}
+          ]
+        },
+        {
+          label:'Cobre e transferência',overline:'05 / MECANISMO DE CARGA',
+          title:'Do arranjo à transferência de carga',
+          body:'A BOD é uma enzima multicobre: um centro T1 e um conjunto T2/T3 reúnem quatro íons de Cu na arquitetura catalítica. A pesquisa pergunta como a localização da proteína, o acesso à água e o microambiente podem se refletir em processos de transferência eletrônica e PCET.',
+          caption:'Quatro átomos de Cu esquemáticos. O caminho pontilhado é uma pergunta investigativa, não uma via eletrônica ou distância calculada.',
+          takeaway:'Transferência de carga é o eixo da investigação. A estrutura e a hidratação ajudam a formular mecanismos possíveis.',
+          boundary:'Nem o modelo estrutural nem o perfil de hidropatia determinam, por si, a taxa de ET, a contribuição de PCET ou a origem exata da seletividade.',
+          modes:[
+            {id:'geometry',label:'Geometria',text:'A distinção T1 versus conjunto T2/T3 ajuda a localizar os componentes de interesse na química redox.'},
+            {id:'transfer',label:'ET / PCET',text:'A transferência de elétrons, possivelmente acoplada à de prótons, é uma questão mecanística para modelos e medições.'},
+            {id:'unknown',label:'Limites',text:'Uma seta é uma hipótese. Para atribuir etapas elementares são necessários observáveis experimentais e modelos próprios.'}
+          ]
+        },
+        {
+          label:'O experimento responde',overline:'06 / DADOS E RETROALIMENTAÇÃO',
+          title:'Os dados experimentais têm a última palavra',
+          body:'O projeto não parou na predição. Houve construção genética, expressão da enzima, reconstituição do cobre, caracterização e medidas eletroquímicas. O sistema apresentou oxidação seletiva da água e supressão da redução de oxigênio nas condições estudadas.',
+          caption:'Ciclo idealizado de investigação científica. As caixas sintetizam etapas reportadas no artigo; não são um protocolo experimental.',
+          takeaway:'Nossa modelagem é guiada por experimentos: modelos propõem, dados discriminam, e a comparação sugere novas perguntas.',
+          boundary:'A atividade observada é evidência experimental. A hipótese específica de modulação da hidratação e da PCET requer avaliação mecanística adicional.',
+          modes:[
+            {id:'question',label:'Hipótese',text:'O modelo estrutural e o perfil de hidropatia motivam perguntas sobre superfície e microambiente.'},
+            {id:'build',label:'Construção',text:'A fusão INP–BOD é construída, expressa e submetida à reconstituição do cobre catalítico.'},
+            {id:'measure',label:'Medidas',text:'A atividade é examinada por técnicas de caracterização e eletroquímica, inclusive controles e comparações.'},
+            {id:'feedback',label:'Retorno',text:'O resultado orienta novos modelos: por que a BOD ancorada teve seletividade diferente da enzima purificada?'}
+          ]
+        }
+      ],
+      en:[
+        {
+          label:'The multiscale problem',overline:'01 / THE QUESTION',
+          title:'One question, many scales',
+          body:'Our question begins at a bacterium, crosses a membrane, and arrives at a set of copper atoms. What we measure depends on how these scales are organized; no single model captures them all.',
+          caption:'Conceptual schematic of the bacterium, exposed protein, and copper centers. Shapes and scales are not proportional.',
+          takeaway:'One phenomenon connects cell biology, protein structure, and redox chemistry.',
+          boundary:'An attractive protein model cannot, by itself, explain currents, selectivity, or charge-transfer rates.',
+          modes:[
+            {id:'cell',label:'Cell',text:'E. coli is the biological scaffold: its surface is part of the material being investigated.'},
+            {id:'membrane',label:'Membrane',text:'The anchor influences where the enzyme sits relative to the aqueous environment.'},
+            {id:'site',label:'Copper',text:'At the active-site scale, chemical and electronic processes enter the picture.'}
+          ]
+        },
+        {
+          label:'INP–BOD architecture',overline:'02 / ARCHITECTURE',
+          title:'One protein positions another',
+          body:'INP stands for ice nucleation protein. It can act as an anchor to display bilirubin oxidase (BOD) at the E. coli outer surface. The design combines a membrane-associated region with one exposed to water.',
+          caption:'Freehand schematic of the INP–BOD fusion. Shape, orientation, and distances do not reproduce the published structure.',
+          takeaway:'INP is not ice: it is a protein whose architecture can anchor BOD and may alter the interface with water.',
+          boundary:'The drawing cannot demonstrate proper expression or whether the enzyme retains a functional catalytic center.',
+          modes:[
+            {id:'anchor',label:'INP N',text:'The N-terminal region supports anchoring to the outer membrane, localizing the enzyme in the system.'},
+            {id:'membrane-anchor',label:'INP C',text:'The extracellular region bridges the anchor and BOD, contributing a domain known for its interactions with water.'},
+            {id:'enzyme',label:'BOD',text:'BOD faces the external medium in the schematic; folding and cofactor maturation must still preserve its function.'}
+          ]
+        },
+        {
+          label:'What AI predicts',overline:'03 / STRUCTURE PREDICTION',
+          title:'AI proposes a geometry',
+          body:'Structure models help assess whether a gene construct is plausible before it is made. In the study, a structure from the AlphaFold database informed the proposed organization of INP–BOD and its spatial relationship to the copper site.',
+          caption:'Fictional protein ribbon and sequence. The reported mean pLDDT 94.66 refers to the structure consulted in the study, not to experimentally proven membrane geometry or the entire interface.',
+          takeaway:'A prediction informs design and testable hypotheses, but never replaces experimental characterization.',
+          boundary:'pLDDT reflects local structural confidence. It does not prove real membrane orientation, fusion stability, hydration, catalytic selectivity, or electron-transfer rate.',
+          modes:[
+            {id:'sequence',label:'Sequence',text:'An amino-acid sequence is the input: it encodes possible structural arrangements.'},
+            {id:'fold',label:'Folding',text:'Predicted structure suggests questions about exposure, accessibility, and potential interference between domains.'},
+            {id:'limits',label:'Limits',text:'High confidence in a predicted fold is not experimental proof of the underlying physicochemical mechanism.'}
+          ]
+        },
+        {
+          label:'Hydropathy and water',overline:'04 / PHYSICOCHEMICAL DESCRIPTORS',
+          title:'What if water is part of the story?',
+          body:'The Kyte–Doolittle method translates protein sequence into a hydropathy profile: more hydrophilic or more hydrophobic regions. This descriptor helps motivate questions about INP–water interactions and the possible role of local hydration in redox behavior.',
+          caption:'Made-up curve showing how to read a Kyte–Doolittle plot. These are NOT calculated values for INP, BOD, or the paper. Water molecules are also illustrative.',
+          takeaway:'Experimental data, descriptors, and theory meet: hydropathy distributions can motivate hypotheses about hydration, water availability, and proton-coupled electron transfer (PCET).',
+          boundary:'Hydropathy does not directly measure a hydration shell. A mechanistic role for water in selectivity remains an interpretation to be tested, not something the algorithm has directly observed.',
+          modes:[
+            {id:'hydrophobic',label:'Hydrophobic',text:'In the original scale, relatively positive values point to regions with stronger hydrophobic character.'},
+            {id:'hydrophilic',label:'Hydrophilic',text:'Relatively negative regions indicate hydrophilic character and raise questions about water contact.'},
+            {id:'hypothesis',label:'Hypothesis',text:'INP may help organize water near BOD and affect the reaction. This is a mechanistic proposal informed by physicochemical context and experimental comparison.'}
+          ]
+        },
+        {
+          label:'Copper and charge',overline:'05 / CHARGE-TRANSFER MECHANISM',
+          title:'From structure to charge transfer',
+          body:'BOD is a multicopper enzyme: one T1 center and a T2/T3 cluster contain four Cu ions in total. The research asks how protein positioning, water access, and local environment relate to electron transfer and possibly proton-coupled electron transfer.',
+          caption:'Four schematic copper atoms. The dotted arrow represents a research question, not a computed electronic path or measured distance.',
+          takeaway:'Charge transfer is the research axis. Structure and hydration help generate mechanistic possibilities.',
+          boundary:'Neither a structure model nor a hydropathy plot alone determines ET rates, PCET contributions, or the microscopic origin of selectivity.',
+          modes:[
+            {id:'geometry',label:'Geometry',text:'Distinguishing the T1 site from the T2/T3 cluster is useful for locating the redox-active regions.'},
+            {id:'transfer',label:'ET / PCET',text:'Electron transfer, potentially coupled to proton movement, is a mechanistic target for both modeling and measurement.'},
+            {id:'unknown',label:'Limits',text:'An arrow represents a hypothesis. Assigning elementary steps needs appropriate experiments and dedicated models.'}
+          ]
+        },
+        {
+          label:'Experiment answers',overline:'06 / DATA & FEEDBACK',
+          title:'Experimental data have the final word',
+          body:'The research went beyond prediction: genetic construction, enzyme expression, copper reconstitution, characterization, and electrochemical measurements followed. The engineered system exhibited selective water oxidation with suppressed oxygen reduction under the reported conditions.',
+          caption:'Idealized research cycle. Boxes summarize steps discussed in the paper; this is not an experimental protocol.',
+          takeaway:'Our models are guided by experiments: models propose, data discriminate, and comparisons lead to new questions.',
+          boundary:'Observed activity is experimental evidence. The specific mechanistic hypothesis involving hydration and PCET deserves further targeted testing.',
+          modes:[
+            {id:'question',label:'Hypothesis',text:'Structure models and hydropathy descriptors frame questions about surfaces and microenvironments.'},
+            {id:'build',label:'Build',text:'The INP–BOD fusion is built and expressed; catalytic copper sites are subsequently reconstituted.'},
+            {id:'measure',label:'Measure',text:'Characterization and electrochemistry evaluate function, with controls and comparisons.'},
+            {id:'feedback',label:'Feedback',text:'Findings motivate new models: why does surface-anchored BOD behave differently from purified enzyme?'}
+          ]
+        }
+      ]
+    };
+
+    const state={language:'pt',chapter:0,mode:'cell'};
+    const artboard=document.getElementById('artboard');
+    const steps=document.getElementById('steps');
+    const modes=document.getElementById('modes');
+    const get=(id)=>document.getElementById(id);
+
+    function applyLanguage(){
+      const t=ui[state.language];
+      document.documentElement.lang=state.language==='pt'?'pt-BR':'en';
+      document.title=state.language==='pt'?'KonoLab · Advanced Materials | Modelagem multiescala e inteligência artificial':'KonoLab · Advanced Materials | Multiscale Modeling and Artificial Intelligence';
+      document.querySelectorAll('[data-i18n]').forEach((element)=>{element.textContent=t[element.dataset.i18n]||'';});
+      document.querySelectorAll('[data-rich]').forEach((element)=>{element.innerHTML=t[element.dataset.rich]||'';});
+      document.querySelectorAll('[data-svg-pt]').forEach((element)=>{element.textContent=element.dataset[state.language==='pt'?'svgPt':'svgEn']||'';});
+      get('pt').setAttribute('aria-pressed',String(state.language==='pt'));
+      get('en').setAttribute('aria-pressed',String(state.language==='en'));
+    }
+    function setMode(modeId){
+      const scene=scenes[state.language][state.chapter];
+      const found=scene.modes.find((mode)=>mode.id===modeId);
+      if(!found)return;
+      state.mode=modeId;
+      artboard.dataset.mode=modeId;
+      get('modeDescription').textContent=found.text;
+      modes.querySelectorAll('button').forEach((button)=>button.setAttribute('aria-pressed',String(button.dataset.mode===modeId)));
+    }
+    function render(){
+      applyLanguage();
+      const scene=scenes[state.language][state.chapter];
+      steps.replaceChildren();
+      scenes[state.language].forEach((item,index)=>{
+        const button=document.createElement('button');
+        button.type='button';button.className='step';button.setAttribute('aria-current',index===state.chapter?'step':'false');
+        const number=document.createElement('span');number.className='step-number';number.textContent=String(index+1).padStart(2,'0');
+        const name=document.createElement('span');name.className='step-name';name.textContent=item.label;
+        button.append(number,name);
+        button.addEventListener('click',()=>{state.chapter=index;state.mode=scenes[state.language][index].modes[0].id;render();});
+        steps.appendChild(button);
+      });
+      document.querySelectorAll('.scene').forEach((element)=>element.classList.toggle('is-active',Number(element.dataset.scene)===state.chapter));
+      get('figureOverline').textContent=scene.overline;
+      get('figureCount').textContent=String(state.chapter+1).padStart(2,'0')+' — 06';
+      get('figureCaption').textContent=scene.caption;
+      get('detailOverline').textContent='ADVANCED MATERIALS · '+String(state.chapter+1).padStart(2,'0')+' / 06';
+      get('detailTitle').textContent=scene.title;
+      get('detailBody').textContent=scene.body;
+      get('takeawayText').textContent=scene.takeaway;
+      get('boundaryText').textContent=scene.boundary;
+      modes.replaceChildren();
+      scene.modes.forEach((mode)=>{
+        const button=document.createElement('button');
+        button.type='button';button.className='mode';button.dataset.mode=mode.id;button.textContent=mode.label;
+        button.addEventListener('click',()=>setMode(mode.id));
+        modes.appendChild(button);
+      });
+      if(!scene.modes.some((mode)=>mode.id===state.mode))state.mode=scene.modes[0].id;
+      setMode(state.mode);
+      get('prev').disabled=state.chapter===0;
+      get('next').textContent=state.chapter===5?ui[state.language].finish:ui[state.language].next;
+    }
+    get('pt').addEventListener('click',()=>{state.language='pt';render();});
+    get('en').addEventListener('click',()=>{state.language='en';render();});
+    get('prev').addEventListener('click',()=>{if(state.chapter>0){state.chapter--;state.mode=scenes[state.language][state.chapter].modes[0].id;render();}});
+    get('next').addEventListener('click',()=>{state.chapter=(state.chapter+1)%6;state.mode=scenes[state.language][state.chapter].modes[0].id;render();});
+    steps.addEventListener('keydown',(event)=>{
+      if(event.key!=='ArrowRight'&&event.key!=='ArrowLeft')return;
+      event.preventDefault();
+      const direction=event.key==='ArrowRight'?1:-1;
+      state.chapter=Math.min(5,Math.max(0,state.chapter+direction));
+      state.mode=scenes[state.language][state.chapter].modes[0].id;render();
+      steps.children[state.chapter].focus();
+    });
+    render();
+    if(new URLSearchParams(location.search).get('embed')==='1'){
+      document.body.classList.add('embedded');
+      const reportHeight=()=>window.parent.postMessage({type:'konolab:multi:height',height:Math.ceil(document.querySelector('.workshop').getBoundingClientRect().height)+8},location.origin);
+      window.addEventListener('message',event=>{
+        if(event.origin!==location.origin||!event.data||typeof event.data!=='object')return;
+        if(event.data.type==='konolab:language'&&['pt','en'].includes(event.data.language)){
+          state.language=event.data.language;
+          render();
+          reportHeight();
+        }
+        if(event.data.type==='konolab:multi:select'&&Number.isInteger(event.data.index)&&event.data.index>=0&&event.data.index<6){
+          state.chapter=event.data.index;
+          state.mode=scenes[state.language][state.chapter].modes[0].id;
+          render();
+          reportHeight();
+        }
+      });
+      if('ResizeObserver' in window)new ResizeObserver(reportHeight).observe(document.querySelector('.workshop'));
+      window.addEventListener('load',reportHeight);
+      requestAnimationFrame(reportHeight);
+      window.parent.postMessage({type:'konolab:multi:ready'},location.origin);
+    }
+  })();
+</script>
+<script defer src="./research-mobile-explorer.js?rev=research-mobile-31"></script>
+</body>
+</html>

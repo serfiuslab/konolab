@@ -1,0 +1,44 @@
+/* Mobile-only layout of the published scientific modules. Their SVG and
+   scientific content is unchanged; controls are relocated, not duplicated. */
+.mobile-ux-dock,.mobile-ux-choices{display:none}
+.mobile-ux-details{display:contents}
+@media(max-width:700px){
+  body.embedded .viewer,body.embedded .deck,body.embedded .workshop-body{display:flex!important;flex-direction:column!important;min-height:0!important}
+  body.embedded.research-guided-mobile .tabs,body.embedded.research-guided-mobile .chapters,body.embedded.research-guided-mobile .chapter-nav,body.embedded.research-guided-mobile .chapter{display:none!important}
+  body.embedded .visual,body.embedded .art-area,body.embedded .viewer:not(main.viewer){flex-shrink:0;min-width:0}
+  body.embedded .mobile-ux-dock{display:flex;flex-direction:column;gap:12px;position:relative;z-index:2;padding:14px 14px 12px;background:color-mix(in srgb,var(--panel,#15232c) 87%,#06090e);border-top:1px solid var(--line,#464554);border-bottom:1px solid var(--line,#464554)}
+  .mobile-ux-heading{display:flex;gap:13px;align-items:baseline;min-width:0}
+  .mobile-ux-progress{height:3px;background:var(--line,#3d4851);overflow:hidden;border-radius:10px}
+  .mobile-ux-progress>span{display:block;height:100%;width:20%;background:var(--yellow,#f5cc45);transition:width .25s ease;border-radius:10px}
+  .mobile-ux-count{flex:0 0 auto;font:700 11px/1.4 ui-monospace,monospace;color:var(--yellow,#f5cc45);white-space:nowrap}
+  .mobile-ux-title{font:600 15px/1.35 system-ui,sans-serif;color:var(--text,var(--ink,#f4f0e8));overflow-wrap:anywhere}
+  .mobile-ux-buttons{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:7px}
+  .mobile-ux-buttons button{display:flex;align-items:center;justify-content:center;min-height:44px;padding:9px 10px;border-radius:5px;border:1px solid var(--line,#58616a);background:#171f28;color:var(--text,var(--ink,#f6f6f6));font:700 12px/1.25 system-ui,sans-serif;cursor:pointer}
+  .mobile-ux-buttons button:disabled{opacity:.34;cursor:not-allowed}
+  .mobile-ux-buttons button:focus-visible{outline:2px solid var(--yellow,#f5cc45);outline-offset:2px}
+  .mobile-ux-buttons .mobile-ux-next{background:var(--yellow,#f5ca3c);color:#181a1f;border-color:var(--yellow,#f5ca3c)}
+  .mobile-ux-buttons .mobile-ux-explain{justify-self:stretch;background:transparent;color:var(--yellow,#f5ca3c);border-color:color-mix(in srgb,var(--yellow,#f5ca3c) 46%,#38404a)}
+  .mobile-ux-choices{display:flex;flex-direction:column;gap:8px;padding:12px 14px;background:var(--panel,#141923);border-bottom:1px solid var(--line,#3b414a)}
+  .mobile-ux-choices.is-empty{display:none}
+  .mobile-ux-choices .step-pills,.mobile-ux-choices .modes,.mobile-ux-choices .mode-list,.mobile-ux-choices .choicewrap,.mobile-ux-choices .focus{display:flex;flex-wrap:wrap;gap:7px;margin:0;min-width:0}
+  .mobile-ux-choices button{min-height:42px;flex:1 1 auto}
+  .mobile-ux-choices .widget{padding:0;margin:0;border:0;min-height:0}
+  .mobile-ux-choices .mode-label,.mobile-ux-choices .focus-label,.mobile-ux-choices .widgetlabel{font-size:10px;margin:0 0 4px}
+  .mobile-ux-choices .mode-description{font-size:12px;line-height:1.5;margin:3px 0}
+  .mobile-ux-details{display:none!important}
+  .mobile-ux-details.is-expanded{display:block!important;border-top:1px solid var(--line,#42464a)}
+  body.embedded .mobile-ux-details .readout,body.embedded .mobile-ux-details .details,body.embedded .mobile-ux-details .copy{padding:19px 16px 23px;border:0;min-height:0}
+  body.embedded .mobile-ux-details .ctrl,body.embedded .mobile-ux-details .pager,body.embedded .mobile-ux-details .detail-controls,body.embedded .mobile-ux-details .page-buttons{display:none!important}
+  body.embedded .mobile-ux-details .counter,body.embedded .mobile-ux-details .num{font-size:26px;margin:5px 0}
+  body.embedded .mobile-ux-details h2{font-size:26px;margin:8px 0 12px}
+  body.embedded .visual svg{max-height:300px}
+  body.embedded .artboard{min-height:250px}
+  body.embedded .stage{min-height:240px}
+  body.embedded .viewer-caption,body.embedded .visual-caption,body.embedded .figure-caption{padding:8px 13px;font-size:11px;line-height:1.4;min-height:0}
+}
+@media(max-width:700px) and (prefers-reduced-motion:no-preference){
+  body.embedded .spectra-path{animation-duration:1.8s}
+  body.embedded .glow,body.embedded .pulse,body.embedded .float,body.embedded .float-delayed,body.embedded .chem-orbital,body.embedded .reaction-halo,body.embedded .outercharge{animation-duration:1.9s}
+  body.embedded .scan,body.embedded .flow,body.embedded .electron-arrow,body.embedded .proton-arrow{animation-duration:2s}
+  body.embedded .layer-1,body.embedded .layer-2{transition-duration:.9s}
+}

@@ -1,0 +1,421 @@
+{
+  "source": "OpenAlex",
+  "orcid": "0000-0001-7062-5450",
+  "snapshot_date": "2026-11-26",
+  "records": [
+    {
+      "title": "Covalent sp³ rehybridization governs charge transport at functionalized graphene electrochemical interfaces",
+      "year": 2027,
+      "date": "2026-11-24",
+      "type": "article",
+      "venue": "Surfaces and Interfaces",
+      "doi": "https://doi.org/10.1016/j.surfin.2026.111324",
+      "citations": 0
+    },
+    {
+      "title": "Isotopic control of safranin O photophysics revealed by combined spectroscopy–DFT analysis and validated in energized mitochondrial membrane models",
+      "year": 2026,
+      "date": "2026-11-24",
+      "type": "article",
+      "venue": "ACS Omega",
+      "doi": "https://doi.org/10.1021/acsomega.6c07742",
+      "citations": 0
+    },
+    {
+      "title": "Imine-metal complexes showing remarkable antiparasitic activity against Trypanosoma cruzi: different modes of action modulated by the ligand and the metal ion",
+      "year": 2026,
+      "date": "2026-06-04",
+      "type": "article",
+      "venue": "Chemico-Biological Interactions",
+      "doi": "https://doi.org/10.1016/j.cbi.2026.112191",
+      "citations": 0
+    },
+    {
+      "title": "Protein local conductance in quantum bioelectrochemistry via Landauer–Marcus kinetics",
+      "year": 2026,
+      "date": "2026-01-31",
+      "type": "article",
+      "venue": "Electrochimica Acta",
+      "doi": "https://doi.org/10.1016/j.electacta.2026.148348",
+      "citations": 0
+    },
+    {
+      "title": "Confinement of Organic Molecules in Microporous Electrodes for Enhanced Energy Storage",
+      "year": 2025,
+      "date": "2025-11-11",
+      "type": "article",
+      "venue": "ACS Applied Energy Materials",
+      "doi": "https://doi.org/10.1021/acsaem.5c01973",
+      "citations": 0
+    },
+    {
+      "title": "Ciprofloxacin (Zwitterion, Chloride, and Sodium Forms): Experimental and DFT Characterization by Vibrational and Solid-State NMR Spectroscopies",
+      "year": 2025,
+      "date": "2025-10-11",
+      "type": "article",
+      "venue": "ACS Omega",
+      "doi": "https://doi.org/10.1021/acsomega.5c06384",
+      "citations": 12
+    },
+    {
+      "title": "Bioelectrochemical Systems: Prioritizing Energy Density, Long-Term Stability, and Validation",
+      "year": 2025,
+      "date": "2025-08-20",
+      "type": "review",
+      "venue": "ACS Energy Letters",
+      "doi": "https://doi.org/10.1021/acsenergylett.5c01678",
+      "citations": 12
+    },
+    {
+      "title": "Genetic Surfaceome E. coli Reprogramming Enables Selective Water Oxidation",
+      "year": 2025,
+      "date": "2025-08-15",
+      "type": "article",
+      "venue": "Advanced Materials",
+      "doi": "https://doi.org/10.1002/adma.202508100",
+      "citations": 1
+    },
+    {
+      "title": "Green synthesis of silver nanoparticle composites with cashew gum and curcumin: Development of nano-structured products based on natural polymer for forensic human identification applications",
+      "year": 2025,
+      "date": "2025-07-24",
+      "type": "article",
+      "venue": "International Journal of Biological Macromolecules",
+      "doi": "https://doi.org/10.1016/j.ijbiomac.2025.146199",
+      "citations": 4
+    },
+    {
+      "title": "Integration of experimental techniques and computational modeling to elucidate charge stabilization mechanisms of ferrocene encapsulated in β-cyclodextrin",
+      "year": 2025,
+      "date": "2025-05-27",
+      "type": "article",
+      "venue": "Electrochimica Acta",
+      "doi": "https://doi.org/10.1016/j.electacta.2025.146563",
+      "citations": 3
+    },
+    {
+      "title": "Redox-Guided DNA Scanning by the Dynamic Repair Enzyme Endonuclease III",
+      "year": 2025,
+      "date": "2025-02-04",
+      "type": "article",
+      "venue": "Biochemistry",
+      "doi": "https://doi.org/10.1021/acs.biochem.4c00621",
+      "citations": 2
+    },
+    {
+      "title": "Detection and distinction of amino acids and post-translational modifications with gold nanojunctions",
+      "year": 2025,
+      "date": "2025-01-29",
+      "type": "article",
+      "venue": "Nanoscale",
+      "doi": "https://doi.org/10.1039/d4nr03359k",
+      "citations": 4
+    },
+    {
+      "title": "Novel tryptophyllin peptides from Physalaemus centralis inhibit oxidative stress-induced endothelial dysfunction in rat aorta preparation",
+      "year": 2025,
+      "date": "2025-01-10",
+      "type": "article",
+      "venue": "Toxicon",
+      "doi": "https://doi.org/10.1016/j.toxicon.2025.108234",
+      "citations": 2
+    },
+    {
+      "title": "Shape-responsive host–guest chemistry: metal-free tetracationic porphyrin nonplanarity promoted by clay mineral interactions assessed by theoretical simulations",
+      "year": 2024,
+      "date": "2024-12-18",
+      "type": "article",
+      "venue": "Dalton Transactions",
+      "doi": "https://doi.org/10.1039/d4dt03437f",
+      "citations": 0
+    },
+    {
+      "title": "Molecular Mechanism and Electrostatic Effect Enabling Symmetric All-Quinone Aqueous Redox Flow Batteries",
+      "year": 2024,
+      "date": "2024-07-23",
+      "type": "article",
+      "venue": "ACS Sustainable Chemistry & Engineering",
+      "doi": "https://doi.org/10.1021/acssuschemeng.3c08218",
+      "citations": 11
+    },
+    {
+      "title": "Self‐Gelling Quinone‐Based Wearable Microbattery",
+      "year": 2024,
+      "date": "2024-06-09",
+      "type": "article",
+      "venue": "Advanced Materials Technologies",
+      "doi": "https://doi.org/10.1002/admt.202400623",
+      "citations": 7
+    },
+    {
+      "title": "Exploring electron transfer: Bioinspired, biomimetics, and bioelectrochemical systems for sustainable energy and Value-Added compound synthesis",
+      "year": 2024,
+      "date": "2024-06-01",
+      "type": "article",
+      "venue": "Applied Physics Reviews",
+      "doi": "https://doi.org/10.1063/5.0204996",
+      "citations": 19
+    },
+    {
+      "title": "Reactivity of amino acids and short peptide sequences: identifying bioactive compounds via DFT calculations",
+      "year": 2024,
+      "date": "2024-05-03",
+      "type": "article",
+      "venue": "Molecular Diversity",
+      "doi": "https://doi.org/10.1007/s11030-024-10868-y",
+      "citations": 5
+    },
+    {
+      "title": "Natural cordiaquinones as strategies to inhibit the growth and biofilm formation of methicillin-sensitive and methicillin-resistantStaphylococcusspp",
+      "year": 2023,
+      "date": "2023-07-25",
+      "type": "article",
+      "venue": "Journal of Applied Microbiology",
+      "doi": "https://doi.org/10.1093/jambio/lxad162",
+      "citations": 3
+    },
+    {
+      "title": "Neuroprotective effects on microglia and insights into the structure–activity relationship of an antioxidant peptide isolated from Pelophylax perezi",
+      "year": 2022,
+      "date": "2022-04-23",
+      "type": "article",
+      "venue": "Journal of Cellular and Molecular Medicine",
+      "doi": "https://doi.org/10.1111/jcmm.17292",
+      "citations": 18
+    },
+    {
+      "title": "Computer Simulation: Biomolecules on Surfaces",
+      "year": 2022,
+      "date": "2022-04-09",
+      "type": "book-chapter",
+      "venue": "Springer eBooks",
+      "doi": "https://doi.org/10.1007/978-3-030-94988-4_1",
+      "citations": 0
+    },
+    {
+      "title": "The peptide secreted at the water to land transition in a model amphibian has antioxidant effects",
+      "year": 2021,
+      "date": "2021-11-10",
+      "type": "article",
+      "venue": "Proceedings of the Royal Society B Biological Sciences",
+      "doi": "https://doi.org/10.1098/rspb.2021.1531",
+      "citations": 17
+    },
+    {
+      "title": "A three component-based van der Waals surface vertically designed for biomolecular recognition enhancement",
+      "year": 2021,
+      "date": "2021-02-22",
+      "type": "article",
+      "venue": "Electrochimica Acta",
+      "doi": "https://doi.org/10.1016/j.electacta.2021.138025",
+      "citations": 20
+    },
+    {
+      "title": "Acetylated cashew-gum-based silver nanoparticles for the development of latent fingerprints on porous surfaces",
+      "year": 2020,
+      "date": "2020-10-23",
+      "type": "article",
+      "venue": "Environmental Nanotechnology Monitoring & Management",
+      "doi": "https://doi.org/10.1016/j.enmm.2020.100383",
+      "citations": 14
+    },
+    {
+      "title": "Selective dissociation of benzoic acid on carbonate surfaces: A density functional theory perspective",
+      "year": 2020,
+      "date": "2020-07-02",
+      "type": "article",
+      "venue": "Applied Surface Science",
+      "doi": "https://doi.org/10.1016/j.apsusc.2020.147103",
+      "citations": 14
+    },
+    {
+      "title": "The Antioxidant Peptide Salamandrin-I: First Bioactive Peptide Identified from Skin Secretion of Salamandra Genus (Salamandra salamandra)",
+      "year": 2020,
+      "date": "2020-03-27",
+      "type": "article",
+      "venue": "Biomolecules",
+      "doi": "https://doi.org/10.3390/biom10040512",
+      "citations": 49
+    },
+    {
+      "title": "Nanomechanical Recognition and Discrimination of Volatile Molecules by Au Nanocages Deposited on Membrane-Type Surface Stress Sensors",
+      "year": 2020,
+      "date": "2020-03-18",
+      "type": "article",
+      "venue": "ACS Applied Nano Materials",
+      "doi": "https://doi.org/10.1021/acsanm.0c00115",
+      "citations": 18
+    },
+    {
+      "title": "A combined Far-FTIR, FTIR Spectromicroscopy, and DFT Study of the Effect of DNA Binding on the [4Fe4S] Cluster Site in EndoIII",
+      "year": 2020,
+      "date": "2020-02-06",
+      "type": "article",
+      "venue": "Scientific Reports",
+      "doi": "https://doi.org/10.1038/s41598-020-58531-4",
+      "citations": 46
+    },
+    {
+      "title": "Intercalation of Apocarotenoids from Annatto (Bixa orellana L.) into Layered Double Hydroxides",
+      "year": 2020,
+      "date": "2020-01-01",
+      "type": "article",
+      "venue": "Journal of the Brazilian Chemical Society",
+      "doi": "https://doi.org/10.21577/0103-5053.20200065",
+      "citations": 16
+    },
+    {
+      "title": "Theoretical UV-Vis spectra of tetracationic porphyrin: effects of environment on electronic spectral properties",
+      "year": 2019,
+      "date": "2019-08-20",
+      "type": "article",
+      "venue": "Journal of Molecular Modeling",
+      "doi": "https://doi.org/10.1007/s00894-019-4149-6",
+      "citations": 13
+    },
+    {
+      "title": "Antifungal and anti-inflammatory potential of eschweilenol C-rich fraction derived from Terminalia fagifolia Mart",
+      "year": 2019,
+      "date": "2019-05-14",
+      "type": "article",
+      "venue": "Journal of Ethnopharmacology",
+      "doi": "https://doi.org/10.1016/j.jep.2019.111941",
+      "citations": 31
+    },
+    {
+      "title": "Acetylated cashew gum-based nanoparticles for the incorporation of alkaloid epiisopiloturine",
+      "year": 2019,
+      "date": "2019-01-31",
+      "type": "article",
+      "venue": "International Journal of Biological Macromolecules",
+      "doi": "https://doi.org/10.1016/j.ijbiomac.2019.01.206",
+      "citations": 45
+    },
+    {
+      "title": "Interplay of non-uniform charge distribution on the electrochemical modification of graphene",
+      "year": 2018,
+      "date": "2018-08-09",
+      "type": "article",
+      "venue": "Nanoscale",
+      "doi": "https://doi.org/10.1039/c8nr03893g",
+      "citations": 42
+    },
+    {
+      "title": "Lycopene-rich extract from red guava ( Psidium guajava L.) displays cytotoxic effect against human breast adenocarcinoma cell line MCF-7 via an apoptotic-like pathway",
+      "year": 2017,
+      "date": "2017-10-27",
+      "type": "article",
+      "venue": "Food Research International",
+      "doi": "https://doi.org/10.1016/j.foodres.2017.10.045",
+      "citations": 71
+    },
+    {
+      "title": "From Single Asphaltenes and Resins to Nanoaggregates: A Computational Study",
+      "year": 2017,
+      "date": "2017-10-04",
+      "type": "article",
+      "venue": "Energy & Fuels",
+      "doi": "https://doi.org/10.1021/acs.energyfuels.7b02002",
+      "citations": 31
+    },
+    {
+      "title": "Protein Oligomerization Based on Brønsted Acid Reaction",
+      "year": 2017,
+      "date": "2017-03-15",
+      "type": "article",
+      "venue": "ACS Catalysis",
+      "doi": "https://doi.org/10.1021/acscatal.7b00272",
+      "citations": 16
+    },
+    {
+      "title": "Supramolecular assembly in the epiisopiloturine hydrochloride salt",
+      "year": 2017,
+      "date": "2017-02-05",
+      "type": "article",
+      "venue": "Journal of Molecular Structure",
+      "doi": "https://doi.org/10.1016/j.molstruc.2017.01.081",
+      "citations": 1
+    },
+    {
+      "title": "LAPONITE®-pilocarpine hybrid material: experimental and theoretical evaluation of pilocarpine conformation",
+      "year": 2017,
+      "date": "2017-01-01",
+      "type": "article",
+      "venue": "RSC Advances",
+      "doi": "https://doi.org/10.1039/c7ra02017a",
+      "citations": 37
+    },
+    {
+      "title": "Structural and spectroscopic characterization of epiisopiloturine-metal complexes, and anthelmintic activity vs. S. mansoni",
+      "year": 2016,
+      "date": "2016-04-26",
+      "type": "article",
+      "venue": "Journal of Coordination Chemistry",
+      "doi": "https://doi.org/10.1080/00958972.2016.1182162",
+      "citations": 12
+    },
+    {
+      "title": "Adsorption of asphaltenes on the calcite (10.4) surface by first-principles calculations",
+      "year": 2016,
+      "date": "2016-01-01",
+      "type": "article",
+      "venue": "RSC Advances",
+      "doi": "https://doi.org/10.1039/c6ra19307b",
+      "citations": 40
+    },
+    {
+      "title": "Metal coordination study at Ag and Cd sites in crown thioether complexes through DFT calculations and hyperfine parameters",
+      "year": 2015,
+      "date": "2015-03-28",
+      "type": "article",
+      "venue": "Journal of Molecular Modeling",
+      "doi": "https://doi.org/10.1007/s00894-015-2642-0",
+      "citations": 2
+    },
+    {
+      "title": "Robustness of DFT predictions of the charge transfer mechanism for self-assembled monolayers modi.ed with Ferrocene on Au(111)",
+      "year": 2015,
+      "date": "2015-01-01",
+      "type": "article",
+      "venue": "Journal of Self-Assembly and Molecular Electronics (SAME)",
+      "doi": "https://doi.org/10.13052/jsame2245-4551.2015004",
+      "citations": 0
+    },
+    {
+      "title": "Electronic Structure of Self-Assembled Monolayers Modified with Ferrocene on a Gold Surface: Evidence of Electron Tunneling",
+      "year": 2014,
+      "date": "2014-09-24",
+      "type": "article",
+      "venue": "The Journal of Physical Chemistry C",
+      "doi": "https://doi.org/10.1021/jp506425c",
+      "citations": 17
+    },
+    {
+      "title": "Industrial Scale Isolation, Structural and Spectroscopic Characterization of Epiisopiloturine from Pilocarpus microphyllus Stapf Leaves: A Promising Alkaloid against Schistosomiasis",
+      "year": 2013,
+      "date": "2013-06-26",
+      "type": "article",
+      "venue": "PLoS ONE",
+      "doi": "https://doi.org/10.1371/journal.pone.0066702",
+      "citations": 44
+    },
+    {
+      "title": "Electric field gradient and electronic properties of crown thioether compounds",
+      "year": 2010,
+      "date": "2010-04-01",
+      "type": "article",
+      "venue": "Hyperfine Interactions",
+      "doi": "https://doi.org/10.1007/s10751-010-0246-8",
+      "citations": 3
+    },
+    {
+      "title": "Electric field gradient and electronic properties of crown thioether compounds",
+      "year": 2010,
+      "date": "2010-01-01",
+      "type": "book-chapter",
+      "venue": "Springer eBooks",
+      "doi": "https://doi.org/10.1007/978-94-007-1269-0_7",
+      "citations": 0
+    }
+  ]
+}

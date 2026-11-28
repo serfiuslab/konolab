@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="KonoLab interactive scientific atlas: carbon electrodes, graphene functionalization, DFT–NEGF and lamellar interfaces.">
+  <title>KonoLab · Eletrodos e interfaces</title>
+  <style>
+    :root{--bg:#0b1824;--panel:#12273a;--line:#35566f;--blue:#90d4fb;--soft:#a9c7db;--yellow:#f4d47e;--green:#8adbbf;--text:#e9f3fa;--serif:Georgia,Cambria,"Times New Roman",serif;--sans:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 65% 0%,#163a58,transparent 62%),var(--bg);color:var(--text);font:16px/1.65 var(--sans);min-width:320px}
+    button{font:inherit;cursor:pointer}a{color:var(--yellow)}button:focus-visible,a:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+    .wrapper{max-width:1450px;width:min(100% - 34px,1450px);margin:auto;padding:24px 0}
+    .mast{display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--line);gap:12px}.mast strong{font:400 30px var(--serif)}.mast strong span{color:var(--yellow)}
+    .lang{display:flex;gap:3px;padding:4px;border:1px solid #5786a6;border-radius:30px}.lang button{border:0;border-radius:25px;padding:5px 13px;color:var(--soft);background:transparent;font-size:12px}.lang button[aria-pressed=true]{color:#0f2433;background:var(--blue);font-weight:850}
+    .lead{display:flex;justify-content:space-between;align-items:end;gap:18px;padding:27px 0 24px}.lead-copy{max-width:950px}
+    .eyebrow{font-size:11px;color:var(--blue);font-weight:900;letter-spacing:.15em}.lead h1{font:400 clamp(31px,4.2vw,54px)/1.1 var(--serif);margin:9px 0 12px;letter-spacing:-.03em}
+    .lead p{margin:0;color:var(--soft);font-size:16px;line-height:1.75}.paper{flex:0 0 205px;padding-left:16px;border-left:2px solid var(--blue)}.paper span{font-size:11px;font-weight:850;letter-spacing:.12em;color:var(--blue)}.paper a{display:block;margin-top:8px;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+    .deck{display:grid;grid-template-columns:188px minmax(0,1fr) 335px;background:#101f2d;border:1px solid #446681;min-height:555px}
+    .chapter{padding:20px 11px;border-right:1px solid var(--line)}.chapter small{display:block;margin:0 8px 14px;color:#8fb8d6;letter-spacing:.12em;font-weight:850;font-size:10px}
+    .chapter-buttons{display:grid;gap:9px}.chapter-buttons button{display:flex;gap:10px;text-align:left;padding:12px 9px;min-height:70px;background:transparent;border:1px solid transparent;border-radius:8px;color:#aac1d0;font-size:13px;line-height:1.4}
+    .chapter-buttons button span{color:#81c7f6;font:800 11px/1.75 var(--sans)}.chapter-buttons button:hover{background:#203c52}.chapter-buttons button[aria-current=step]{border-color:#4a9bcf;background:#234762;color:#fff}
+    .viewer{display:flex;min-width:0;flex-direction:column;border-right:1px solid var(--line)}
+    .viewer-top{display:flex;justify-content:space-between;padding:14px 18px;font-size:11px;color:#8fc6e9;letter-spacing:.1em;font-weight:850}
+    .stage{background:radial-gradient(ellipse at 48% 52%,#20425e,transparent 70%);min-height:385px;display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden;flex:1}
+    .stage:before{content:"";position:absolute;inset:0;opacity:.4;pointer-events:none;background-image:radial-gradient(#86b3d73c 1px,transparent 1px);background-size:19px 19px;z-index:-1}
+    .stage svg{display:block;width:100%;max-width:760px;height:auto;max-height:390px;padding:9px;overflow:visible}
+    .svg-field{fill:#10263a;stroke:#4d87ad;stroke-width:1.7}.svg-muted{fill:#b6d0df;font:bold 12px var(--sans)}.svg-big{fill:#eaf6ff;font:bold 19px var(--sans)}.svg-mono{fill:#94c7e9;font:11px ui-monospace,monospace;letter-spacing:.04em}
+    .svg-blue{stroke:#8bd0fb;fill:none;stroke-width:3}.svg-yellow{stroke:#f1cc73;fill:none;stroke-width:3}.svg-green{stroke:#92ddc4;fill:none;stroke-width:2.5}
+    .structure,.mechanism{transition:opacity .25s}.stage[data-mode=structure] .mechanism,.stage[data-mode=mechanism] .structure{opacity:.19}
+    .float{animation:float 4.2s ease-in-out infinite}.float-delayed{animation:float 4.2s ease-in-out -1.8s infinite}.flow{animation:flow 8s linear infinite;stroke-dasharray:7 8}.pulse{animation:pulse 3.1s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+    @keyframes float{50%{transform:translateY(-9px)}}@keyframes flow{to{stroke-dashoffset:-120}}@keyframes pulse{50%{opacity:.42;transform:scale(1.08)}}
+    .viewer-caption{border-top:1px solid var(--line);min-height:62px;padding:12px 18px;font-size:13px;color:#a6c7dc;line-height:1.6}
+    .copy{padding:23px;display:flex;flex-direction:column;gap:13px;min-width:0}.copy-kicker{color:var(--blue);font-size:11px;letter-spacing:.13em;font-weight:900}
+    .copy h2{font:400 31px/1.13 var(--serif);letter-spacing:-.02em;margin:0}.copy>p{margin:0;color:#c6d7e5;font-size:15px;line-height:1.7}
+    .callout{padding:13px;border-left:3px solid var(--green);background:#153b3b;color:#dbf5e9;font-size:13px;line-height:1.65}
+    .callout b,.limit b{display:block;color:var(--green);font-size:10px;letter-spacing:.12em;margin-bottom:5px}
+    .limit{padding:13px;border-left:3px solid var(--yellow);background:#302c28;color:#e7d9c5;font-size:13px;line-height:1.65}.limit b{color:var(--yellow)}
+    .focus-label{font-size:11px;font-weight:850;letter-spacing:.09em;color:#9bbfd8}.focus{display:flex;flex-wrap:wrap;gap:7px}
+    .focus button{border:1px solid #477394;color:#c3dced;background:#19354d;border-radius:6px;font-size:12px;font-weight:750;padding:8px 11px}.focus button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#11273a}
+    .page-buttons{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:14px;margin-top:auto}.page-buttons button{flex:1;background:transparent;color:#eef6fa;border:1px solid #4e7695;border-radius:7px;font-size:12px;font-weight:800;padding:10px}
+    .page-buttons button:last-child{background:var(--blue);color:#0e2638;border-color:var(--blue)}.page-buttons button:disabled{opacity:.3;cursor:default}
+    .foot{font-size:13px;line-height:1.65;color:#94b6cd;padding-top:17px}.foot a{text-decoration:underline;text-underline-offset:3px}
+    body.embedded{background:#0e1b28}body.embedded .wrapper{width:100%;max-width:none;padding:0}body.embedded .mast,body.embedded .paper,body.embedded .foot{display:none}body.embedded .lead{padding:20px 22px 19px}.embedded .lead h1{font-size:40px}.embedded .deck{border:0;border-top:1px solid var(--line)}
+    @media(max-width:1120px){.deck{grid-template-columns:155px minmax(0,1fr) 285px}.chapter{padding:15px 7px}.copy{padding:18px}.copy h2{font-size:27px}}
+    @media(max-width:880px){.deck{grid-template-columns:minmax(0,1fr) 290px}.chapter{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--line)}.chapter small{display:none}.chapter-buttons{display:flex;gap:7px;overflow-x:auto}.chapter-buttons button{min-width:180px;min-height:58px}.stage{min-height:315px}}
+    @media(max-width:665px){.lead{display:block}.lead h1,.embedded .lead h1{font-size:33px}.paper{margin-top:18px}.deck{display:block}.chapter{padding:10px}.chapter-buttons button{min-width:165px;font-size:12px}.viewer{border-right:0}.stage{min-height:260px}.stage svg{max-height:310px}.viewer-caption{font-size:12px}.copy{border-top:1px solid var(--line);padding:20px}.copy h2{font-size:30px}.copy>p{font-size:15px}.embedded .lead{padding:18px 17px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+  </style>
+  <link rel="stylesheet" href="./research-mobile-explorer.css?rev=research-mobile-32">
+</head>
+<body>
+<div class="wrapper">
+  <div class="mast"><strong>Kono<span>Lab</span> · Atlas científico</strong><div class="lang"><button id="lang-pt" type="button" aria-pressed="true">PT</button><button id="lang-en" type="button" aria-pressed="false">EN</button></div></div>
+  <header class="lead"><div class="lead-copy"><div class="eyebrow" id="case-tag"></div><h1 id="case-title"></h1><p id="case-intro"></p></div><div class="paper"><span id="paper-status"></span><a id="paper-link" target="_blank" rel="noopener noreferrer"></a></div></header>
+  <main class="deck">
+    <nav class="chapter" aria-label="Cenas científicas"><small id="chapter-label"></small><div id="chapters" class="chapter-buttons"></div></nav>
+    <section class="viewer"><div class="viewer-top"><span id="view-label"></span><span id="view-count">01 / 04</span></div><div id="stage" class="stage" data-mode="both" role="img" aria-label="Diagrama científico didático"></div><div id="view-caption" class="viewer-caption"></div></section>
+    <aside class="copy"><div id="copy-kicker" class="copy-kicker"></div><h2 id="copy-title"></h2><p id="copy-body"></p><div class="focus-label" id="focus-label"></div><div class="focus"><button id="focus-all" aria-pressed="true"></button><button id="focus-structure" aria-pressed="false"></button><button id="focus-mechanism" aria-pressed="false"></button></div><div class="callout"><b id="evidence-label"></b><span id="copy-evidence"></span></div><div class="limit"><b id="limit-label"></b><span id="copy-limit"></span></div><div class="page-buttons"><button id="prev"></button><button id="next"></button></div></aside>
+  </main>
+  <div class="foot" id="foot-note"></div>
+</div>
+<script>
+(() => {
+  "use strict";
+  const query = new URLSearchParams(location.search);
+  const embedded = query.get("embed") === "1";
+  const caseName = ["carbon","nanoscale","surfaces","dalton"].includes(query.get("case")) ? query.get("case") : "carbon";
+  const $ = id => document.getElementById(id);
+  const origin = location.origin;
+  const papers = {
+    carbon:{doi:"https://doi.org/10.1021/acsaem.5c01973",paper:"ACS Applied Energy Materials · 2025",status:"PEER REVIEWED"},
+    nanoscale:{doi:"https://doi.org/10.1039/C8NR03893G",paper:"Nanoscale · 2018",status:"PEER REVIEWED"},
+    surfaces:{doi:"https://doi.org/10.1016/j.surfin.2026.111324",paper:"Surfaces and Interfaces · 104 (2027)",status:"PUBLISHED"},
+    dalton:{doi:"https://doi.org/10.1039/D4DT03437F",paper:"Dalton Transactions · 2025",status:"PEER REVIEWED"}
+  };
+  const dict = {
+    pt:{
+      common:{chapter:"PERCURSO CIENTÍFICO",view:"ESQUEMA INTERATIVO · ILUSTRATIVO",all:"Visão geral",structure:"Estrutura",mechanism:"Mecanismo",focus:"EXPLORAR CAMADAS DO DESENHO",evidence:"O QUE O ARTIGO MOSTRA",limit:"COMO INTERPRETAR",prev:"Anterior",next:"Próxima",restart:"Recomeçar",status:"FONTE ORIGINAL",foot:"Esquemas didáticos autorais; sem dados brutos, coordenadas ou resultados calculados nesta visualização."},
+      carbon:{tag:"CARBONO MICROPOROSO · HARVARD / IFSP",title:"Quando o poro muda a bateria",intro:"Moléculas orgânicas confinadas em eletrodos de carbono podem apresentar comportamento redox diferente daquele observado em solução livre.",steps:[
+        {tag:"ARQUITETURA",title:"Uma cidade de poros",body:"Eletrodos não são superfícies perfeitamente lisas. Nos microporos, com menos de 2 nm de largura, as moléculas e os íons ocupam um espaço restrito. A composição local pode deixar de se comportar como a solução externa.",evidence:"O trabalho combina caracterização de superfícies, medidas eletroquímicas e modelagem de ambientes microporosos.",limit:"O desenho não representa a geometria real nem uma distribuição experimental de tamanhos de poros.",caption:"Comparação conceitual: acesso a poros maiores versus confinamento em microporos."},
+        {tag:"ELETROQUÍMICA",title:"O potencial redox pode mudar",body:"O confinamento altera o ambiente eletrostático e a energia das espécies carregadas. Por isso, o potencial redox pode se deslocar em relação ao valor encontrado em ambientes não confinados.",evidence:"Os autores observaram deslocamentos de potencial redox de até 252 mV.",limit:"As linhas são esquemáticas; não representam uma voltametria medida nem o sentido ou valor de um sistema específico.",caption:"Curvas conceituais em dois ambientes; o resultado de até 252 mV é extraído do artigo."},
+        {tag:"TEORIA + EXPERIMENTO",title:"Duas escalas de explicação",body:"Um modelo de Donnan modificado descreve efeitos eletrostáticos e termodinâmicos do confinamento. Cálculos de DFT investigam, em escala molecular, como o próprio mecanismo de transferência de carga pode mudar.",evidence:"O artigo confronta medidas experimentais, modelagem contínua e resultados de estrutura eletrônica.",limit:"Donnan e DFT respondem a perguntas complementares. Nenhum esquema aqui é uma simulação inédita.",caption:"Duas descrições complementares: ambiente eletrostático e mecanismos moleculares."},
+        {tag:"ARMAZENAMENTO",title:"Do mecanismo ao desempenho",body:"A ideia foi testada em uma bateria secundária fechada: substituir eletrodos macroporosos por microporosos dos dois lados permite explorar os deslocamentos de potencial e elevar a diferença de tensão da célula.",evidence:"A bateria apresentou aumento de 39% na tensão média de descarga e de 36% na densidade de energia de descarga.",limit:"Esses valores pertencem às condições específicas do estudo; não são uma promessa universal de desempenho de baterias.",caption:"Resultados publicados para uma configuração de bateria; os números não são projeções."}
+      ]},
+      nanoscale:{tag:"GRAFENO · NANOSCALE 2018",title:"A química muda o grafeno",intro:"Uma folha de carbono de um átomo de espessura responde de maneira não uniforme à funcionalização eletroquímica.",steps:[
+        {tag:"ELETRODO 2D",title:"O grafeno é uma superfície ativa",body:"Em um eletrodo de grafeno, os elétrons se deslocam pela rede de ligações de carbono. Ligar um grupo químico à rede não significa apenas adicionar uma molécula: a vizinhança eletrônica também muda.",evidence:"A pesquisa analisou a ancoragem eletroquímica covalente do grupo 4-carboxifenil (4-CP) no grafeno.",limit:"A rede hexagonal desenhada é ilustrativa; não é uma imagem de microscopia.",caption:"Rede de grafeno e grupos ligados covalentemente à sua superfície."},
+        {tag:"HETEROGENEIDADE",title:"A carga não se distribui por igual",body:"A perturbação eletroquímica concentra cargas em regiões distintas da folha. A funcionalização acontece de forma heterogênea, com maior tendência observada perto das bordas do eletrodo.",evidence:"Espectroscopia, eletroquímica e técnicas de imagem sustentam a distribuição espacial não uniforme.",limit:"A intensidade e a posição dos pontos são conceituais, não mapas reais de densidade de carga.",caption:"Bordas destacadas para representar tendências espaciais relatadas no trabalho."},
+        {tag:"ESTRUTURA ELETRÔNICA",title:"Da ligação sp² à sp³",body:"A ancoragem covalente local altera a hibridização e a distribuição da carga. Em vez de a carga estar espalhada da mesma maneira por toda a rede, parte dela fica retida nos átomos de carbono modificados.",evidence:"Os cálculos indicaram retenção local de carga em carbonos com caráter sp³ após a funcionalização.",limit:"Retenção de carga e redução da cinética de transferência eletrônica são relacionadas, mas não a mesma grandeza.",caption:"Ampliação conceitual do carbono funcionalizado e de sua vizinhança eletrônica."},
+        {tag:"EVIDÊNCIAS EXPERIMENTAIS",title:"O elétron encontra mais resistência",body:"O efeito eletrônico deixa assinatura em medidas. A funcionalização muda propriedades ópticas e elétricas da interface e torna mais difícil a transferência heterogênea de elétrons entre o eletrodo e uma espécie na solução.",evidence:"Foi observado um aumento por fator 1,4 na resistência à transferência heterogênea de elétrons; o estudo utilizou também s-SNOM, AFM e espectroscopia infravermelha.",limit:"O fator 1,4 descreve o sistema experimental do artigo; não é a resistência de qualquer grafeno funcionalizado.",caption:"Conexão entre caracterização óptica, espectroscópica e resposta eletroquímica."}
+      ]},
+      surfaces:{tag:"GRAFENO · SURFACES AND INTERFACES 2027",title:"Não é apenas o defeito. É a ligação.",intro:"O estudo separa o papel do nanoporo daquele da ligação covalente que modifica a rede eletrônica do grafeno.",steps:[
+        {tag:"CONTROLE COMPUTACIONAL",title:"Três estruturas, uma pergunta",body:"Para isolar a origem das mudanças de transporte, o estudo compara grafeno intacto, grafeno com nanoporos passivados por hidrogênio e grafeno funcionalizado por grupos 4-carboxifenil.",evidence:"Os cálculos DFT–NEGF comparam sistemas de controle e diferentes geometrias de funcionalização.",limit:"São modelos teóricos atomísticos; a figura não reproduz coordenadas de nenhuma geometria otimizada.",caption:"Três estruturas conceituais para distinguir defeito físico e funcionalização química."},
+        {tag:"ORIGEM ATÔMICA",title:"A ligação reconfigura os estados",body:"Os defeitos facilitam a ancoragem, mas o efeito decisivo aparece quando a ligação covalente provoca uma re-hibridização local sp²→sp³, alterando o acoplamento entre a molécula e a rede de carbono.",evidence:"O trabalho atribui alterações nos estados eletrônicos locais à ligação covalente e à hibridização molécula–grafeno.",limit:"O destaque luminoso é ilustrativo; não é uma densidade de estados calculada.",caption:"Separação entre o sítio de ancoragem e a perturbação eletrônica da ligação química."},
+        {tag:"TRANSPORTE QUÂNTICO",title:"Um caminho depende da energia",body:"Na abordagem DFT–NEGF, a transmissão T(E) informa como canais eletrônicos contribuem para o transporte ao longo do grafeno. A funcionalização cria características seletivas em energia e pode diminuir a transmissão perto do nível de Fermi.",evidence:"Posições selecionadas de enxertia mostraram modulação relativa de condutância superior a 20% no estudo.",limit:"A curva é apenas ilustrativa. O cálculo descreve transporte no plano do grafeno, não taxas heterogêneas de transferência eletrônica.",caption:"T(E) esquemática perto do nível de Fermi e modulação que depende da energia."},
+        {tag:"LEITURA CRÍTICA",title:"O que o cálculo não afirma",body:"Defeitos e grupos covalentes cumprem papéis diferentes: um pode servir de âncora, enquanto a ligação controla a resposta eletrônica. Isso fornece informação microscópica relevante para projetos de interfaces eletroquímicas.",evidence:"O estudo mostra como a re-hibridização covalente controla o transporte eletrônico modelado.",limit:"Não há eletrólito explícito, espécie redox ou cálculo de cinética de transferência heterogênea de elétrons nesse modelo.",caption:"Do modelo atomístico ao alcance da conclusão: transporte no plano, sem cinética eletroquímica explícita."}
+      ]},
+      dalton:{tag:"INTERFACES LAMELARES · DALTON TRANSACTIONS 2025",title:"Quando a lamela deforma a molécula",intro:"Argilas lamelares oferecem um ambiente eletrostático capaz de alterar a geometria e a reatividade ácido–base de porfirinas intercaladas.",steps:[
+        {tag:"QUÍMICA HOSPEDEIRO–CONVIDADO",title:"Uma molécula entre camadas",body:"A montmorilonita é uma argila com lamelas carregadas. O estudo examina por DFT como porfirinas tetracatiônicas interagem com superfícies e espaços interlamelares.",evidence:"O artigo modela adsorção e intercalação de p-TMPyP e m-TMPyP na montmorilonita, inclusive em presença de água.",limit:"A ilustração não usa dimensões nem geometrias reais do modelo DFT.",caption:"Lamelas carregadas e um hóspede molecular no espaço interlamelar."},
+        {tag:"GEOMETRIA MOLECULAR",title:"A posição dos grupos importa",body:"A interação eletrostática com a argila induz deformação da porfirina p-TMPyP: os grupos periféricos giram e o macrociclo se torce. O isômero m-TMPyP apresenta deformações menores.",evidence:"A diferença entre isômeros e entre geometrias emerge das simulações de estrutura eletrônica.",limit:"A comparação de formas é qualitativa; ângulos ou distâncias desenhados não são valores do artigo.",caption:"Resposta geométrica contrastante entre dois isômeros de porfirina."},
+        {tag:"DESLOCALIZAÇÃO",title:"Deformar altera a reatividade",body:"A não planaridade diminui a conjugação π e favorece a localização do par eletrônico não ligante do nitrogênio imínico. Esse rearranjo ajuda a explicar por que o ambiente lamelar modifica a basicidade molecular.",evidence:"O artigo relaciona a torção do macrociclo à redução da deslocalização π e ao aparecimento de sítios Brønsted básicos.",limit:"Localização eletrônica é aqui representada por halos, não por mapas quantitativos de densidade.",caption:"Esquema da conexão entre não planaridade, conjugação e sítios básicos."},
+        {tag:"PRÓTONS, NÃO ELÉTRONS",title:"A água participa do mecanismo",body:"Na configuração intercalada de p-TMPyP, o sítio básico pode retirar H⁺ de uma molécula de água, formando uma porfirina dicationica. A mesma reação não foi observada para o isômero m-TMPyP nos modelos estudados.",evidence:"O estudo prevê uma reação ácido–base de transferência de próton promovida pelo microambiente lamelar.",limit:"Este caso não mede transferência eletrônica em eletrodos. Ele amplia nossa compreensão de como interfaces controlam processos de carga distintos.",caption:"Transferência de próton da água à porfirina: processo ácido–base, não corrente elétrica."}
+      ]}
+    },
+    en:{
+      common:{chapter:"SCIENTIFIC JOURNEY",view:"INTERACTIVE SCHEMATIC · ILLUSTRATIVE",all:"Overview",structure:"Structure",mechanism:"Mechanism",focus:"EXPLORE DRAWING LAYERS",evidence:"WHAT THE PAPER SHOWS",limit:"HOW TO INTERPRET",prev:"Previous",next:"Next",restart:"Restart",status:"ORIGINAL SOURCE",foot:"Original educational schematics; no raw data, atomic coordinates, or freshly computed results in this visualization."},
+      carbon:{tag:"MICROPOROUS CARBON · HARVARD / IFSP",title:"When pores change a battery",intro:"Organic molecules confined inside carbon electrodes can exhibit redox behavior different from that in bulk solution.",steps:[
+        {tag:"ARCHITECTURE",title:"A city of pores",body:"Electrodes are not perfectly flat surfaces. Inside micropores less than 2 nm wide, molecules and ions occupy restricted volumes, where local compositions can depart from the surrounding solution.",evidence:"The study combines surface characterization, electrochemical measurements, and modeling of microporous environments.",limit:"This drawing does not show actual pore geometry or an experimental pore-size distribution.",caption:"Conceptual comparison: access to larger pores and confinement in micropores."},
+        {tag:"ELECTROCHEMISTRY",title:"The redox potential can shift",body:"Confinement changes electrostatic surroundings and the energetics of charged species. A molecule may therefore show a different redox potential than in a less-confined environment.",evidence:"The researchers observed redox-potential shifts as large as 252 mV.",limit:"The lines are schematics, not measured voltammograms or the direction and magnitude of one specific redox system.",caption:"Conceptual curves in different environments; up to 252 mV is a published finding."},
+        {tag:"THEORY + EXPERIMENT",title:"Two scales of explanation",body:"A modified Donnan framework accounts for electrostatic and thermodynamic effects of confinement. DFT provides a molecular-scale view of how the charge-transfer mechanism itself may change.",evidence:"The article brings together measurements, continuum modeling, and electronic-structure calculations.",limit:"Donnan modeling and DFT address complementary questions; this drawing is not a new simulation.",caption:"Complementary levels: electrostatic environment and molecular mechanism."},
+        {tag:"ENERGY STORAGE",title:"From mechanism to performance",body:"The idea was tested in an enclosed secondary battery. Replacing macroporous electrodes with microporous ones on both the high- and low-potential sides uses the redox shifts to increase cell voltage.",evidence:"Average discharge voltage increased by 39% and discharge energy density by 36% in the reported battery.",limit:"These numbers describe the specific studied conditions, not guaranteed performance for all batteries.",caption:"Published performance metrics for the study configuration; not projections."}
+      ]},
+      nanoscale:{tag:"GRAPHENE · NANOSCALE 2018",title:"Chemistry changes graphene",intro:"A one-atom-thick carbon sheet responds nonuniformly to electrochemical functionalization.",steps:[
+        {tag:"2D ELECTRODE",title:"Graphene is an active surface",body:"Electrons move through graphene’s bonded carbon network. Attaching a chemical group is more than decorating the sheet: its local electronic neighborhood also changes.",evidence:"The research studied electrochemically induced covalent grafting of 4-carboxyphenyl (4-CP) groups.",limit:"The hexagonal network is an illustration, not a microscopy image.",caption:"Graphene network and chemical groups covalently attached to its surface."},
+        {tag:"HETEROGENEITY",title:"Charge does not spread evenly",body:"Electrochemical perturbation concentrates charge in different regions of the sheet. Functionalization is spatially nonuniform, with a greater inferred tendency near electrode edges.",evidence:"Spectroscopy, electrochemistry, and imaging support the spatially nonuniform distribution.",limit:"Point intensities and locations are conceptual, not measured charge-density maps.",caption:"Emphasized graphene edges illustrate the observed spatial trend."},
+        {tag:"ELECTRONIC STRUCTURE",title:"From sp² bonding to sp³",body:"Local covalent attachment changes hybridization and charge distribution. Some charge becomes retained near modified carbon atoms instead of remaining equally delocalized across the network.",evidence:"Computational results support charge retention at sp³-like carbon sites after functionalization.",limit:"Charge localization and a change in electron-transfer kinetics are related, but not identical observables.",caption:"Conceptual zoom into a functionalized carbon and its electronic environment."},
+        {tag:"EXPERIMENTAL EVIDENCE",title:"Electrons encounter resistance",body:"The electronic change has measurable signatures: functionalization modifies optical and physical behavior and makes heterogeneous electron transfer across the interface more difficult.",evidence:"Heterogeneous electron-transfer resistance increased by a factor of 1.4; the study also used s-SNOM, AFM and infrared spectroscopy.",limit:"The factor 1.4 applies to the experimental conditions of this study, not any functionalized graphene.",caption:"Connections between imaging, spectroscopy, and electrochemical response."}
+      ]},
+      surfaces:{tag:"GRAPHENE · SURFACES AND INTERFACES 2027",title:"It is not just the defect. It is the bond.",intro:"The study disentangles the role of a nanopore from the covalent attachment that alters graphene’s electronic network.",steps:[
+        {tag:"COMPUTATIONAL CONTROLS",title:"Three structures, one question",body:"To isolate the source of transport changes, the study compares pristine graphene, hydrogen-passivated nanoporous graphene, and graphene grafted with 4-carboxyphenyl groups.",evidence:"DFT–NEGF calculations compare control systems and different attachment configurations.",limit:"These are atomistic theoretical models; the drawing is not an optimized atomic geometry.",caption:"Three conceptual structures separate a physical defect from chemical functionalization."},
+        {tag:"ATOMIC ORIGIN",title:"The bond reshapes electronic states",body:"Defects may enable anchoring, yet the decisive change arises when a covalent bond drives local sp²→sp³ rehybridization and alters molecule–graphene coupling.",evidence:"The study associates local electronic-state changes with covalent bonding and hybridization at the interface.",limit:"The bright highlight is illustrative, not a computed density-of-states map.",caption:"Distinguishing the anchoring site from the electronic perturbation induced by a bond."},
+        {tag:"QUANTUM TRANSPORT",title:"Electronic pathways depend on energy",body:"Within DFT–NEGF, transmission T(E) describes how electronic channels contribute to in-plane transport. Functionalization reshapes energy-selective features and can suppress transmission near the Fermi level.",evidence:"Selected grafting sites showed more than 20% relative conductance modulation in the study.",limit:"The curve is illustrative. The calculation concerns in-plane transport, not heterogeneous electron-transfer rate constants.",caption:"Schematic T(E) near the Fermi energy and energy-sensitive modulation."},
+        {tag:"CRITICAL READING",title:"What the calculation does not claim",body:"A vacancy and a covalent group play different roles: one can serve as an anchor, while chemical bonding governs electronic response. This informs the design of electrochemical interfaces at microscopic scale.",evidence:"The study isolates the effect of covalent rehybridization on modeled electronic transport.",limit:"No explicit electrolyte, redox species or heterogeneous electron-transfer kinetics are included in these calculations.",caption:"Scope of the atomistic model: in-plane transport, without explicit electrochemical kinetics."}
+      ]},
+      dalton:{tag:"LAYERED INTERFACES · DALTON TRANSACTIONS 2025",title:"When a clay layer reshapes a molecule",intro:"Layered clays provide an electrostatic microenvironment that can change the geometry and acid–base reactivity of intercalated porphyrins.",steps:[
+        {tag:"HOST–GUEST CHEMISTRY",title:"A molecule between layers",body:"Montmorillonite is a layered clay with charged sheets. The DFT study investigates how tetracationic porphyrins interact with its surfaces and interlayer spaces.",evidence:"The article models adsorption and intercalation of p-TMPyP and m-TMPyP in montmorillonite, including the presence of water.",limit:"This drawing uses neither measured dimensions nor the real DFT geometries.",caption:"Charged clay layers and an intercalated molecular guest."},
+        {tag:"MOLECULAR GEOMETRY",title:"Substitution position matters",body:"Electrostatic clay interactions distort p-TMPyP: peripheral groups rotate and the macrocycle twists. Its isomer m-TMPyP undergoes smaller distortions.",evidence:"The difference between isomers and geometries emerges from the electronic-structure simulations.",limit:"The shape comparison is qualitative; drawn angles and distances are not article values.",caption:"Contrasting geometric response of two porphyrin isomers."},
+        {tag:"DELOCALIZATION",title:"Distortion changes reactivity",body:"Nonplanarity weakens π conjugation and promotes localization of the imine nitrogen lone pair. This helps explain why the layered environment changes molecular basicity.",evidence:"The paper relates macrocycle distortion to reduced π delocalization and the emergence of Brønsted-basic sites.",limit:"Electronic localization is represented by halos, not computed density maps.",caption:"Link between nonplanarity, conjugation, and basic reactive sites."},
+        {tag:"PROTONS, NOT ELECTRONS",title:"Water participates in the mechanism",body:"In the intercalated p-TMPyP configuration, a basic site can abstract H⁺ from a water molecule, producing a dicationic porphyrin. This reaction was not found for the m-TMPyP isomer in the studied models.",evidence:"The study predicts an acid–base proton-transfer process enabled by the layered microenvironment.",limit:"This case does not measure electrode electron transfer. It broadens the discussion to distinct charge processes controlled by interfaces.",caption:"Proton transfer from water to porphyrin: acid–base chemistry, not an electric current."}
+      ]}
+    }
+  };
+  let lang="pt",stepIndex=0,mode="both";
+  function tr(pt,en){return lang==="pt"?pt:en}
+  function text(x,y,value,cl="svg-mono",anchor="start"){return '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" class="'+cl+'">'+String(value).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")+'</text>'}
+  function field(x,y,w,h){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="16" class="svg-field"/>'}
+  function circ(x,y,r,color,extra=""){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+color+'" '+extra+'/>'}
+  function line(x1,y1,x2,y2,stroke="#8bd0fb",width=3,dash=""){return '<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+stroke+'" stroke-width="'+width+'" '+(dash?'stroke-dasharray="'+dash+'"':'')+' fill="none" stroke-linecap="round"/>'}
+  function hexes(x,y,cols,rows,r,withHole){let s="";for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const cx=x+i*r*1.76+(j%2)*r*.88,cy=y+j*r*1.53;if(withHole&&Math.hypot(cx-(x+cols*r*.8),cy-(y+rows*r*.75))<r*1.7)continue;const pts=Array.from({length:6},(_,k)=>[cx+r*Math.cos(k*Math.PI/3),cy+r*Math.sin(k*Math.PI/3)].map(Math.round).join(",")).join(" ");s+='<polygon points="'+pts+'" fill="none" stroke="#6bacd4" stroke-width="2.2" opacity=".9"/>';}return s}
+  function dots(x,y,n,color){let s="";for(let i=0;i<n;i++)s+=circ(x+(i%5)*24,y+Math.floor(i/5)*27,(i%3)+4,color,'class="'+(i%2?"float":"float-delayed")+'"');return s}
+  function chevron(x,y){return '<path d="M'+x+' '+(y-9)+'l12 9-12 9" stroke="#f4d47e" stroke-width="3" fill="none"/>'}
+  function gradientCurve(color,offset=0){let d="M95 271";for(let i=0;i<=90;i++){let x=95+i*5.4,y=270-148*Math.exp(-Math.pow((i-47-offset)/12,2));d+="L"+x.toFixed(1)+" "+y.toFixed(1)}return '<path d="'+d+'" stroke="'+color+'" stroke-width="4" fill="none"/>'}
+  function drawCarbon(k){
+    let a="",b="",c="";
+    if(k===0){
+      a=field(32,43,311,285)+field(362,43,312,285)+text(55,77,tr("POROS MAIORES","LARGER PORES"),"svg-big")+text(385,77,tr("MICROPOROS < 2 nm","MICROPORES < 2 nm"),"svg-big");
+      a+='<path d="M66 113q60-48 130 0t126 0M66 243q60-48 130 0t126 0" stroke="#5987a5" stroke-width="18" stroke-linecap="round" fill="none"/>';
+      a+='<path d="M387 119H645M387 152H645M387 185H645M387 218H645M387 251H645" stroke="#638dac" stroke-width="14" stroke-linecap="round"/>';
+      b=dots(108,147,7,"#f5d374")+dots(447,126,10,"#a1e6cb");
+      c=text(186,304,tr("ACESSO E MOVIMENTO","ACCESS AND MOTION"),"svg-mono","middle")+text(518,304,tr("CONFINAMENTO","CONFINEMENT"),"svg-mono","middle");
+    }else if(k===1){
+      a=field(43,44,632,281)+line(100,278,610,278,"#b2cfdf",2)+line(100,96,100,278,"#b2cfdf",2)+text(107,81,tr("RESPOSTA REDOX (ESQUEMA)","REDOX RESPONSE (SCHEMATIC)"),"svg-big");
+      b=gradientCurve("#7fb9f3",-9)+gradientCurve("#edcb7d",11)+line(391,161,503,161,"#f3d27b",2,"7 6")+chevron(505,161);
+      c=text(390,143,"ΔE ≤ 252 mV","svg-big")+text(490,303,tr("AMBIENTES DIFERENTES","DIFFERENT ENVIRONMENTS"),"svg-mono","middle");
+    }else if(k===2){
+      a=field(28,53,320,251)+field(364,53,320,251)+text(184,96,"MODIFIED DONNAN","svg-big","middle")+text(524,96,"DFT","svg-big","middle");
+      a+=line(82,250,300,250,"#77bce3",2)+line(80,122,80,250,"#77bce3",2);
+      b='<path d="M91 221C140 215 158 191 185 183S255 123 294 132" class="svg-blue"/>'+dots(426,155,7,"#f1cc7a")+line(455,202,616,146,"#f1cc7a",3,"8 7")+chevron(613,145);
+      c=text(183,280,tr("AMBIENTE / TERMODINÂMICA","ENVIRONMENT / THERMODYNAMICS"),"svg-mono","middle")+text(523,280,tr("ESTRUTURA ELETRÔNICA","ELECTRONIC STRUCTURE"),"svg-mono","middle");
+    }else{
+      a=field(43,41,627,281)+text(355,80,tr("BATERIA SECUNDÁRIA","SECONDARY BATTERY"),"svg-big","middle");
+      a+=field(80,112,140,151)+field(488,112,140,151)+line(220,183,488,183,"#85c9e9",10)+text(149,141,"−","svg-big","middle")+text(559,141,"+","svg-big","middle");
+      b=dots(102,177,7,"#a9e3c5")+dots(510,177,7,"#f2ce7a")+'<path d="M257 169H454" stroke="#f2ce7a" stroke-width="4" stroke-dasharray="9 9" class="flow"/>'+chevron(452,169);
+      c=text(293,227,"+39% "+tr("TENSÃO","VOLTAGE"),"svg-big","middle")+text(421,269,"+36% "+tr("ENERGIA","ENERGY"),"svg-big","middle");
+    }
+    return [a,b,c];
+  }
+  function drawNanoscale(k){
+    let a="",b="",c="";
+    if(k===0){a=field(35,40,639,288)+hexes(96,96,9,6,23,false);b=circ(383,150,14,"#f4d47e",'class="pulse"')+line(383,150,414,111,"#f4d47e",4)+circ(419,106,10,"#8ddec9")+circ(440,89,7,"#edb680");c=text(477,83,"4-CP","svg-big")+text(420,294,"GRAPHENE sp²","svg-mono");}
+    else if(k===1){a=field(35,40,639,288)+hexes(80,98,10,6,22,false);for(let i=0;i<8;i++)b+=circ(79+i*69,93+(i%2)*98,10,i%2?"#f3d073":"#8adac5",'class="pulse"');b+=line(80,81,613,81,"#f2d277",3,"9 9");c=text(360,302,tr("BORDAS / FUNCIONALIZAÇÃO","EDGES / FUNCTIONALIZATION"),"svg-big","middle");}
+    else if(k===2){a=field(46,52,606,263)+circ(338,176,86,"#183951",'stroke="#78c1eb" stroke-width="2" stroke-dasharray="6 8"')+hexes(115,113,6,4,24,false);b=circ(338,176,19,"#f3d277",'class="pulse"')+line(338,176,407,107,"#f3d277",4)+circ(412,102,13,"#8fe1c4")+circ(433,85,9,"#f3d277");c=text(467,130,"sp² → sp³","svg-big")+text(362,277,tr("LOCALIZAÇÃO DE CARGA","CHARGE LOCALIZATION"),"svg-mono","middle");}
+    else{a=field(42,46,626,278)+text(190,93,tr("ELETROQUÍMICA","ELECTROCHEMISTRY"),"svg-big","middle")+text(514,93,tr("CARACTERIZAÇÃO","CHARACTERIZATION"),"svg-big","middle")+line(355,100,355,277,"#426c87",2);
+      a+=line(86,262,302,262,"#9bc9e5",2)+line(86,122,86,262,"#9bc9e5",2);
+      b='<path d="M94 233C151 239 160 146 210 143S270 211 299 184" class="svg-blue"/>'+text(190,308,"Rct × 1.4","svg-big","middle");
+      c='<path d="M406 215l34-61 25 41 35-82 31 99 40-63 37 62" fill="none" stroke="#f4d47e" stroke-width="3"/>'+text(519,282,"IR · s-SNOM · AFM","svg-mono","middle");
+    }return[a,b,c];
+  }
+  function drawSurfaces(k){
+    let a="",b="",c="";
+    if(k===0){for(let i=0;i<3;i++){const x=20+i*232;a+=field(x+4,56,214,264)+hexes(x+28,112,4,4,17,i>0);a+=text(x+111,88,["PRISTINE","NANOPORE","4-CP"][i],"svg-big","middle");}b=circ(610,165,11,"#f4d47e",'class="pulse"')+line(610,165,620,130,"#f4d47e",4);c=text(355,345,tr("GRUPOS DE CONTROLE","CONTROL SYSTEMS"),"svg-mono","middle");}
+    else if(k===1){a=field(43,40,629,283)+hexes(114,112,8,5,26,true);b=circ(352,174,17,"#f6d37f",'class="pulse"')+line(352,174,394,122,"#f6d37f",5)+circ(394,122,13,"#88d9bd")+circ(415,95,8,"#d8b0ef");c=text(491,92,"C–C / sp³","svg-big")+text(354,290,tr("ÂNCORA ≠ EFEITO ELETRÔNICO","ANCHOR ≠ ELECTRONIC EFFECT"),"svg-mono","middle");}
+    else if(k===2){a=field(46,44,625,283)+line(89,277,621,277,"#91b4cb",2)+line(89,104,89,277,"#91b4cb",2);a+=line(351,100,351,277,"#7899b6",1.5,"5 7")+text(360,96,"Eᶠ","svg-mono");b='<path d="M90 135C162 135 195 151 226 142S271 107 306 135 371 161 421 145 523 135 624 125" class="svg-blue"/>'+'<path d="M90 149C169 151 196 185 227 208S271 232 307 184 369 239 413 230 511 175 624 193" class="svg-yellow"/>';c=text(142,300,"T(E)","svg-big")+text(489,300,tr("CURVAS ESQUEMÁTICAS","SCHEMATIC CURVES"),"svg-mono","middle");}
+    else{a=field(39,45,630,280)+field(72,107,253,157)+field(384,107,251,157)+text(201,91,tr("O QUE FOI CALCULADO","WHAT WAS COMPUTED"),"svg-mono","middle")+text(507,91,tr("O QUE NÃO FOI","WHAT WAS NOT"),"svg-mono","middle");a+=hexes(110,152,4,3,19,false);
+      b=line(285,188,419,188,"#f6d37f",3,"7 8")+chevron(416,188)+text(205,287,"DFT–NEGF / T(E)","svg-mono","middle");
+      c=text(506,166,tr("ELETRÓLITO","ELECTROLYTE"),"svg-big","middle")+text(506,205,tr("ESPÉCIE REDOX","REDOX SPECIES"),"svg-big","middle")+text(506,242,tr("CINÉTICA HET","HET. KINETICS"),"svg-mono","middle");
+    }return[a,b,c];
+  }
+  function drawDalton(k){
+    let a="",b="",c="";
+    if(k===0){a=field(40,42,636,282);for(let i=0;i<4;i++){const yy=92+i*62;a+='<path d="M85 '+yy+'h542" stroke="#6799be" stroke-width="13" stroke-linecap="round"/>';for(let j=0;j<8;j++)a+=circ(99+j*72,yy,3,"#f2c976");}b='<path d="M301 137l47-21 48 21 3 38-51 22-45-24Z" fill="#356879" stroke="#f2cf76" stroke-width="3"/>'+circ(350,154,12,"#f4d277",'class="pulse"');c=text(498,169,"p-TMPyP / MMT","svg-big");}
+    else if(k===1){a=field(40,42,304,280)+field(364,42,304,280)+text(192,88,"p-TMPyP","svg-big","middle")+text(520,88,"m-TMPyP","svg-big","middle");a+='<path d="M112 185l73-63 83 64-71 54Z" stroke="#7dc5ed" stroke-width="5" fill="none"/>'+'<rect x="449" y="146" width="140" height="88" rx="10" stroke="#7dc5ed" stroke-width="5" fill="none"/>';b=circ(190,179,25,"#f4d47e",'opacity=".38" class="pulse"');c=text(192,277,tr("DEFORMAÇÃO","DISTORTION"),"svg-mono","middle")+text(520,277,tr("MENOR TORÇÃO","SMALLER TWIST"),"svg-mono","middle");}
+    else if(k===2){a=field(42,42,629,285)+'<path d="M128 196l85-82 92 68-82 74Z" stroke="#8ac8ed" stroke-width="5" fill="none"/>';b=circ(222,183,24,"#f7d478",'opacity=".45" class="pulse"')+line(337,179,489,179,"#f4d47e",4,"7 8")+chevron(488,179)+circ(540,179,32,"#f4d47e",'opacity=".32" class="pulse"');c=text(215,294,tr("CONJUGAÇÃO π","π CONJUGATION"),"svg-mono","middle")+text(554,251,tr("PAR LOCALIZADO","LOCALIZED PAIR"),"svg-mono","middle");}
+    else{a=field(43,42,627,281)+text(190,109,"H₂O","svg-big","middle")+text(508,109,"p-TMPyP","svg-big","middle");a+=circ(190,185,25,"#79bce7")+circ(155,202,12,"#e2e8e7")+circ(223,203,12,"#e2e8e7");b=circ(377,183,11,"#f3d477",'class="float"')+line(241,182,435,182,"#f4d47e",3,"7 8")+chevron(432,182);c=text(373,150,"H⁺","svg-big","middle")+text(510,234,tr("RECEPTOR BÁSICO","BASIC ACCEPTOR"),"svg-mono","middle")+text(355,290,tr("TRANSFERÊNCIA DE PRÓTON","PROTON TRANSFER"),"svg-big","middle");}
+    return[a,b,c];
+  }
+  function diagram(){
+    const pieces=({carbon:drawCarbon,nanoscale:drawNanoscale,surfaces:drawSurfaces,dalton:drawDalton})[caseName](stepIndex);
+    return '<svg viewBox="0 0 710 370" role="img" aria-label="'+tr("Ilustração conceitual da pesquisa","Conceptual scientific illustration")+'" xmlns="http://www.w3.org/2000/svg"><g class="structure">'+pieces[0]+'</g><g class="mechanism">'+pieces[1]+'</g><g>'+pieces[2]+'</g></svg>';
+  }
+  function reportHeight(){if(!embedded)return;const height=Math.ceil(document.querySelector(".wrapper").getBoundingClientRect().height)+9;window.parent.postMessage({type:"konolab:electrode:height",height},origin)}
+  function changeLanguage(next){if(next!=="pt"&&next!=="en")return;lang=next;document.documentElement.lang=lang==="pt"?"pt-BR":"en";render()}
+  function setMode(next){mode=next;$("stage").dataset.mode=next;["all","structure","mechanism"].forEach(x=>$("focus-"+x).setAttribute("aria-pressed",String((x==="all"?"both":x)===mode)))}
+  function render(){
+    const common=dict[lang].common,article=dict[lang][caseName],scene=article.steps[stepIndex],paper=papers[caseName];
+    $("case-tag").textContent=article.tag;$("case-title").textContent=article.title;$("case-intro").textContent=article.intro;
+    $("paper-status").textContent=caseName==="surfaces"?tr("PUBLICADO · DOI OFICIAL","PUBLISHED · OFFICIAL DOI"):common.status;
+    $("paper-link").href=paper.doi;$("paper-link").textContent=paper.paper;
+    $("chapter-label").textContent=common.chapter;$("view-label").textContent=common.view;
+    $("view-count").textContent=String(stepIndex+1).padStart(2,"0")+" / 04";
+    $("copy-kicker").textContent=scene.tag+" · "+String(stepIndex+1).padStart(2,"0");
+    $("copy-title").textContent=scene.title;$("copy-body").textContent=scene.body;$("copy-evidence").textContent=scene.evidence;$("copy-limit").textContent=scene.limit;
+    $("view-caption").textContent=scene.caption;$("evidence-label").textContent=common.evidence;$("limit-label").textContent=common.limit;$("focus-label").textContent=common.focus;
+    $("focus-all").textContent=common.all;$("focus-structure").textContent=common.structure;$("focus-mechanism").textContent=common.mechanism;
+    $("prev").textContent=common.prev;$("prev").disabled=stepIndex===0;$("next").textContent=stepIndex===3?common.restart:common.next;
+    $("foot-note").textContent=common.foot;
+    $("chapters").replaceChildren();
+    article.steps.forEach((s,i)=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-current",String(i===stepIndex?"step":"false"));const n=document.createElement("span");n.textContent=String(i+1).padStart(2,"0");b.append(n,document.createTextNode(s.title));b.addEventListener("click",()=>{stepIndex=i;setMode("both");render()});$("chapters").append(b)});
+    $("stage").innerHTML=diagram();$("stage").dataset.mode=mode;
+    $("lang-pt").setAttribute("aria-pressed",String(lang==="pt"));$("lang-en").setAttribute("aria-pressed",String(lang==="en"));
+    document.title="KonoLab · "+article.title;
+    requestAnimationFrame(reportHeight);
+  }
+  $("lang-pt").addEventListener("click",()=>changeLanguage("pt"));$("lang-en").addEventListener("click",()=>changeLanguage("en"));
+  $("prev").addEventListener("click",()=>{if(stepIndex>0){stepIndex--;setMode("both");render()}});
+  $("next").addEventListener("click",()=>{stepIndex=(stepIndex+1)%4;setMode("both");render()});
+  ["all","structure","mechanism"].forEach(m=>$("focus-"+m).addEventListener("click",()=>setMode(m==="all"?"both":m)));
+  $("chapters").addEventListener("keydown",e=>{if(!["ArrowLeft","ArrowRight","Home","End"].includes(e.key))return;e.preventDefault();const next=e.key==="Home"?0:e.key==="End"?3:(stepIndex+(e.key==="ArrowRight"?1:-1)+4)%4;stepIndex=next;setMode("both");render();$("chapters").children[next].focus()});
+  if(embedded){
+    document.body.classList.add("embedded");
+    window.addEventListener("message",event=>{if(event.origin!==origin||!event.data)return;if(event.data.type==="konolab:language")changeLanguage(event.data.language);if(event.data.type==="konolab:electrode:select"&&Number.isInteger(event.data.index)&&event.data.index>=0&&event.data.index<4){stepIndex=event.data.index;setMode("both");render()}});
+    if("ResizeObserver" in window)new ResizeObserver(reportHeight).observe(document.querySelector(".wrapper"));
+    window.parent.postMessage({type:"konolab:electrode:ready"},origin);
+  }
+  render();
+})();
+</script>
+<script defer src="./research-mobile-explorer.js?rev=research-mobile-32"></script>
+</body>
+</html>

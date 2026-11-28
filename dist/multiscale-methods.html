@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="KonoLab — scientific interactive cases: Endonuclease III, FTIR and machine learning; STM and Landauer–Marcus transport.">
+  <title>KonoLab · Modelagem multiescala</title>
+  <style>
+    :root{--bg:#0c1512;--panel:#11231b;--line:#335544;--text:#e5f1e8;--muted:#aac1b0;--soft:#739585;--green:#a4e39a;--blue:#83c7eb;--yellow:#f5ce73;--purple:#c1a7ee;--serif:Georgia,Cambria,"Times New Roman",serif;--sans:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(ellipse at 77% 0%,#16412c,transparent 62%),var(--bg);font-family:var(--sans);color:var(--text);line-height:1.65;min-width:320px}
+    button{cursor:pointer;font:inherit}a{color:var(--yellow)}
+    button:focus-visible,a:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+    .wrapper{width:min(1440px,calc(100% - 36px));margin:0 auto;padding:30px 0 25px}
+    .mast{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding-bottom:20px}
+    .mast strong{font-size:19px;letter-spacing:-.03em}.mast strong span{color:var(--yellow)}
+    .lang-switch{display:flex;border:1px solid #4c7157;padding:3px;gap:2px;border-radius:30px}
+    .lang-switch button{padding:5px 12px;font-size:12px;border:0;background:transparent;color:var(--muted);border-radius:20px}
+    .lang-switch button[aria-pressed="true"]{background:var(--green);color:#0f2318;font-weight:850}
+    .lead{padding:28px 0 22px;display:grid;grid-template-columns:1fr minmax(180px,.28fr);gap:20px;align-items:end}
+    .lead-label{color:var(--green);font-size:11px;font-weight:850;letter-spacing:.18em}
+    .lead h1{font-family:var(--serif);font-weight:500;font-size:clamp(30px,3.7vw,48px);letter-spacing:-.035em;line-height:1.14;margin:8px 0 11px}
+    .lead p{color:var(--muted);font-size:15px;line-height:1.7;max-width:900px;margin:0}
+    .lead-side{border-left:2px solid #6fc69b;padding-left:16px;color:#8ec5a4;font-size:11px;letter-spacing:.08em;font-weight:800}
+    .lead-side a{display:block;font-size:12px;letter-spacing:normal;line-height:1.4;margin-top:5px;overflow-wrap:anywhere}
+    .deck{border:1px solid #385644;background:#0e1a14;display:grid;grid-template-columns:180px minmax(0,1fr) 300px;min-height:520px}
+    .chapter-nav{padding:18px 10px;border-right:1px solid #32483a}
+    .sidebar-label{padding:0 7px 12px;color:#83b89a;font-size:10px;letter-spacing:.16em;font-weight:900}
+    .step-list{display:grid;gap:7px}
+    .step{display:flex;align-items:flex-start;gap:9px;min-height:55px;padding:9px 7px;text-align:left;border:1px solid transparent;border-radius:9px;background:transparent;color:#92ad9a;font-size:12px;line-height:1.4}
+    .step b{color:#9cdda6;font-size:10px;line-height:1.9}
+    .step:hover{background:#1b3627}
+    .step[aria-current="step"]{background:#23402c;color:#fff;border-color:#4c8a60}
+    .visual{display:flex;flex-direction:column;min-width:0;border-right:1px solid #32483a}
+    .visual-top{padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:15px;color:#87bca2;font-size:10px;letter-spacing:.15em;font-weight:800}
+    .visual-top span:last-child{color:#6b9b82}
+    .stage{flex:1;min-height:320px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,#1e4a3277,transparent 70%)}
+    .stage:after{content:"";position:absolute;inset:0;background-image:radial-gradient(#b8dcc01c 1px,transparent 1px);background-size:18px 18px;pointer-events:none}
+    .scene{display:none;justify-content:center;align-items:center;width:100%;height:100%;padding:0 12px}
+    .scene.is-active{display:flex;animation:enter .4s ease both}
+    .scene svg{max-width:750px;width:100%;max-height:380px;height:auto;overflow:visible}
+    .visual-caption{min-height:56px;border-top:1px solid #2d4838;padding:10px 19px;color:#91b19e;font-size:12px;line-height:1.65}
+    .copy{padding:21px;display:flex;flex-direction:column;gap:13px}
+    .copy-overline{font-weight:900;color:var(--green);font-size:10px;letter-spacing:.16em}
+    .copy h2{font-family:var(--serif);font-size:28px;line-height:1.17;font-weight:500;margin:0;letter-spacing:-.025em}
+    .copy>p{color:#b5cbbb;font-size:14px;line-height:1.75;margin:0}
+    .focus-label{color:#95c29f;letter-spacing:.13em;font-size:10px;font-weight:850;margin-top:5px}
+    .mode-list{display:flex;gap:7px;flex-wrap:wrap}
+    .mode-list button{color:#bed6c7;border:1px solid #466b53;background:#162a1d;padding:8px 9px;font-size:11px;border-radius:7px;font-weight:750}
+    .mode-list button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#15271b}
+    .mode-detail{border-left:2px solid var(--green);padding:7px 0 7px 11px;background:#21412a5c;color:#e0eedd;font-size:12px;line-height:1.65}
+    .insight{border:1px solid #3a6e50;background:#1a3826;padding:10px 12px;color:#d5efd9;font-size:12px;line-height:1.6}
+    .insight strong{display:block;color:var(--green);font-size:10px;letter-spacing:.12em;margin-bottom:4px}
+    .caution{border:1px solid #665438;background:#292319;padding:10px 12px;color:#e0d5bc;font-size:12px;line-height:1.6}
+    .caution strong{display:block;color:var(--yellow);font-size:10px;letter-spacing:.12em;margin-bottom:4px}
+    .pager{display:flex;gap:8px;margin-top:auto;border-top:1px solid #31513b;padding-top:15px}
+    .pager button{border:1px solid #4f745a;border-radius:8px;background:transparent;color:#e5eee6;padding:10px 9px;flex:1;font-size:12px;font-weight:800}
+    .pager button:last-child{border-color:var(--green);background:var(--green);color:#122a19}
+    .pager button:disabled{opacity:.25;cursor:default}
+    .source-note{padding:17px 0 0;color:#8daf9b;font-size:12px;line-height:1.75}
+    .svg-label{font-size:13px;fill:#d4e6d8;font-weight:750}
+    .svg-small{font-size:10px;fill:#86af96;letter-spacing:.08em;font-weight:750}
+    .svg-title{font-size:17px;fill:#f3f8ed;font-weight:800}
+    .svg-panel{fill:#12291c;stroke:#4d7b5a;stroke-width:1.5}
+    .svg-axis{stroke:#86a892;stroke-width:2;fill:none}
+    .svg-muted{stroke:#4d765e;stroke-width:2;fill:none}
+    .svg-flow{stroke:#b5e3a4;stroke-width:2.5;fill:none;stroke-dasharray:5 7;animation:flow 12s linear infinite}
+    .svg-dna1{stroke:#94d4aa;stroke-width:6;stroke-linecap:round;fill:none}
+    .svg-dna2{stroke:#83bcea;stroke-width:6;stroke-linecap:round;fill:none}
+    .svg-ribbon{stroke:#a3ccb1;stroke-width:12;stroke-linecap:round;fill:none;opacity:.75}
+    .svg-enzyme{fill:#2e6958;stroke:#a4dfb2;stroke-width:3}
+    .svg-fe{fill:#e7a46b;stroke:#f5d2a8;stroke-width:1.8}
+    .svg-s{fill:#e9ce70;stroke:#fff0b7;stroke-width:1.8}
+    .svg-water{fill:#6cc7e5}
+    .active-pulse{animation:pulse 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+    .highlight{transition:opacity .3s,filter .3s}
+    .stage[data-mode="free"] .bound-only,.stage[data-mode="bound"] .free-only{opacity:.22}
+    .stage[data-mode="cluster"] .whole-only,.stage[data-mode="system"] .cluster-only{opacity:.22}
+    .stage[data-mode="peaks"] .baseline-only,.stage[data-mode="baseline"] .feature-only{opacity:.25}
+    .stage[data-mode="vibrations"] .redox-only,.stage[data-mode="redox"] .vibration-only{opacity:.25}
+    .stage[data-mode="inputs"] .model-only,.stage[data-mode="ridge"] .input-only{opacity:.3}
+    .stage[data-mode="mechanism"] .limit-only,.stage[data-mode="limit"] .mechanism-only{opacity:.22}
+    .stage[data-mode="junction"] .tip-only,.stage[data-mode="tip"] .junction-only{opacity:.28}
+    .stage[data-mode="contrast"] .uniform-only,.stage[data-mode="map"] .contrast-only{opacity:.25}
+    .stage[data-mode="resonance"] .broad-only,.stage[data-mode="broadening"] .resonance-only{opacity:.27}
+    .stage[data-mode="reorganization"] .coupling-only,.stage[data-mode="coupling"] .reorganization-only{opacity:.25}
+    .stage[data-mode="bridge"] .limit-only,.stage[data-mode="limitations"] .bridge-only{opacity:.23}
+    .scene .signal{stroke:#9ed8ab;stroke-width:3;fill:none}
+    .scene .signal-alt{stroke:#edcb77;stroke-width:2.5;fill:none}
+    .scene .signal-blue{stroke:#83c6ec;stroke-width:3;fill:none}
+    .dots rect{stroke:#1d3c2b;stroke-width:1}
+    @keyframes flow{to{stroke-dashoffset:-120}}
+    @keyframes pulse{50%{opacity:.5;transform:scale(1.12)}}
+    @keyframes enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+    body.embedded{background:#0d1812}
+    body.embedded .wrapper{width:100%;padding:0;max-width:none}
+    body.embedded .mast,body.embedded .lead-side,body.embedded .source-note{display:none}
+    body.embedded .lead{grid-template-columns:1fr;padding:17px 20px 15px}
+    body.embedded .lead h1{font-size:35px;margin:4px 0 7px}
+    body.embedded .lead p{font-size:14px}
+    body.embedded .deck{border-left:0;border-right:0;border-bottom:0}
+    @media(max-width:1120px){.deck{grid-template-columns:156px minmax(0,1fr) 280px}.chapter-nav{padding:14px 7px}.copy{padding:18px}.copy h2{font-size:25px}}
+    @media(max-width:860px){.deck{grid-template-columns:1fr 290px}.chapter-nav{grid-column:1/-1;border-right:0;border-bottom:1px solid #31503d;overflow-x:auto}.step-list{display:flex;width:max-content}.step{min-width:145px;min-height:55px}.visual{min-height:400px}.sidebar-label{display:none}}
+    @media(max-width:660px){.lead{display:block;padding-top:17px}.lead h1{font-size:32px}.lead-side{margin-top:15px}.deck{display:block}.chapter-nav{padding:10px}.step{min-width:132px;font-size:11px}.visual{border-right:0;min-height:0}.stage{min-height:270px}.scene svg{max-height:330px}.copy{border-top:1px solid #385644;padding:19px}.copy h2{font-size:28px}.copy>p{font-size:14px}.visual-caption{font-size:12px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+  </style>
+  <link rel="stylesheet" href="./research-mobile-explorer.css?rev=research-mobile-31">
+</head>
+<body>
+  <div class="wrapper">
+    <div class="mast"><strong>Kono<span>Lab</span> · <span data-pt="Atlas científico" data-en="Scientific atlas">Atlas científico</span></strong><div class="lang-switch"><button id="pt" type="button" aria-pressed="true">PT</button><button id="en" type="button" aria-pressed="false">EN</button></div></div>
+    <header class="lead">
+      <div><div class="lead-label" id="caseLabel">CIÊNCIA DE DADOS · ESTUDO PUBLICADO</div><h1 id="mainTitle"></h1><p id="mainIntro"></p></div>
+      <div class="lead-side"><span data-pt="ARTIGO ORIGINAL" data-en="ORIGINAL PAPER">ARTIGO ORIGINAL</span><a id="paperLink" target="_blank" rel="noopener noreferrer"></a></div>
+    </header>
+    <main class="deck">
+      <nav class="chapter-nav" aria-label="Scientific scenes"><div class="sidebar-label" data-pt="PERCURSO CIENTÍFICO" data-en="SCIENTIFIC JOURNEY">PERCURSO CIENTÍFICO</div><div id="steps" class="step-list"></div></nav>
+      <section class="visual">
+        <div class="visual-top"><span id="visualLabel">VISUALIZAÇÃO INTERATIVA</span><span id="visualNumber">01 / 05</span></div>
+        <div class="stage" id="stage" data-mode="system">
+          <!-- EndoIII: a DNA–protein system and its cluster -->
+          <div class="scene" data-case="endo" data-step="0">
+            <svg viewBox="0 0 680 390" role="img" aria-label="Illustrative Endonuclease III protein with an iron sulfur cluster next to a DNA double helix">
+              <g class="whole-only highlight">
+                <path d="M43 75q58-50 116 0t116 0t116 0t116 0t116 0M43 296q58 50 116 0t116 0t116 0t116 0t116 0" class="svg-dna1"/>
+                <path d="M43 296q58-50 116 0t116 0t116 0t116 0t116 0M43 75q58 50 116 0t116 0t116 0t116 0t116 0" class="svg-dna2"/>
+                <path d="M65 92V277M100 116V253M144 127V242M184 127V242M224 112V260M266 78V294M312 83V288M359 113V260M403 126V244M449 115V257M492 81V294M535 92V279M572 111V260M608 122V248" stroke="#547d8c" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+                <text x="47" y="32" class="svg-small">dsDNA</text>
+              </g>
+              <g class="cluster-only highlight">
+                <path d="M235 156q-33-76 24-89t92 6q54-17 76 33t-4 77q12 63-43 90t-93-10q-70 6-73-48t21-59z" class="svg-enzyme"/>
+                <path d="M259 143q50-49 82 6t56-16M266 231q64-53 100 8" class="svg-ribbon" stroke-width="7"/>
+                <path d="M315 157l34-14 25 31-33 36-34-26 8-27M349 143l-8 67M307 184l67-10" stroke="#e5ce86" stroke-width="2.2" fill="none"/>
+                <circle cx="315" cy="157" r="9" class="svg-fe"/><circle cx="349" cy="143" r="9" class="svg-s"/><circle cx="374" cy="174" r="9" class="svg-fe"/><circle cx="341" cy="210" r="9" class="svg-s"/><circle cx="307" cy="184" r="9" class="svg-fe"/>
+                <circle cx="341" cy="177" r="27" stroke="#f1d17c" stroke-width="1" stroke-dasharray="4 5" fill="none" class="active-pulse"/>
+                <rect x="425" y="123" width="116" height="33" rx="16" class="svg-panel"/><text x="483" y="144" text-anchor="middle" class="svg-label">[4Fe4S]</text>
+                <path d="M426 147l-37 24" stroke="#92bda3" stroke-width="2" stroke-dasharray="4 4"/>
+              </g>
+              <text x="341" y="357" text-anchor="middle" class="svg-small" data-pt="SISTEMA CONCEITUAL — PROTEÍNA + DNA + COFATOR" data-en="CONCEPTUAL SYSTEM — PROTEIN + DNA + COFACTOR">SISTEMA CONCEITUAL — PROTEÍNA + DNA + COFATOR</text>
+            </svg>
+          </div>
+          <!-- EndoIII: FTIR curves -->
+          <div class="scene" data-case="endo" data-step="1">
+            <svg viewBox="0 0 680 390" role="img" aria-label="Two illustrative FTIR spectra and highlighted shifted features">
+              <rect x="49" y="42" width="584" height="292" rx="16" class="svg-panel"/>
+              <path d="M86 83V296H604" class="svg-axis"/>
+              <path d="M89 260H606M89 203H606M89 146H606" stroke="#4a735a" stroke-width="1" stroke-dasharray="4 7"/>
+              <g class="baseline-only highlight">
+                <path d="M87 105q52 1 82 2t26 16q21 55 36 0t47-7q39-1 52 40t29-24q27-50 41-17t33 24q35 0 47-30t45-2q36 0 79 0" class="signal-blue" stroke-width="3"/>
+                <text x="100" y="81" fill="#9cd6fb" font-size="12" font-weight="750" data-pt="DNA isolado" data-en="Free DNA">DNA isolado</text>
+              </g>
+              <g class="feature-only highlight">
+                <path d="M87 135q50 0 78 1t31 14q17 56 39-1t43-9q38 0 52 35t31-17q29-45 39-4t38 22q29 0 52-32t45-10q27 0 72 0" class="signal-alt" stroke-width="3"/>
+                <path d="M231 143V297M371 157V297M482 147V297" stroke="#f0cc74" stroke-width="2" stroke-dasharray="5 7"/>
+                <circle cx="231" cy="149" r="5" fill="#f2d47b"/><circle cx="371" cy="158" r="5" fill="#f2d47b"/><circle cx="482" cy="148" r="5" fill="#f2d47b"/>
+                <text x="450" y="81" fill="#f1d78f" font-size="12" font-weight="750" data-pt="Complexo proteína–DNA" data-en="Protein–DNA complex">Complexo proteína–DNA</text>
+              </g>
+              <text x="354" y="363" text-anchor="middle" class="svg-small" data-pt="NÚMERO DE ONDA · DESLOCAMENTOS QUALITATIVOS" data-en="WAVENUMBER · QUALITATIVE SHIFTS">NÚMERO DE ONDA · DESLOCAMENTOS QUALITATIVOS</text>
+              <text x="38" y="210" text-anchor="middle" transform="rotate(-90 38 210)" class="svg-small" data-pt="INTENSIDADE" data-en="INTENSITY">INTENSIDADE</text>
+            </svg>
+          </div>
+          <!-- EndoIII: model assignments -->
+          <div class="scene" data-case="endo" data-step="2">
+            <svg viewBox="0 0 680 390" role="img" aria-label="Iron sulfur cluster vibrational interpretation next to a DFT label">
+              <rect x="50" y="54" width="303" height="274" rx="18" class="svg-panel"/>
+              <g class="vibration-only highlight">
+                <path d="M156 131l96-3 40 91-93 53-74-67 31-74M252 128l-53 144M125 205l167 14" fill="none" stroke="#ddbe78" stroke-width="3"/>
+                <circle cx="156" cy="131" r="17" class="svg-fe"/><circle cx="252" cy="128" r="17" class="svg-s"/><circle cx="292" cy="219" r="17" class="svg-fe"/><circle cx="199" cy="272" r="17" class="svg-s"/><circle cx="125" cy="205" r="17" class="svg-fe"/>
+                <path d="M103 96l-25-20m192 13 25-21m-8 195 29 19m-160 15-16 24" stroke="#8bc8b5" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 6" class="active-pulse"/>
+              </g>
+              <g class="redox-only highlight">
+                <rect x="390" y="87" width="232" height="200" rx="16" class="svg-panel"/>
+                <text x="506" y="126" text-anchor="middle" fill="#b9e4be" font-size="24" font-weight="850">DFT</text>
+                <path d="M426 215q27-75 57 0t57-8 42-59" class="signal-blue" stroke-width="4"/>
+                <path d="M424 247h154" stroke="#658b73" stroke-width="2" stroke-dasharray="5 5"/>
+                <text x="506" y="267" text-anchor="middle" class="svg-small" data-pt="ATRIBUIÇÃO DE MODOS" data-en="MODE ASSIGNMENT">ATRIBUIÇÃO DE MODOS</text>
+                <path d="M355 184h33" class="svg-flow"/>
+              </g>
+              <text x="340" y="366" text-anchor="middle" class="svg-small" data-pt="CÁLCULO E ESPECTROSCOPIA SE COMPLEMENTAM" data-en="CALCULATIONS AND SPECTROSCOPY COMPLEMENT EACH OTHER">CÁLCULO E ESPECTROSCOPIA SE COMPLEMENTAM</text>
+            </svg>
+          </div>
+          <!-- EndoIII: data -> Ridge -->
+          <div class="scene" data-case="endo" data-step="3">
+            <svg viewBox="0 0 680 390" role="img" aria-label="Ridge regression training schematic from FTIR-derived features to an inferred protein DNA distance">
+              <g class="input-only highlight">
+                <rect x="29" y="107" width="189" height="189" rx="17" class="svg-panel"/>
+                <text x="124" y="138" text-anchor="middle" class="svg-small" data-pt="DADOS DE ENTRADA" data-en="INPUT FEATURES">DADOS DE ENTRADA</text>
+                <path d="M62 179h120M62 231h120" stroke="#51745c" stroke-width="1.5" stroke-dasharray="4 6"/>
+                <path d="M61 187q28 0 35-25t23 41 21-19 42-8" class="signal-blue"/>
+                <path d="M61 239q28 0 35-28t23 43 21-17 42-4" class="signal-alt"/>
+                <text x="125" y="277" text-anchor="middle" class="svg-small">FTIR</text>
+              </g>
+              <path d="M225 204h76" class="svg-flow"/>
+              <g class="model-only highlight">
+                <rect x="301" y="90" width="183" height="220" rx="17" class="svg-panel"/>
+                <text x="391" y="133" text-anchor="middle" fill="#b9e1ba" font-size="22" font-weight="850">Ridge</text>
+                <path d="M326 171h132M326 220h132" stroke="#4d795e" stroke-width="1" stroke-dasharray="3 6"/>
+                <circle cx="347" cy="180" r="9" fill="#79c3af"/><circle cx="389" cy="198" r="9" fill="#f3c972"/><circle cx="435" cy="177" r="9" fill="#a9a0ed"/>
+                <path d="M347 180l42 18 46-21" stroke="#d3e6b6" stroke-width="2" fill="none"/>
+                <text x="392" y="276" text-anchor="middle" class="svg-small" data-pt="AJUSTE REGULARIZADO" data-en="REGULARIZED FIT">AJUSTE REGULARIZADO</text>
+              </g>
+              <path d="M488 204h49" class="svg-flow"/>
+              <rect x="537" y="148" width="114" height="112" rx="14" class="svg-panel"/>
+              <text x="594" y="187" text-anchor="middle" fill="#f6da95" font-size="26">d?</text>
+              <text x="594" y="213" text-anchor="middle" class="svg-small" data-pt="DISTÂNCIA" data-en="DISTANCE">DISTÂNCIA</text>
+              <text x="594" y="229" text-anchor="middle" class="svg-small" data-pt="INFERIDA" data-en="INFERRED">INFERIDA</text>
+              <text x="340" y="366" text-anchor="middle" class="svg-small" data-pt="DIAGRAMA DE INFERÊNCIA · SEM VALORES DE TREINAMENTO" data-en="INFERENCE DIAGRAM · NO TRAINING VALUES">DIAGRAMA DE INFERÊNCIA · SEM VALORES DE TREINAMENTO</text>
+            </svg>
+          </div>
+          <!-- EndoIII: indirect evidence -->
+          <div class="scene" data-case="endo" data-step="4">
+            <svg viewBox="0 0 680 390" role="img" aria-label="Illustrative DNA electron-transfer communication as a hypothesis, not a directly measured kinetic mechanism">
+              <g class="mechanism-only highlight">
+                <path d="M49 135q55-42 109 0t109 0t109 0t109 0t110 0M49 256q55 42 109 0t109 0t109 0t109 0t110 0" class="svg-dna1"/>
+                <path d="M49 256q55-42 109 0t109 0t109 0t109 0t110 0M49 135q55 42 109 0t109 0t109 0t109 0t110 0" class="svg-dna2"/>
+                <path d="M77 164v63M135 194v6M193 167v62M251 156v79M309 164v62M367 194v6M425 166v62M483 154v78M540 166v62" stroke="#669c98" stroke-width="2"/>
+                <ellipse cx="333" cy="181" rx="78" ry="77" class="svg-enzyme"/><circle cx="339" cy="181" r="16" class="svg-fe"/>
+                <path d="M164 190q56-65 111-21M396 204q62 32 111-23" class="svg-flow"/>
+                <text x="338" y="310" text-anchor="middle" class="svg-label">DNA-CT ?</text>
+              </g>
+              <g class="limit-only highlight">
+                <rect x="147" y="47" width="393" height="41" rx="11" fill="#252219" stroke="#b09a63"/>
+                <text x="343" y="72" text-anchor="middle" fill="#f4d78b" font-size="14" font-weight="800" data-pt="INFERÊNCIA ESTRUTURAL ≠ TAXA DE ET" data-en="STRUCTURAL INFERENCE ≠ ET RATE">INFERÊNCIA ESTRUTURAL ≠ TAXA DE ET</text>
+              </g>
+              <text x="340" y="356" text-anchor="middle" class="svg-small" data-pt="CONEXÃO COM HIPÓTESES DE TRANSFERÊNCIA DE CARGA PELO DNA" data-en="LINK TO HYPOTHESES OF DNA-MEDIATED CHARGE TRANSFER">CONEXÃO COM HIPÓTESES DE TRANSFERÊNCIA DE CARGA PELO DNA</text>
+            </svg>
+          </div>
+
+          <!-- Landauer–Marcus: STM junction -->
+          <div class="scene" data-case="transport" data-step="0">
+            <svg viewBox="0 0 680 390" role="img" aria-label="Simplified STM tip, protein, and electrode junction">
+              <g class="tip-only highlight">
+                <path d="M260 39h164l-39 111-45 86-38-86z" fill="#67737d" stroke="#b5c5cd" stroke-width="3"/>
+                <path d="M274 54h136l-28 84-42 79-31-79z" fill="#41515c"/>
+                <circle cx="340" cy="235" r="9" fill="#f6d28a" class="active-pulse"/>
+                <path d="M340 245v34" class="svg-flow"/>
+                <text x="458" y="78" class="svg-label" data-pt="PONTA STM" data-en="STM TIP">PONTA STM</text>
+                <path d="M443 77h-37" stroke="#9cb3c4" stroke-width="2" stroke-dasharray="4 5"/>
+              </g>
+              <g class="junction-only highlight">
+                <path d="M284 280q-37-27-3-54t43 8 51-14 36 50q2 36-45 37t-82-27z" class="svg-enzyme"/>
+                <path d="M292 260q22-38 47 11t43-29" class="svg-ribbon" stroke-width="5"/>
+                <circle cx="354" cy="263" r="8" class="svg-fe"/>
+                <text x="450" y="268" class="svg-label" data-pt="PROTEÍNA" data-en="PROTEIN">PROTEÍNA</text>
+                <path d="M438 265h-28" stroke="#96c7a7" stroke-width="2" stroke-dasharray="4 5"/>
+                <path d="M89 314H599V353H89Z" fill="#395445" stroke="#80be91" stroke-width="2"/>
+                <path d="M92 336h503" stroke="#709b7d" stroke-width="3" stroke-dasharray="6 8"/>
+                <text x="341" y="380" text-anchor="middle" class="svg-small" data-pt="ELETRODO · CONTATO LOCAL" data-en="ELECTRODE · LOCAL CONTACT">ELETRODO · CONTATO LOCAL</text>
+              </g>
+            </svg>
+          </div>
+          <!-- Landauer–Marcus: spatial maps -->
+          <div class="scene" data-case="transport" data-step="1">
+            <svg viewBox="0 0 680 390" role="img" aria-label="Illustrative conductance spatial map as a pixel matrix with regions of different intensities">
+              <defs><radialGradient id="mapGlow"><stop stop-color="#f3d37b"/><stop offset=".45" stop-color="#74cda5"/><stop offset="1" stop-color="#264c5e"/></radialGradient></defs>
+              <g class="uniform-only highlight">
+                <rect x="61" y="65" width="276" height="251" rx="14" fill="#1d3940" stroke="#57958c" stroke-width="2"/>
+                <path d="M82 90H315M82 119H315M82 148H315M82 177H315M82 206H315M82 235H315M82 264H315M82 293H315M84 89V294M113 89V294M142 89V294M171 89V294M200 89V294M229 89V294M258 89V294M287 89V294M315 89V294" stroke="#6db6b2" stroke-width="1" opacity=".38"/>
+                <circle cx="192" cy="184" r="83" fill="url(#mapGlow)" opacity=".83"/>
+                <text x="200" y="345" text-anchor="middle" class="svg-small" data-pt="MAPA ESPACIAL CONCEITUAL" data-en="CONCEPTUAL SPATIAL MAP">MAPA ESPACIAL CONCEITUAL</text>
+              </g>
+              <g class="contrast-only highlight">
+                <rect x="385" y="85" width="220" height="216" rx="14" class="svg-panel"/>
+                <path d="M408 269V112H573" class="svg-axis"/>
+                <path d="M417 242l30-21 22 12 27-52 23 12 27-64 23 10" stroke="#ebcd79" stroke-width="4" fill="none" stroke-linejoin="round"/>
+                <path d="M417 259l30-20 22 6 27-25 23 10 27-34 23-22" stroke="#7ac7b0" stroke-width="3" fill="none" stroke-linejoin="round"/>
+                <text x="496" y="329" text-anchor="middle" class="svg-small" data-pt="CONTRASTE LOCAL" data-en="LOCAL CONTRAST">CONTRASTE LOCAL</text>
+              </g>
+              <text x="336" y="378" text-anchor="middle" class="svg-small" data-pt="VALORES E CORES NÃO REPRODUZEM UM MAPA STM MEDIDO" data-en="VALUES AND COLORS DO NOT REPRODUCE A MEASURED STM MAP">VALORES E CORES NÃO REPRODUZEM UM MAPA STM MEDIDO</text>
+            </svg>
+          </div>
+          <!-- Landauer–Marcus: energy-dependent transmission -->
+          <div class="scene" data-case="transport" data-step="2">
+            <svg viewBox="0 0 680 390" role="img" aria-label="Qualitative transmission versus energy plot with one resonance and broadened resonance">
+              <rect x="49" y="50" width="577" height="281" rx="16" class="svg-panel"/>
+              <path d="M83 80V294H601" class="svg-axis"/>
+              <path d="M85 139H602M85 210H602" stroke="#486650" stroke-dasharray="5 7"/>
+              <g class="resonance-only highlight">
+                <path d="M89 283q139 0 171-2t51-76q23-128 47-10t51 83q27 5 187 5" class="signal-blue" stroke-width="4"/>
+                <path d="M336 79V294" stroke="#83c7eb" stroke-dasharray="6 7" stroke-width="1.8"/>
+                <text x="337" y="70" text-anchor="middle" class="svg-small" data-pt="RESSONÂNCIA" data-en="RESONANCE">RESSONÂNCIA</text>
+              </g>
+              <g class="broad-only highlight">
+                <path d="M89 277q96 0 142-22t65-59q43-62 86-3t89 64q40 21 125 20" class="signal-alt" stroke-width="4"/>
+                <text x="512" y="106" fill="#f4d88d" font-size="14" font-weight="800">Γ</text>
+              </g>
+              <text x="335" y="365" text-anchor="middle" class="svg-small" data-pt="ENERGIA E · TRANSMISSÃO T(E)" data-en="ENERGY E · TRANSMISSION T(E)">ENERGIA E · TRANSMISSÃO T(E)</text>
+            </svg>
+          </div>
+          <!-- Landauer–Marcus: reorganization -->
+          <div class="scene" data-case="transport" data-step="3">
+            <svg viewBox="0 0 680 390" role="img" aria-label="Two illustrative Marcus reorganization energy parabolas and an electronic coupling label">
+              <rect x="48" y="51" width="575" height="279" rx="16" class="svg-panel"/>
+              <path d="M84 82V296H600" class="svg-axis"/>
+              <g class="reorganization-only highlight">
+                <path d="M110 92Q252 477 384 92" class="signal-blue" stroke-width="3.5"/>
+                <path d="M270 92Q413 477 559 92" class="signal-alt" stroke-width="3.5"/>
+                <path d="M334 212V291" stroke="#e2c77d" stroke-width="2" stroke-dasharray="5 7"/>
+                <path d="M244 263H415" stroke="#87b8b6" stroke-width="1.5" stroke-dasharray="3 6"/>
+                <text x="333" y="204" text-anchor="middle" fill="#f0d17f" font-size="17" font-weight="750">λ</text>
+              </g>
+              <g class="coupling-only highlight">
+                <rect x="422" y="103" width="141" height="47" rx="13" fill="#193b29" stroke="#5c986b"/>
+                <text x="493" y="132" text-anchor="middle" fill="#a6e4a5" font-size="16" font-weight="850">|V|²</text>
+                <path d="M491 153q-16 25-35 34" class="svg-flow"/>
+              </g>
+              <text x="344" y="361" text-anchor="middle" class="svg-small" data-pt="COORDENADA DE REAÇÃO · PARÁBOLAS QUALITATIVAS" data-en="REACTION COORDINATE · QUALITATIVE PARABOLAS">COORDENADA DE REAÇÃO · PARÁBOLAS QUALITATIVAS</text>
+            </svg>
+          </div>
+          <!-- Landauer–Marcus: unified conceptual bridge -->
+          <div class="scene" data-case="transport" data-step="4">
+            <svg viewBox="0 0 680 390" role="img" aria-label="Conceptual sequence from STM local conductance to Landauer transmission to electronic coupling and Marcus rate, with a caveat">
+              <g class="bridge-only highlight">
+                <rect x="27" y="120" width="130" height="125" rx="12" class="svg-panel"/>
+                <text x="93" y="150" text-anchor="middle" class="svg-title">STM</text>
+                <path d="M46 214h21l9-41 11 23 14-16 10 31h20" class="signal-blue"/>
+                <path d="M158 183h32" class="svg-flow"/>
+                <rect x="191" y="120" width="133" height="125" rx="12" class="svg-panel"/>
+                <text x="258" y="150" text-anchor="middle" class="svg-title">Landauer</text>
+                <path d="M215 215q22 1 30-11t15-36 15 36 28 11" class="signal-blue"/>
+                <text x="260" y="233" text-anchor="middle" class="svg-small">T(E)</text>
+                <path d="M325 183h31" class="svg-flow"/>
+                <rect x="357" y="120" width="123" height="125" rx="12" class="svg-panel"/>
+                <text x="418" y="151" text-anchor="middle" class="svg-title" data-pt="Acoplamento" data-en="Coupling">Acoplamento</text>
+                <text x="418" y="199" text-anchor="middle" fill="#edcc82" font-size="24" font-weight="800">V<tspan baseline-shift="sub" font-size="14">eff</tspan></text>
+                <path d="M481 183h31" class="svg-flow"/>
+                <rect x="513" y="120" width="138" height="125" rx="12" class="svg-panel"/>
+                <text x="583" y="150" text-anchor="middle" class="svg-title">Marcus</text>
+                <text x="582" y="207" text-anchor="middle" fill="#edcc82" font-size="21" font-weight="800">k<tspan baseline-shift="sub" font-size="13">ET</tspan></text>
+              </g>
+              <g class="limit-only highlight">
+                <rect x="136" y="61" width="414" height="39" rx="11" fill="#282319" stroke="#af985e"/>
+                <text x="343" y="84" text-anchor="middle" fill="#f3d38b" font-size="13" font-weight="800" data-pt="PONTE TEÓRICA · NÃO É UMA MEDIDA DIRETA DE kET" data-en="THEORETICAL BRIDGE · NOT A DIRECT kET MEASUREMENT">PONTE TEÓRICA · NÃO É UMA MEDIDA DIRETA DE kET</text>
+              </g>
+              <text x="338" y="337" text-anchor="middle" class="svg-small" data-pt="MODELO UNIFICADO · FONTES DE INCERTEZA PRECISAM SER AVALIADAS" data-en="UNIFIED MODEL · UNCERTAINTIES MUST BE EVALUATED">MODELO UNIFICADO · FONTES DE INCERTEZA PRECISAM SER AVALIADAS</text>
+            </svg>
+          </div>
+        </div>
+        <div class="visual-caption" id="caption"></div>
+      </section>
+      <aside class="copy" aria-live="polite">
+        <div class="copy-overline" id="overline"></div>
+        <h2 id="title"></h2>
+        <p id="description"></p>
+        <div class="focus-label" data-pt="EXPLORE O CONCEITO" data-en="EXPLORE THE CONCEPT">EXPLORE O CONCEITO</div>
+        <div class="mode-list" id="modes"></div>
+        <div class="mode-detail" id="modeDetail"></div>
+        <div class="insight"><strong data-pt="O QUE APRENDEMOS" data-en="KEY INSIGHT">O QUE APRENDEMOS</strong><span id="insight"></span></div>
+        <div class="caution"><strong data-pt="LIMITE DA INTERPRETAÇÃO" data-en="INTERPRETIVE LIMIT">LIMITE DA INTERPRETAÇÃO</strong><span id="caution"></span></div>
+        <div class="pager"><button type="button" id="prev" data-pt="Anterior" data-en="Previous">Anterior</button><button type="button" id="next" data-pt="Próxima" data-en="Next">Próxima</button></div>
+      </aside>
+    </main>
+    <div class="source-note" data-pt="Ilustrações qualitativas, sem dados medidos ou estruturas atômicas do artigo. Atribuição científica: consulte a publicação original." data-en="Qualitative illustrations, not measured data or atomic models from the paper. For scientific attribution, consult the original publication.">Ilustrações qualitativas, sem dados medidos ou estruturas atômicas do artigo. Atribuição científica: consulte a publicação original.</div>
+  </div>
+  <script>
+  (function(){
+    'use strict';
+    const search=new URLSearchParams(location.search);
+    const caseName=search.get('case')==='transport'?'transport':'endo';
+    const embedded=search.get('embed')==='1';
+    const papers={
+      endo:{doi:'10.1021/acs.biochem.4c00621',url:'https://doi.org/10.1021/acs.biochem.4c00621'},
+      transport:{doi:'10.1016/j.electacta.2026.148348',url:'https://doi.org/10.1016/j.electacta.2026.148348'}
+    };
+    const data={
+      pt:{
+        endo:{
+          label:'BIOCHEMISTRY · DADOS EXPERIMENTAIS + MACHINE LEARNING',
+          heading:'Quando um espectro vira uma pergunta estrutural',
+          intro:'Como espectroscopia vibracional, DFT e aprendizado de máquina ajudam a interpretar a interação da Endonuclease III com o DNA — e o que isso sugere sobre transferência de carga.',
+          steps:[
+            {tab:'O sistema Endo III',tag:'SISTEMA',title:'Uma enzima, um DNA e um cofator',
+             text:'A Endonuclease III participa do reparo do DNA e contém o cluster [4Fe4S]. Sua associação com o DNA é relevante para hipóteses de comunicação redox mediada pela dupla hélice.',
+             caption:'Protein–DNA e cluster [4Fe4S] esquemáticos; não representam uma geometria atômica medida.',
+             insight:'O mecanismo de transferência de carga é a pergunta física que motiva a investigação.',
+             caution:'A geometria desenhada não é uma estrutura experimental de ligação.',
+             modes:[['system','Sistema','Observe o conjunto: enzima, DNA e microambiente.'],['cluster','[4Fe4S]','O cluster ferro–enxofre é o componente redox de interesse.']]},
+            {tab:'FTIR: dos sinais aos dados',tag:'ESPECTROSCOPIA',title:'A vibração deixa pistas',
+             text:'Medimos sinais espectroscópicos e analisamos deslocamentos de bandas e mudanças de intensidade ao comparar o DNA e o complexo com a enzima. Essas feições se tornam descritores numéricos.',
+             caption:'Espectros totalmente ilustrativos: frequências, posições, amplitudes e formas de pico não são dados do artigo.',
+             insight:'Uma medida vibracional pode carregar informação indireta sobre a interação proteína–DNA.',
+             caution:'Deslocar um pico não é medir diretamente distância, fluxo eletrônico ou taxa de transferência.',
+             modes:[['baseline','Comparação','O contraste entre espectros é o ponto de partida dos descritores.'],['peaks','Feições','Deslocamentos e intensidades podem se transformar em entradas quantitativas.']]},
+            {tab:'DFT e atribuições',tag:'MODELAGEM',title:'Dar significado físico aos sinais',
+             text:'Cálculos de estrutura eletrônica e vibrações apoiam a interpretação de modos associados ao cluster [4Fe4S] e ao ambiente molecular. A modelagem complementa o espectro experimental.',
+             caption:'Cluster e curva fictícios, usados somente para explicar atribuição vibracional.',
+             insight:'Cálculos e espectroscopia não são disciplinas paralelas: um resultado pode ajudar a interpretar o outro.',
+             caution:'Uma atribuição de modo não determina por si a cinética de transferência de carga.',
+             modes:[['vibrations','Vibrações','Deformações e movimentos atômicos produzem modos vibracionais.'],['redox','DFT + espectro','A interpretação relaciona mudanças estruturais e eletrônicas a observáveis vibracionais.']]},
+            {tab:'Regressão Ridge',tag:'APRENDIZADO DE MÁQUINA',title:'Uma inferência guiada por FTIR',
+             text:'O artigo utiliza feições extraídas dos espectros de FTIR em um modelo de regressão Ridge para prever estimativas de distância enzima–DNA. A regularização reduz o risco de ajuste excessivo.',
+             caption:'Diagrama didático de entradas e saídas, sem dados de treinamento, métricas ou distâncias publicados.',
+             insight:'A IA aqui aprende relações entre descritores experimentais e um parâmetro estrutural inferido.',
+             caution:'As distâncias de referência também foram inferidas das feições espectrais; não são uma validação estrutural independente nem uma medida direta de ET.',
+             modes:[['inputs','Entradas','Mudanças em bandas e intensidades de FTIR alimentam o modelo.'],['ridge','Ridge','O ajuste regularizado relaciona essas entradas a estimativas de proximidade.']]},
+            {tab:'O que podemos concluir?',tag:'EVIDÊNCIA INDIRETA',title:'O mecanismo continua sendo uma pergunta',
+             text:'As correlações estruturais e espectroscópicas ajudam a discutir como o estado redox e a aproximação do complexo podem afetar o reconhecimento do DNA. A transferência de carga pelo DNA permanece uma hipótese mecanística que exige observáveis próprios.',
+             caption:'Setas indicam uma hipótese de comunicação, não uma trajetória eletrônica medida.',
+             insight:'Um modelo de distância pode apoiar o entendimento do sistema sem reivindicar uma taxa de transferência de elétrons.',
+             caution:'Correlação, inferência e causalidade precisam permanecer distintas — sobretudo com dados derivados indiretamente.',
+             modes:[['mechanism','Hipótese','A comunicação redox através do DNA é uma interpretação mecanística relevante.'],['limit','Cuidado','FTIR + ML não demonstram isoladamente o caminho ou a velocidade do elétron.']]}
+          ]
+        },
+        transport:{
+          label:'ELECTROCHIMICA ACTA · TRANSPORTE QUÂNTICO + CINÉTICA',
+          heading:'Da corrente local à cinética de transferência',
+          intro:'Uma ponte teórica entre a transmissão quântica observável em junções locais de proteínas e a cinética de reorganização de Marcus. O objetivo é interpretar mecanismos, não usar IA como rótulo genérico.',
+          steps:[
+            {tab:'Junção local STM',tag:'MEDIÇÃO LOCAL',title:'O elétron atravessa uma junção',
+             text:'Em um experimento de microscopia de tunelamento, a condutância local depende do contato ponta–proteína–eletrodo, do acoplamento eletrônico e das condições de medida. O modelo começa olhando para a escala da junção.',
+             caption:'Ponta STM, proteína e eletrodo esquemáticos; distâncias e formatos não são experimentais.',
+             insight:'A condutância de uma junção local é um observável diferente de uma constante de velocidade em solução.',
+             caution:'A corrente medida pode depender da geometria de contato e do acoplamento com os eletrodos.',
+             modes:[['junction','Junção','Considere a proteína conectada a dois contatos eletrônicos.'],['tip','Ponta STM','A ponta e sua distância da proteína influenciam a medida local.']]},
+            {tab:'Mapas de condutância',tag:'DADOS ESPACIAIS',title:'Cada ponto mede um ambiente diferente',
+             text:'Mapas STM podem apresentar contraste de condutância em diferentes regiões de uma proteína. A interpretação exige separar o que vem da estrutura local, do acoplamento e do instrumento.',
+             caption:'Mapa de cores e curvas inteiramente ilustrativos; nenhum valor foi extraído do artigo.',
+             insight:'Dados espaciais ajudam a fazer perguntas sobre heterogeneidade eletrônica local.',
+             caution:'Contraste de corrente não é, automaticamente, mapa de densidade eletrônica nem uma prova direta de mecanismo.',
+             modes:[['map','Mapa','A intensidade muda com a posição na superfície da amostra.'],['contrast','Contraste','Diferentes perfis podem refletir acoplamentos e ambientes distintos.']]},
+            {tab:'Transmissão T(E)',tag:'LANDAUER–BÜTTIKER',title:'Transmissão depende da energia',
+             text:'O formalismo de Landauer–Büttiker conecta o transporte de corrente à probabilidade de transmissão T(E) e ao acoplamento entre eletrodos e proteína. Ressonâncias e alargamento dependem do modelo físico da junção.',
+             caption:'Curvas hipotéticas para ensinar transmissão, ressonância e alargamento Γ; não são cálculos publicados.',
+             insight:'O mesmo sistema pode apresentar respostas distintas conforme a energia e o acoplamento.',
+             caution:'T(E) depende de hipóteses sobre níveis, contatos e geometria. Não é uma propriedade universal isolada da proteína.',
+             modes:[['resonance','Ressonância','Um nível eletrônico próximo à energia relevante pode aumentar a transmissão.'],['broadening','Alargamento Γ','O acoplamento com os contatos afeta a largura das feições na transmissão.']]},
+            {tab:'Cinética de Marcus',tag:'REORGANIZAÇÃO',title:'O ambiente também precisa responder',
+             text:'A teoria de Marcus descreve a transferência de elétrons em termos de energia livre, reorganização do ambiente (λ) e acoplamento eletrônico. Ela oferece uma perspectiva complementar à transmissão coerente em uma junção.',
+             caption:'Parábolas qualitativas de superfícies de energia; não representam superfícies calculadas no trabalho.',
+             insight:'A cinética redox incorpora a reorganização nuclear e do solvente, além da parte eletrônica.',
+             caution:'Não se deve converter uma condutância diretamente em kET sem explicitar as hipóteses do modelo.',
+             modes:[['reorganization','Reorganização','λ resume a reorganização das coordenadas nucleares e do ambiente.'],['coupling','Acoplamento','O elemento eletrônico de acoplamento contribui para a taxa de transferência.']]},
+            {tab:'A ponte Landauer–Marcus',tag:'TEORIA UNIFICADA',title:'Reunir perspectivas, preservar limites',
+             text:'O artigo propõe um modelo teórico unificado: usar informações da transmissão quântica e do acoplamento local para construir uma descrição efetiva compatível com a cinética de Marcus. É integração de teoria física, não um modelo de inteligência artificial.',
+             caption:'Pipeline conceitual STM → T(E) → acoplamento efetivo → cinética, sem parâmetros ajustados ou saídas quantitativas.',
+             insight:'Modelos multiescala são úteis quando conectam observáveis e teorias sem confundir seus domínios de validade.',
+             caution:'A ponte requer hipóteses de contato, acoplamento e reorganização; o esquema não reivindica validação experimental direta de cada etapa.',
+             modes:[['bridge','Ponte','Do modelo da junção resulta uma medida efetiva de acoplamento a relacionar com cinética.'],['limitations','Hipóteses','A qualidade da inferência depende das aproximações usadas na conexão entre escalas.']]}
+          ]
+        }
+      },
+      en:{
+        endo:{
+          label:'BIOCHEMISTRY · EXPERIMENTAL DATA + MACHINE LEARNING',
+          heading:'When a spectrum becomes a structural question',
+          intro:'How vibrational spectroscopy, DFT, and machine learning help interpret Endonuclease III binding to DNA — and what that may suggest about charge transfer.',
+          steps:[
+            {tab:'The Endo III system',tag:'SYSTEM',title:'An enzyme, DNA, and a cofactor',
+             text:'Endonuclease III participates in DNA repair and contains a [4Fe4S] cluster. Its DNA interactions matter for hypotheses of DNA-mediated redox communication.',
+             caption:'Schematic protein–DNA complex and [4Fe4S] cluster; not a measured atomic geometry.',
+             insight:'The charge-transfer mechanism is the physical question motivating the study.',
+             caution:'The illustrated pose is not an experimental binding structure.',
+             modes:[['system','System','Consider the whole picture: enzyme, DNA, and its microenvironment.'],['cluster','[4Fe4S]','The iron–sulfur cluster is the redox cofactor of interest.']]},
+            {tab:'FTIR into features',tag:'SPECTROSCOPY',title:'Vibrations leave clues',
+             text:'Spectroscopic measurements yield shifts in bands and intensity changes when comparing DNA to the enzyme–DNA complex. These features can become numerical descriptors.',
+             caption:'Fully illustrative spectra: no band positions, frequencies, intensities, or peak shapes from the study are reproduced.',
+             insight:'A vibrational measurement can carry indirect information about protein–DNA interaction.',
+             caution:'A shifted peak is not a direct measurement of binding distance, electron flux, or ET rate.',
+             modes:[['baseline','Compare','Spectral contrast provides the starting point for feature extraction.'],['peaks','Features','Band shifts and intensities can be represented numerically.']]},
+            {tab:'DFT assignments',tag:'MODELING',title:'Physical meaning for the signals',
+             text:'Electronic-structure and vibrational calculations help interpret modes associated with the [4Fe4S] cluster and molecular environment. Modeling complements the experimental spectrum.',
+             caption:'Fictional cluster motion and spectral curve for explaining vibrational assignments only.',
+             insight:'Calculations and spectroscopy belong to a dialogue: one helps interpret the other.',
+             caution:'A mode assignment alone cannot establish charge-transfer kinetics.',
+             modes:[['vibrations','Vibrations','Atomic motion and deformation give rise to vibrational modes.'],['redox','DFT + spectra','The interpretation connects structural and electronic changes to measured vibrational features.']]},
+            {tab:'Ridge regression',tag:'MACHINE LEARNING',title:'An FTIR-guided inference',
+             text:'The paper uses FTIR-derived spectral features in Ridge regression to predict estimates of enzyme–DNA separation. Regularization helps reduce overfitting.',
+             caption:'Educational input/output scheme with no real training data, fitted metrics, or distances.',
+             insight:'Here, machine learning maps experimental descriptors to an inferred structural parameter.',
+             caution:'The reference distances were themselves inferred from spectral information; they are not independent structural ground truth or a direct measurement of ET.',
+             modes:[['inputs','Inputs','FTIR band changes and intensity features enter the model.'],['ridge','Ridge','The regularized fit maps these features to proximity estimates.']]},
+            {tab:'What can we infer?',tag:'INDIRECT EVIDENCE',title:'The mechanism remains a question',
+             text:'Structural and spectroscopic correlations help discuss how redox state and complex proximity may relate to DNA recognition. DNA-mediated charge transfer remains a mechanistic hypothesis requiring dedicated observables.',
+             caption:'Arrows denote a proposed communication pathway, not measured electron trajectories.',
+             insight:'A distance model can inform the system without claiming to produce electron-transfer rate constants.',
+             caution:'Correlation, inference, and causality must remain distinct, especially with indirectly derived targets.',
+             modes:[['mechanism','Hypothesis','DNA-mediated redox communication is a relevant mechanistic interpretation.'],['limit','Caution','FTIR + ML alone cannot prove the electron pathway or its rate.']]}
+          ]
+        },
+        transport:{
+          label:'ELECTROCHIMICA ACTA · QUANTUM TRANSPORT + KINETICS',
+          heading:'From local current to electron-transfer kinetics',
+          intro:'A theoretical bridge between quantum transmission at local protein junctions and Marcus reorganization kinetics. The goal is to investigate mechanisms, not to use AI as a generic label.',
+          steps:[
+            {tab:'Local STM junction',tag:'LOCAL MEASUREMENT',title:'An electron crosses a junction',
+             text:'In scanning tunneling microscopy, local conductance depends on tip–protein–electrode contact, electronic coupling, and measurement conditions. The model begins at the scale of the junction.',
+             caption:'Illustrative STM tip, protein, and electrode; shapes and distances are not experimental.',
+             insight:'Local junction conductance is a different observable from a solution-phase rate constant.',
+             caution:'Measured current depends on contact geometry and coupling to the electrodes.',
+             modes:[['junction','Junction','Consider the protein between two electronic contacts.'],['tip','STM tip','Tip position and separation influence the local measurement.']]},
+            {tab:'Conductance maps',tag:'SPATIAL DATA',title:'Different pixels, different environments',
+             text:'STM maps may show conductance contrast across regions of a protein. Interpretation must separate local structure, coupling, and instrument effects.',
+             caption:'Entirely illustrative color map and curves; no numerical values were extracted from the paper.',
+             insight:'Spatial data motivate questions about local electronic heterogeneity.',
+             caution:'Current contrast is not automatically an electron-density map or direct evidence of a mechanism.',
+             modes:[['map','Map','The apparent intensity varies across the sample surface.'],['contrast','Contrast','Different profiles may reflect differences in coupling or local environment.']]},
+            {tab:'Transmission T(E)',tag:'LANDAUER–BÜTTIKER',title:'Transmission depends on energy',
+             text:'The Landauer–Büttiker picture relates current transport to the energy-dependent transmission probability T(E) and the coupling between electrodes and protein. Resonances and broadening depend on the physical junction model.',
+             caption:'Hypothetical curves that teach transmission, resonance, and broadening Γ; not published calculations.',
+             insight:'One system may behave differently depending on energy and coupling.',
+             caution:'T(E) depends on assumptions about energy levels, contacts, and geometry, and is not a universal isolated protein property.',
+             modes:[['resonance','Resonance','An electronic level near the relevant energy can increase transmission.'],['broadening','Broadening Γ','Contact coupling affects the widths of transmission features.']]},
+            {tab:'Marcus kinetics',tag:'REORGANIZATION',title:'The environment also responds',
+             text:'Marcus theory describes electron transfer using free energy, environment reorganization (λ), and electronic coupling. It complements coherent quantum transmission in a junction.',
+             caption:'Qualitative free-energy parabolas; not calculated surfaces from the article.',
+             insight:'Redox kinetics includes nuclear and solvent reorganization, not only electronic structure.',
+             caution:'Converting a conductance to kET requires explicit model assumptions.',
+             modes:[['reorganization','Reorganization','λ summarizes the response of nuclear and environmental coordinates.'],['coupling','Coupling','An electronic coupling element contributes to the transfer rate.']]},
+            {tab:'The Landauer–Marcus bridge',tag:'UNIFIED THEORY',title:'Connect perspectives, preserve limits',
+             text:'The paper proposes a unified theoretical model: use quantum transmission and local coupling information to build an effective description compatible with Marcus kinetics. This is an integration of physical theories, not a machine-learning model.',
+             caption:'Conceptual STM → T(E) → effective coupling → kinetics pipeline, without fitted parameters or quantitative outputs.',
+             insight:'Multiscale models are useful when they connect observables and theories without confusing their validity ranges.',
+             caution:'The bridge depends on contact, coupling, and reorganization assumptions; this schematic does not assert direct experimental validation of each step.',
+             modes:[['bridge','Bridge','A junction model provides effective coupling information to relate to kinetics.'],['limitations','Assumptions','Quality depends on the approximations connecting the two physical scales.']]}
+          ]
+        }
+      }
+    };
+
+    let language=(navigator.language||'pt').toLowerCase().startsWith('pt')?'pt':'en';
+    let index=0;
+    let mode='';
+    const $=id=>document.getElementById(id);
+    const stage=$('stage');
+    const reportHeight=()=>{
+      if(!embedded)return;
+      window.parent.postMessage({type:'konolab:multi:height',height:Math.ceil(document.querySelector('.wrapper').getBoundingClientRect().height)+8},location.origin);
+    };
+    function showLanguage(){
+      document.documentElement.lang=language==='pt'?'pt-BR':'en';
+      document.querySelectorAll('[data-pt][data-en]').forEach(node=>node.textContent=node.dataset[language]);
+      $('pt').setAttribute('aria-pressed',String(language==='pt'));
+      $('en').setAttribute('aria-pressed',String(language==='en'));
+    }
+    function setMode(value){
+      const scene=data[language][caseName].steps[index];
+      const selected=scene.modes.find(item=>item[0]===value);
+      if(!selected)return;
+      mode=value;
+      stage.dataset.mode=value;
+      $('modeDetail').textContent=selected[2];
+      document.querySelectorAll('#modes button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mode===value)));
+    }
+    function render(){
+      showLanguage();
+      const d=data[language][caseName];
+      const scene=d.steps[index];
+      document.title='KonoLab · '+d.heading;
+      $('caseLabel').textContent=d.label;
+      $('mainTitle').textContent=d.heading;
+      $('mainIntro').textContent=d.intro;
+      $('paperLink').href=papers[caseName].url;
+      $('paperLink').textContent=papers[caseName].doi;
+      $('steps').replaceChildren();
+      d.steps.forEach((item,i)=>{
+        const button=document.createElement('button');button.type='button';button.className='step';
+        button.setAttribute('aria-current',i===index?'step':'false');
+        const num=document.createElement('b');num.textContent=String(i+1).padStart(2,'0');
+        const label=document.createElement('span');label.textContent=item.tab;
+        button.append(num,label);
+        button.addEventListener('click',()=>{index=i;mode='';render();});
+        $('steps').appendChild(button);
+      });
+      document.querySelectorAll('.scene').forEach(element=>element.classList.toggle('is-active',element.dataset.case===caseName&&Number(element.dataset.step)===index));
+      $('visualLabel').textContent=scene.tag;
+      $('visualNumber').textContent=String(index+1).padStart(2,'0')+' / 05';
+      $('caption').textContent=scene.caption;
+      $('overline').textContent=scene.tag+' · '+String(index+1).padStart(2,'0');
+      $('title').textContent=scene.title;
+      $('description').textContent=scene.text;
+      $('insight').textContent=scene.insight;
+      $('caution').textContent=scene.caution;
+      $('modes').replaceChildren();
+      scene.modes.forEach(item=>{
+        const button=document.createElement('button');button.type='button';
+        button.dataset.mode=item[0];button.textContent=item[1];
+        button.addEventListener('click',()=>setMode(item[0]));
+        $('modes').appendChild(button);
+      });
+      if(!scene.modes.some(item=>item[0]===mode))mode=scene.modes[0][0];
+      setMode(mode);
+      $('prev').disabled=index===0;
+      $('next').textContent=index===4?(language==='pt'?'Recomeçar':'Restart'):(language==='pt'?'Próxima':'Next');
+      requestAnimationFrame(reportHeight);
+    }
+    $('pt').addEventListener('click',()=>{language='pt';render();});
+    $('en').addEventListener('click',()=>{language='en';render();});
+    $('prev').addEventListener('click',()=>{if(index>0){index--;mode='';render();}});
+    $('next').addEventListener('click',()=>{index=(index+1)%5;mode='';render();});
+    $('steps').addEventListener('keydown',event=>{
+      if(!['ArrowRight','ArrowLeft'].includes(event.key))return;
+      event.preventDefault();
+      index=Math.max(0,Math.min(4,index+(event.key==='ArrowRight'?1:-1)));
+      mode='';render();$('steps').children[index].focus();
+    });
+    if(embedded)document.body.classList.add('embedded');
+    render();
+    if(embedded){
+      window.addEventListener('message',event=>{
+        if(event.origin!==location.origin||!event.data||typeof event.data!=='object')return;
+        if(event.data.type==='konolab:language'&&['pt','en'].includes(event.data.language)){language=event.data.language;render();}
+        if(event.data.type==='konolab:multi:select'&&Number.isInteger(event.data.index)&&event.data.index>=0&&event.data.index<5){index=event.data.index;mode='';render();}
+      });
+      if('ResizeObserver' in window)new ResizeObserver(reportHeight).observe(document.querySelector('.wrapper'));
+      window.addEventListener('load',reportHeight);
+      window.parent.postMessage({type:'konolab:multi:ready'},location.origin);
+    }
+  })();
+  </script>
+  <script defer src="./research-mobile-explorer.js?rev=research-mobile-31"></script>
+</body>
+</html>
