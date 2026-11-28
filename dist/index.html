@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?rev=cover-miniatures-2" />
+  <link rel="stylesheet" href="./styles.css?rev=ifsp-affiliation-1" />
   <script defer src="./app.js"></script>
   <script defer src="./research-navigator.js?rev=research-mobile-32"></script>
   <script defer src="./publications.js?rev=openalex-daily-1"></script>
@@ -22,7 +22,11 @@
   <div class="topline"></div>
   <header class="site-header" id="site-header">
     <div class="header-inner shell">
-      <a href="#home" class="wordmark" aria-label="KonoLab home"><svg class="tiny-flask" viewBox="0 0 32 34" fill="none" aria-hidden="true"><path d="M10 3h12M13 4v12L5 30h22L19 16V4" stroke="#f6f4ef" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 25h16l3 5H5z" fill="#f8c928"/><rect x="20" y="14" width="5" height="5" fill="#f8c928"/><rect x="27" y="9" width="4" height="4" fill="#f8c928"/></svg> Kono<span>Lab</span><i class="pixel"></i></a>
+      <div class="header-identity">
+        <a href="#home" class="wordmark" aria-label="KonoLab home"><svg class="tiny-flask" viewBox="0 0 32 34" fill="none" aria-hidden="true"><path d="M10 3h12M13 4v12L5 30h22L19 16V4" stroke="#f6f4ef" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 25h16l3 5H5z" fill="#f8c928"/><rect x="20" y="14" width="5" height="5" fill="#f8c928"/><rect x="27" y="9" width="4" height="4" fill="#f8c928"/></svg> Kono<span>Lab</span><i class="pixel"></i></a>
+        <span class="header-institution-divider" aria-hidden="true"></span>
+        <img class="ifsp-header-logo" src="./assets/ifsp_branco_simplificado.svg" width="260" height="224" alt="Instituto Federal de São Paulo, afiliação institucional atual do KonoLab" title="IFSP, Campus Matão" />
+      </div>
       <nav class="desktop-nav" aria-label="Main navigation">
         <a href="#home" class="nav-link active" data-nav="home" data-en="Home" data-pt="Início">Home</a>
         <a href="#about" class="nav-link" data-nav="about" data-en="About KonoLab" data-pt="O KonoLab">About KonoLab</a>
@@ -656,6 +660,13 @@
         <h1 data-en="Computing that drives discovery." data-pt="Computação que impulsiona descobertas.">Computing that drives discovery.</h1>
         <p data-en="Our research runs on three physical computers and one KVM virtual environment, combining multicore processing, GPU-equipped workstations and memory-intensive workloads." data-pt="Nossas pesquisas utilizam três computadores físicos e um ambiente virtual KVM, combinando processamento multinúcleo, GPUs e capacidade de memória para diferentes demandas científicas.">Our research runs on three physical computers and one KVM virtual environment, combining multicore processing, scientific GPUs and memory-intensive workloads.</p>
       </section>
+      <section class="shell infra-host" aria-label="Instituição que hospeda a infraestrutura computacional">
+        <div class="infra-host-logo"><img src="./assets/ifsp_branco_horizontal_matao.svg" width="470" height="178" loading="lazy" decoding="async" alt="Instituto Federal de São Paulo, Campus Matão" /></div>
+        <div class="infra-host-copy">
+          <span class="mono yellow-text" data-en="INSTITUTIONAL HOST · IFSP" data-pt="INSTITUIÇÃO QUE HOSPEDA · IFSP">INSTITUTIONAL HOST · IFSP</span>
+          <p data-en="The computing systems of KonoLab are hosted at the Federal Institute of São Paulo (IFSP), Matão Campus." data-pt="Os sistemas computacionais do KonoLab estão hospedados no Instituto Federal de São Paulo (IFSP), Campus Matão.">The computing systems of KonoLab are hosted at the Federal Institute of São Paulo (IFSP), Matão Campus.</p>
+        </div>
+      </section>
       <section class="shell infra-overview" aria-label="Resumo da infraestrutura">
         <div class="infra-stat"><strong>03</strong><span data-en="Physical systems" data-pt="Sistemas físicos">Physical systems</span></div>
         <div class="infra-stat"><strong>01</strong><span data-en="KVM virtual environment" data-pt="Ambiente virtual KVM">KVM virtual environment</span></div>
@@ -672,8 +683,19 @@
       </section>
     </div>
 
-    <div class="page" data-page="contact" hidden><section class="subhero shell"><span class="section-marker"><span class="square purple"></span> 05 / <span data-en="CONTACT" data-pt="CONTATO">CONTACT</span></span><h1 data-en="Let's ask better questions together." data-pt="Vamos fazer perguntas melhores juntos.">Let's ask better questions together.</h1><p data-en="We welcome scientific exchange and research collaboration." data-pt="Valorizamos o intercâmbio científico e as colaborações em pesquisa.">We welcome scientific exchange and research collaboration.</p></section><section class="shell contact-layout"><div><span class="mono yellow-text" data-en="RESEARCH CONTACT" data-pt="CONTATO CIENTÍFICO">RESEARCH CONTACT</span><h2>Prof. Dr. Filipe Camargo Dalmatti Alves Lima</h2><p>Instituto Federal de São Paulo (IFSP)<br />Campus Matão · São Paulo · Brasil</p><a class="contact-email" href="mailto:fdlima@ifsp.edu.br">fdlima@ifsp.edu.br ↗</a><br /><a class="contact-email" href="https://linktr.ee/filipe.lima" target="_blank" rel="noopener noreferrer">linktr.ee/filipe.lima ↗</a></div><div class="contact-note"><div class="big-asterisk">✳</div><p data-en="This public concept preview remains a work in progress. The intended institutional address, konolab.mto.ifsp.edu.br, is still subject to IFSP approval." data-pt="Esta prévia conceitual pública continua em desenvolvimento. O endereço institucional pretendido, konolab.mto.ifsp.edu.br, ainda depende de autorização do IFSP.">This public concept preview remains a work in progress. The intended institutional address, konolab.mto.ifsp.edu.br, is still subject to IFSP approval.</p></div></section></div>
+    <div class="page" data-page="contact" hidden><section class="subhero shell"><span class="section-marker"><span class="square purple"></span> 05 / <span data-en="CONTACT" data-pt="CONTATO">CONTACT</span></span><h1 data-en="Let's ask better questions together." data-pt="Vamos fazer perguntas melhores juntos.">Let's ask better questions together.</h1><p data-en="We welcome scientific exchange and research collaboration." data-pt="Valorizamos o intercâmbio científico e as colaborações em pesquisa.">We welcome scientific exchange and research collaboration.</p></section><section class="shell contact-layout"><div><span class="mono yellow-text" data-en="RESEARCH CONTACT" data-pt="CONTATO CIENTÍFICO">RESEARCH CONTACT</span><h2>Prof. Dr. Filipe Camargo Dalmatti Alves Lima</h2><div class="contact-affiliation">
+        <img class="contact-ifsp-logo" src="./assets/ifsp_branco_vertical_matao.svg" width="260" height="318" loading="lazy" decoding="async" alt="Instituto Federal de São Paulo, Campus Matão" />
+        <div class="contact-affiliation-copy">
+          <span class="mono yellow-text" data-en="CURRENT INSTITUTIONAL AFFILIATION" data-pt="AFILIAÇÃO INSTITUCIONAL ATUAL">CURRENT INSTITUTIONAL AFFILIATION</span>
+          <p>Instituto Federal de São Paulo (IFSP)<br />Campus Matão · São Paulo · Brasil</p>
+        </div>
+      </div><a class="contact-email" href="mailto:fdlima@ifsp.edu.br">fdlima@ifsp.edu.br ↗</a><br /><a class="contact-email" href="https://linktr.ee/filipe.lima" target="_blank" rel="noopener noreferrer">linktr.ee/filipe.lima ↗</a></div><div class="contact-note contact-collab">
+        <span class="mono yellow-text" data-en="SCIENTIFIC COLLABORATION" data-pt="COLABORAÇÃO CIENTÍFICA">SCIENTIFIC COLLABORATION</span>
+        <h3 data-en="Good science starts with a question." data-pt="A boa ciência começa com uma pergunta.">Good science starts with a question.</h3>
+        <p data-en="Have a challenge in computational chemistry, molecular modeling or materials science? Let's explore it together." data-pt="Tem um desafio em química computacional, modelagem molecular ou ciência de materiais? Vamos investigá-lo juntos.">Have a challenge in computational chemistry, molecular modeling or materials science? Let's explore it together.</p>
+        <a class="contact-collab-action" href="mailto:fdlima@ifsp.edu.br"><span data-en="START A CONVERSATION" data-pt="INICIAR UMA CONVERSA">START A CONVERSATION</span></a>
+      </div></section></div>
   </main>
-  <footer class="site-footer"><div class="shell footer-grid"><div><a href="#home" class="footer-logo">Kono<span>Lab</span></a><p>Knowledge-Oriented Numerical Observation Laboratory</p></div><div class="footer-links"><a href="#about" data-en="About KonoLab" data-pt="O KonoLab">About KonoLab</a><a href="#research" data-en="Research" data-pt="Pesquisa">Research</a><a href="#people" data-en="People" data-pt="Equipe">People</a><a href="#publications" data-en="Publications" data-pt="Publicações">Publications</a><a href="#contact" data-en="Contact" data-pt="Contato">Contact</a></div><div class="footer-end"><span>IFSP · MATÃO · BRAZIL</span><small data-en="Concept preview · 2026" data-pt="Prévia conceitual · 2026">Concept preview · 2026</small></div></div><div class="footer-stripe"><span></span><span></span><span></span><span></span><span></span></div></footer>
+  <footer class="site-footer"><div class="shell footer-grid"><div><a href="#home" class="footer-logo">Kono<span>Lab</span></a><p>Knowledge-Oriented Numerical Observation Laboratory</p></div><div class="footer-links"><a href="#about" data-en="About KonoLab" data-pt="O KonoLab">About KonoLab</a><a href="#research" data-en="Research" data-pt="Pesquisa">Research</a><a href="#people" data-en="People" data-pt="Equipe">People</a><a href="#publications" data-en="Publications" data-pt="Publicações">Publications</a><a href="#contact" data-en="Contact" data-pt="Contato">Contact</a></div><div class="footer-end"><span>IFSP · MATÃO · BRAZIL</span><small>© 2026 KonoLab</small></div></div><div class="footer-stripe"><span></span><span></span><span></span><span></span><span></span></div></footer>
 </body>
 </html>

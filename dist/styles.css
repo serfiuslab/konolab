@@ -757,3 +757,36 @@
 @media(max-width:1100px){.featured-covers-head{display:block}.featured-covers-head>.section-marker{display:block;margin-bottom:18px;padding-top:0;max-width:none}.featured-covers-grid{gap:14px}.featured-cover-details{padding:18px}.featured-cover-details h3{font-size:27px}}
 @media(max-width:850px){.featured-covers-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.featured-covers{padding:52px 0 60px}.featured-covers-intro h2{font-size:clamp(41px,10.5vw,58px)}.featured-covers-grid{grid-template-columns:1fr;gap:16px}.featured-cover-art{height:218px}.featured-cover-art img{max-height:194px}.featured-cover-details{padding:20px}.featured-cover-details h3{font-size:30px}.featured-cover-story{font-size:15px}}
+
+/* IFSP INSTITUTIONAL AFFILIATION — visual acknowledgment, independent KonoLab identity */
+.header-identity{display:flex;align-items:center;gap:15px;flex:0 0 auto;min-width:0}
+.header-institution-divider{display:block;height:37px;width:1px;background:#3c3f42;flex:0 0 1px}
+.ifsp-header-logo{display:block;width:67px;height:58px;object-fit:contain;flex:0 0 auto;opacity:.93}
+.infra-host{display:flex;align-items:center;gap:34px;background:#17191e;border:1px solid #373b41;border-left:3px solid var(--yellow);padding:24px 34px;margin-bottom:32px}
+.infra-host-logo{display:flex;align-items:center;justify-content:center;flex:0 0 225px;padding:0 22px 0 0;border-right:1px solid #383a40}
+.infra-host-logo img{display:block;width:100%;max-width:204px;height:auto;object-fit:contain}
+.infra-host-copy{min-width:0}
+.infra-host-copy .mono{font-size:12px;line-height:1.5;letter-spacing:.09em}
+.infra-host-copy p{font-size:16px;line-height:1.6;color:#c7c9cd;max-width:770px;margin:9px 0 0}
+.infra-host+.infra-overview{padding-top:0}
+.contact-affiliation{display:flex;align-items:center;gap:26px;padding:23px 0;border-top:1px solid #32363a;border-bottom:1px solid #32363a;margin:26px 0 8px}
+.contact-ifsp-logo{display:block;width:116px;max-width:33%;height:auto;flex:0 0 auto;object-fit:contain}
+.contact-affiliation-copy{min-width:0}
+.contact-affiliation-copy .mono{font-size:11px;line-height:1.5;letter-spacing:.075em}
+.contact-affiliation-copy p{margin:11px 0 0!important;font-size:15px!important;line-height:1.6!important}
+@media(max-width:1120px){.header-identity{gap:11px}.ifsp-header-logo{width:58px;height:50px}.header-institution-divider{height:32px}}
+@media(max-width:700px){.infra-host{gap:18px;padding:22px 20px}.infra-host-logo{flex-basis:145px;padding-right:15px}.infra-host-copy p{font-size:14px}.contact-affiliation{gap:18px}.contact-ifsp-logo{width:100px}}
+@media(max-width:580px){.header-identity{gap:9px}.ifsp-header-logo{width:51px;height:44px}.header-institution-divider{height:28px}.infra-host{flex-direction:column;align-items:flex-start;gap:14px}.infra-host-logo{flex:0 0 auto;border-right:0;border-bottom:1px solid #383a40;padding:0 0 13px;width:100%;justify-content:flex-start}.infra-host-logo img{max-width:200px}.contact-ifsp-logo{width:94px}.contact-affiliation{gap:16px}}
+@media(max-width:390px){.ifsp-header-logo{width:43px;height:37px}.header-identity{gap:7px}.header-institution-divider{height:24px}.contact-ifsp-logo{width:80px}}
+
+/* FINISHED CONTACT EXPERIENCE */
+.contact-layout{gap:8%;grid-template-columns:minmax(0,1.1fr) minmax(0,.85fr)}
+.contact-collab{min-height:390px;position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;overflow:hidden;background:radial-gradient(ellipse at 100% 0,rgba(248,201,40,.11),transparent 62%),linear-gradient(140deg,#1b1d22,#121418);border:1px solid #343940;border-top:2px solid var(--yellow);padding:42px}
+.contact-collab::before{content:"";position:absolute;top:27px;right:27px;width:14px;height:14px;border-top:2px solid var(--yellow);border-right:2px solid var(--yellow);opacity:.8}
+.contact-collab>.mono{font-size:11px;line-height:1.5;letter-spacing:.12em}
+.contact-collab h3{font:400 clamp(34px,3vw,45px)/1.06 "Instrument Serif",Georgia,serif;letter-spacing:-.022em;margin:28px 0 20px;max-width:430px;color:#f5f2ea}
+.contact-collab p{font-size:15px;line-height:1.75;color:#b7bdc5;margin:0 0 28px}
+.contact-collab-action{display:inline-flex;align-items:center;justify-content:center;border:1px solid #70612b;background:rgba(248,201,40,.08);padding:13px 17px;color:var(--yellow);font:11px "DM Mono",monospace;letter-spacing:.07em;transition:background .2s,border-color .2s}
+.contact-collab-action:hover,.contact-collab-action:focus-visible{background:rgba(248,201,40,.18);border-color:var(--yellow)}
+@media(max-width:820px){.contact-layout{grid-template-columns:1fr;gap:28px}.contact-collab{min-height:0;padding:34px}.contact-collab h3{font-size:40px}}
+@media(max-width:500px){.contact-collab{padding:28px}.contact-collab h3{font-size:36px}}
