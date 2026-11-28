@@ -712,3 +712,21 @@
 @media(max-width:980px){.pub-trends-heading{align-items:start;flex-direction:column}.pub-trend-tabs{width:100%}}
 @media(max-width:650px){.pub-trends{margin-bottom:70px}.pub-trends-heading{padding:27px 19px 25px;gap:21px}.pub-trends-heading h2{font-size:46px}.pub-trends-heading p{font-size:15px}.pub-trend-tabs button{flex:1;padding:11px 9px;font-size:12px}.pub-trend-panel{padding:23px 18px 22px}.pub-trend-chart{min-width:630px}.pub-trend-scroll{margin-right:-10px}.pub-trend-topline strong{font-size:43px}.pub-trend-bottom>span{white-space:normal}}
 @media(prefers-reduced-motion:reduce){.pub-trend-bar,.pub-trend-chart.is-inview .pub-trend-bar{animation:none;transform:scaleY(1);transition:none}}
+
+/* Infrastructure inventory: physical and KVM systems */
+.infra-overview{display:flex;gap:38px;padding-top:0;padding-bottom:30px;border-bottom:1px solid #30343a;margin-bottom:24px}
+.infra-stat{display:flex;align-items:baseline;gap:12px}
+.infra-stat strong{font-family:"Instrument Serif",serif;font-size:42px;line-height:1;color:var(--yellow);font-weight:400}
+.infra-stat span{font-size:13px;color:#b6b9bd;letter-spacing:.01em}
+.infra-machines .machine{min-height:0;padding:34px 36px 38px}
+.infra-machines .machine h2{font-size:clamp(42px,4.5vw,62px);line-height:1.05;margin:23px 0 30px;overflow-wrap:anywhere}
+.infra-machines .machine .mono{display:inline-block;padding-right:20px;letter-spacing:.08em;font-size:11px}
+.machine-specs{display:grid;gap:0;margin:0}
+.machine-specs>div{display:grid;grid-template-columns:126px minmax(0,1fr);gap:14px;border-top:1px solid #2e3136;padding:15px 0;align-items:start}
+.machine-specs dt{font-size:12px;line-height:1.5;color:#aeb3b9;font-weight:500}
+.machine-specs dd{margin:0;font-size:15px;line-height:1.5;color:#f1f0ed;overflow-wrap:anywhere}
+.machine-specs dd span{display:block;color:#b7b9be;font-size:13px;margin-top:3px}
+.infra-method-note{margin-top:14px}
+.infra-method-note .demo-label{white-space:nowrap}
+@media(max-width:1050px){.machine-specs>div{grid-template-columns:1fr;gap:4px}.infra-machines .machine{padding:30px}}
+@media(max-width:580px){.infra-overview{gap:23px;flex-wrap:wrap}.infra-stat strong{font-size:34px}.infra-stat span{font-size:12px}.infra-machines .machine h2{font-size:47px}.machine-specs>div{grid-template-columns:1fr}.machine-specs dd{font-size:15px}}
