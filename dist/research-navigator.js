@@ -177,13 +177,31 @@
     });
   });
 
-  // Links from the home-page illustrations and the publication tags open
-  // the relevant line, instead of landing on an undifferentiated research page.
+  // Every home card carries a shareable ?line=...#research URL.
+  // Keep the selected direction in sync and bring its content into view after
+  // the main router finishes the route change.
+  function jumpToLine(key) {
+    const direction = directions.find(item => item.key === key);
+    const toolbar = direction && document.getElementById(direction.panel)?.querySelector('.research-line-toolbar');
+    toolbar?.scrollIntoView({ behavior: 'instant', block: 'start' });
+  }
+
+  let pendingHomeJump = null;
   const homeCards = [...document.querySelectorAll('.home-research .research-card')];
-  homeCards.forEach((link, index) => link.addEventListener('click', () => {
+  homeCards.forEach((link, index) => link.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const item = directions[index];
-    if (item) activate(item.key, { updateUrl: true, scroll: !page.hidden });
+    if (!item) return;
+    pendingHomeJump = item.key;
+    activate(item.key, { updateUrl: true });
   }));
+  window.addEventListener('hashchange', () => {
+    const target = pendingHomeJump;
+    pendingHomeJump = null;
+    if (target && window.location.hash.toLowerCase() === '#research') {
+      requestAnimationFrame(() => jumpToLine(target));
+    }
+  });
   document.addEventListener('click', event => {
     const tag = event.target.closest('a.pub-research-tag');
     if (!tag) return;
@@ -193,5 +211,9 @@
 
   window.addEventListener('konolab:language', translateControls);
   translateControls();
-  activate(new URLSearchParams(window.location.search).get('line') || 'redox');
+  const initialLine = new URLSearchParams(window.location.search).get('line');
+  activate(initialLine || 'redox');
+  if (initialLine && window.location.hash.toLowerCase() === '#research') {
+    requestAnimationFrame(() => jumpToLine(activeKey));
+  }
 })();
