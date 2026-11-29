@@ -793,3 +793,22 @@
 
 /* Featured investigator portrait; independent of the illustrated team atlas. */
 .leader-card img.leader-portrait{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center;background:#111318;border:1px solid #292b34}
+
+/* Round 1 · clearer first-screen positioning and faster access to research */
+.hero-logo{width:min(820px,78vw);margin-top:5px}
+.hero-manifesto{margin:-8px 0 9px}
+.hero-positioning{max-width:730px;margin:0 0 22px;color:#e0e1e4;text-align:center;font:400 clamp(14px,1.25vw,17px)/1.55 "DM Sans",Inter,system-ui,sans-serif;letter-spacing:0}
+.page[data-page="research"] .research-subhero{padding-bottom:14px}
+.page[data-page="research"] .research-chooser{padding-top:42px}
+@media(max-width:850px){
+  .hero-logo{width:min(690px,90vw);margin-top:30px}
+  .hero-positioning{max-width:610px;margin-bottom:20px;padding-inline:7px}
+}
+@media(max-width:580px){
+  .hero,.hero-inner{min-height:695px}
+  .hero-logo{width:calc(100% + 10px);margin-top:28px}
+  .hero-manifesto{margin:8px 0 9px}
+  .hero-positioning{font-size:14px;line-height:1.45;max-width:330px;margin:0 0 15px}
+  .hero-actions{gap:16px}
+  .page[data-page="research"] .research-chooser{padding-top:25px}
+}
