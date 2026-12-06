@@ -812,3 +812,6 @@
   .hero-actions{gap:16px}
   .page[data-page="research"] .research-chooser{padding-top:25px}
 }
+
+/* Photographic team portraits share the existing square card geometry. */
+.team-card .team-portrait{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center;background:#16171b}
