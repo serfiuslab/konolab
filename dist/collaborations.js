@@ -11,7 +11,7 @@
     { name: "Felipe Passini", coSupervision: true },
     { name: "Maria Laura Maffei" },
     { name: "Íris Eduarda Forcel Roncada" },
-    { name: "Luana Cristina Italiano Faria", id: "https://openalex.org/A5103118991", confirmedByFilipe: true }
+    { name: "Luana Cristina Italiano Faria", id: "https://openalex.org/A5103118991", confirmedByFilipe: true, graduatedAndLeftYear: 2020 }
   ];
 
   const byId = id => document.getElementById(id);
@@ -20,6 +20,7 @@
   const count = n => t(`${n} joint ${n === 1 ? "work" : "works"}`,
     `${n} ${n === 1 ? "trabalho" : "trabalhos"} em conjunto`);
   const mentorship = () => t("Undergraduate mentoring", "Orientação de IC");
+  const formerMentee = () => t("Former undergraduate research mentee", "Ex-aluna de iniciação científica");
   const namespace = "http://www.w3.org/2000/svg";
   let map;
   let mapRequested = false;
@@ -219,6 +220,13 @@
       const note = element("p", `${label} · `);
       note.append(evidence);
       target.append(note);
+      if (entry.mentor.graduatedAndLeftYear) {
+        const year = entry.mentor.graduatedAndLeftYear;
+        target.append(element("p", t(
+          `Former undergraduate research mentee. Graduated and left the group in ${year}.`,
+          `Ex-aluna de iniciação científica. Formou-se e deixou o grupo em ${year}.`
+        )));
+      }
     }
 
     if (!entry.works.size) {
@@ -271,7 +279,8 @@
     view.entries = new Map(entries.map(entry => [entry.id, entry]));
     if (!view.entries.has(view.selected)) view.selected = null;
     view.choices.replaceChildren(...entries.map(entry => {
-      const label = entry.mentor ? `${entry.name} · ${mentorship()}` : `${entry.name} · ${workCount(entry, view)}`;
+      const role = entry.mentor?.graduatedAndLeftYear ? formerMentee() : mentorship();
+      const label = entry.mentor ? `${entry.name} · ${role}` : `${entry.name} · ${workCount(entry, view)}`;
       const button = element("button", label);
       button.type = "button";
       button.dataset.entry = entry.id;
