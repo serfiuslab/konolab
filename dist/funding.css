@@ -24,9 +24,9 @@
   object-fit: contain;
 }
 
-.funding-logo-text strong {
-  margin: 0;
-  color: #151619;
+.funding-logo-dark {
+  background: #08090b;
+  border: 1px solid var(--line);
 }
 
 .funding-card:focus-visible {
