@@ -12,7 +12,9 @@
   <link rel="stylesheet" href="./styles.css?rev=team-portraits-2026-12-06" />
   <script defer src="./app.js"></script>
   <script defer src="./research-navigator.js?rev=ui-clarity-round1-2026-11-29"></script>
-  <script defer src="./publications.js?rev=openalex-daily-1"></script>
+  <link rel="stylesheet" href="./collaborations.css" />
+  <script defer src="./collaborations.js"></script>
+  <script defer src="./publications.js?rev=collaborations-1"></script>
   <script defer src="./redox-embed.js"></script>
   <script defer src="./active-sites-embed.js"></script>
   <script defer src="./multiscale-embed.js"></script>
@@ -618,6 +620,61 @@
             </div>
             <div class="pub-trend-bottom"><p id="pub-trend-note" aria-live="polite"></p><span id="pub-trend-date"></span></div>
           </div>
+        </section>
+        <section class="collaboration-section" id="observatory" aria-labelledby="observatory-title">
+          <h2 id="observatory-title" data-en="KonoLab Scientific Observatory" data-pt="Observatório Científico KonoLab">KonoLab Scientific Observatory</h2>
+          <p data-en="Explore Filipe Camargo Dalmatti Alves Lima’s coauthors with Brazilian affiliations and his undergraduate research mentees. Historical mentoring records are incomplete." data-pt="Explore as coautorias de Filipe Camargo Dalmatti Alves Lima com afiliação brasileira e as orientações de iniciação científica. A lista de orientações ainda tem lacunas históricas.">Explore Filipe Camargo Dalmatti Alves Lima’s coauthors with Brazilian affiliations and his undergraduate research mentees. Historical mentoring records are incomplete.</p>
+          <div class="collaboration-filters">
+            <label><span data-en="From year" data-pt="Ano inicial">From year</span><select id="observatory-from" disabled></select></label>
+            <label><span data-en="Through year" data-pt="Ano final">Through year</span><select id="observatory-to" disabled></select></label>
+            <label><span data-en="Research topic" data-pt="Tema de pesquisa">Research topic</span><select id="observatory-topic" disabled></select></label>
+            <label><span data-en="Minimum joint papers" data-pt="Mínimo de trabalhos em conjunto">Minimum joint papers</span><select id="observatory-minimum" disabled></select></label>
+          </div>
+          <p id="observatory-status" class="collaboration-status" role="status"></p>
+          <div class="collaboration-layout">
+            <div>
+              <div id="observatory-graphic" class="collaboration-graphic"></div>
+              <p class="collaboration-legend"><span data-en="● Filipe · solid: coauthorship · dashed: undergraduate mentoring" data-pt="● Filipe · linha sólida: coautoria · linha tracejada: orientação de IC">● Filipe · solid: coauthorship · dashed: undergraduate mentoring</span></p>
+              <div id="observatory-choices" class="collaboration-choices"></div>
+            </div>
+            <div class="collaboration-details" id="observatory-details" role="region" aria-labelledby="observatory-details-title" tabindex="0">
+              <h3 id="observatory-details-title" data-en="Collaboration evidence" data-pt="Evidências da colaboração">Collaboration evidence</h3>
+              <div id="observatory-evidence" aria-live="polite"></div>
+            </div>
+          </div>
+          <details class="collaboration-method">
+            <summary data-en="Data and methodology" data-pt="Dados e metodologia">Data and methodology</summary>
+            <p data-en="OpenAlex works are matched to Filipe’s ORCID and counted once per normalized DOI, excluding the known superseded SSRN version. Coauthors are identified by OpenAlex ID and qualify with at least two joint works with a Brazilian affiliation on the publication. Filters use catalog years and curated KonoLab research lines. Confirmed mentees stay visible under all filters, including co-supervision. The roster comes from the team page and Filipe’s records and has gaps in historical coverage. Only verified OpenAlex identities are linked to mentees." data-pt="Os trabalhos são associados ao ORCID de Filipe via OpenAlex e contados uma vez por DOI normalizado, com exclusão da versão SSRN identificada como substituída. As coautorias são identificadas pelo ID OpenAlex e entram com pelo menos dois trabalhos com afiliação brasileira na publicação. Os filtros usam o ano do catálogo e as linhas de pesquisa do KonoLab. As orientações confirmadas continuam visíveis com qualquer filtro, incluindo coorientações. A lista vem da página da equipe e dos registros informados por Filipe e tem lacunas históricas. Apenas perfis OpenAlex verificados são vinculados às orientações.">OpenAlex works are matched to Filipe’s ORCID and counted once per normalized DOI, excluding the known superseded SSRN version. Coauthors are identified by OpenAlex ID and qualify with at least two joint works with a Brazilian affiliation on the publication. Filters use catalog years and curated KonoLab research lines. Confirmed mentees stay visible under all filters, including co-supervision. The roster comes from the team page and Filipe’s records and has gaps in historical coverage. Only verified OpenAlex identities are linked to mentees.</p>
+            <a href="#people"><span data-en="Undergraduate research team" data-pt="Equipe de iniciação científica">Undergraduate research team</span></a>
+            · <a href="https://openalex.org/authors/orcid:0000-0001-7062-5450">OpenAlex ↗</a>
+          </details>
+        </section>
+        <section class="collaboration-section" id="global-collaborations" aria-labelledby="global-collaborations-title">
+          <h2 id="global-collaborations-title" data-en="KonoLab Global" data-pt="KonoLab Global">KonoLab Global</h2>
+          <p data-en="Explore international coauthorship by country and trace each connection back to its publications." data-pt="Explore as coautorias internacionais por país e consulte as publicações que fundamentam cada conexão.">Explore international coauthorship by country and trace each connection back to its publications.</p>
+          <div class="collaboration-filters">
+            <label><span data-en="From year" data-pt="Ano inicial">From year</span><select id="global-collaborations-from" disabled></select></label>
+            <label><span data-en="Through year" data-pt="Ano final">Through year</span><select id="global-collaborations-to" disabled></select></label>
+            <label><span data-en="Research topic" data-pt="Tema de pesquisa">Research topic</span><select id="global-collaborations-topic" disabled></select></label>
+          </div>
+          <p id="global-collaborations-status" class="collaboration-status" role="status"></p>
+          <div class="collaboration-layout">
+            <div>
+              <div id="global-collaborations-graphic" class="collaboration-graphic"></div>
+              <p class="collaboration-legend"><span data-en="● Matão, Brazil · partner markers scale with joint publications" data-pt="● Matão, Brasil · o tamanho dos marcadores indica o volume de publicações em conjunto">● Matão, Brazil · partner markers scale with joint publications</span></p>
+              <div id="global-collaborations-choices" class="collaboration-choices"></div>
+            </div>
+            <div class="collaboration-details" id="global-collaborations-details" role="region" aria-labelledby="global-collaborations-details-title" tabindex="0">
+              <h3 id="global-collaborations-details-title" data-en="Collaboration evidence" data-pt="Evidências da colaboração">Collaboration evidence</h3>
+              <div id="global-collaborations-evidence" aria-live="polite"></div>
+            </div>
+          </div>
+          <details class="collaboration-method">
+            <summary data-en="Data and methodology" data-pt="Dados e metodologia">Data and methodology</summary>
+            <p data-en="Matão (IFSP) is the present-day reference point. Countries and institutions come from each coauthor’s affiliation on the publication in OpenAlex, which can be incomplete. Records without reported countries do not add a connection. Each normalized DOI counts once per country, even with several coauthors or institutions there. A multi-country work may appear in several countries. The known superseded SSRN version is excluded. Country markers are approximate. Filters use catalog years and curated KonoLab research lines." data-pt="Matão (IFSP) é o ponto de referência atual. Os países e instituições vêm da afiliação de cada coautor na publicação, conforme o OpenAlex, que pode ter dados incompletos. Registros sem país informado não geram conexões. Cada DOI normalizado conta uma vez por país, mesmo quando há vários coautores ou instituições nele. Um trabalho pode aparecer em vários países. A versão SSRN identificada como substituída é excluída. Os marcadores dos países são aproximados. Os filtros usam o ano do catálogo e as linhas de pesquisa do KonoLab.">Matão (IFSP) is the present-day reference point. Countries and institutions come from each coauthor’s affiliation on the publication in OpenAlex, which can be incomplete. Records without reported countries do not add a connection. Each normalized DOI counts once per country, even with several coauthors or institutions there. A multi-country work may appear in several countries. The known superseded SSRN version is excluded. Country markers are approximate. Filters use catalog years and curated KonoLab research lines.</p>
+            <a href="https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/">Natural Earth</a>
+            · <a href="https://openalex.org/authors/orcid:0000-0001-7062-5450">OpenAlex ↗</a>
+          </details>
         </section>
         <div class="pub-section-title"><div><span class="section-marker"><span class="square yellow"></span> <span data-en="BIBLIOGRAPHY" data-pt="BIBLIOGRAFIA">BIBLIOGRAPHY</span></span><h2 data-en="The publication archive." data-pt="Nosso acervo científico.">The publication archive.</h2></div><span class="pub-record-summary" id="pub-record-summary">ORCID / OPENALEX</span></div>
         <div class="pub-toolbar"><label for="pub-search" class="sr-only" data-en="Search publications" data-pt="Pesquisar publicações">Search publications</label><input id="pub-search" type="search" autocomplete="off" placeholder="Search title, journal or DOI" data-placeholder-en="Search title, journal or DOI" data-placeholder-pt="Busque por título, periódico ou DOI"/><label for="pub-year" class="sr-only" data-en="Filter by year" data-pt="Filtrar por ano">Filter by year</label><select id="pub-year"><option value="all" data-en="All years" data-pt="Todos os anos">All years</option></select></div>

@@ -1,0 +1,70 @@
+.collaboration-section {
+  margin: 0 0 clamp(64px, 9vw, 110px);
+  padding-top: clamp(24px, 4vw, 44px);
+  border-top: 1px solid var(--line);
+}
+.collaboration-section h2 {
+  margin: 0;
+  font: 400 clamp(36px, 6vw, 68px)/1.08 "Instrument Serif", Georgia, serif;
+}
+.collaboration-section > p, .collaboration-method p { color: var(--muted); max-width: 76ch; }
+.collaboration-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+.collaboration-filters label { min-width: 0; font-size: .92rem; }
+.collaboration-filters select, .collaboration-choices button {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font: inherit;
+}
+.collaboration-filters select { display: block; margin-top: 5px; color-scheme: dark; }
+.collaboration-section :focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
+.collaboration-status, .collaboration-legend { color: var(--muted); font-size: .87rem; }
+.collaboration-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+}
+.collaboration-graphic, .collaboration-details {
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+.collaboration-graphic:empty { display: none; }
+.collaboration-graphic svg { display: block; width: 100%; height: auto; }
+.collaboration-graphic .land { fill: #292c31; stroke: #565963; stroke-width: .45; }
+.collaboration-graphic .connection { stroke: var(--yellow); opacity: .46; fill: none; }
+.collaboration-graphic .mentor-line { stroke: #ddd; stroke-dasharray: 4 4; }
+.collaboration-graphic .marker { fill: var(--yellow); stroke: var(--bg); stroke-width: 1.5; }
+.collaboration-graphic .selected { stroke: white; stroke-width: 2.5; }
+.collaboration-graphic .mentee { fill: var(--text); }
+.collaboration-graphic .hit { cursor: pointer; fill: transparent; }
+.collaboration-graphic text { fill: var(--text); font: 600 12px "DM Sans", sans-serif; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; pointer-events: none; }
+.collaboration-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  gap: 8px;
+  max-height: 245px;
+  padding: 4px;
+  overflow: auto;
+}
+.collaboration-choices button { cursor: pointer; text-align: left; overflow-wrap: anywhere; }
+.collaboration-choices button:hover, .collaboration-choices button[aria-pressed="true"] { border-color: var(--yellow); color: var(--yellow); }
+.collaboration-details { padding: clamp(14px, 3vw, 24px); max-height: 625px; overflow: auto; overflow-wrap: anywhere; }
+.collaboration-details h3, .collaboration-details h4 { margin: 0 0 12px; }
+.collaboration-details li + li { margin-top: 10px; }
+.collaboration-details ul { padding-inline-start: 20px; }
+.collaboration-details a, .collaboration-method a { color: var(--yellow); text-decoration: underline; }
+.collaboration-details small { display: block; color: var(--muted); }
+.collaboration-method { margin-top: 20px; }
+.collaboration-method summary { cursor: pointer; padding: 10px 0; color: var(--yellow); }
+@media (max-width: 800px) {
+  .collaboration-layout { grid-template-columns: minmax(0, 1fr); }
+}

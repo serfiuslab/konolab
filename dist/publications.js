@@ -274,8 +274,8 @@
     byId("home-pub-count").textContent = formatNumber(publications.length);
     setTranslatedText(byId("pub-updated"), `Last update: ${formatDate(sourceTimestamp)}`, `Última atualização: ${formatDate(sourceTimestamp)}`);
     setTranslatedText(byId("pub-sync-state"),
-      sourceKind === "daily" ? "OpenAlex · daily update via GitHub Actions" : "Verified bibliography · last available snapshot",
-      sourceKind === "daily" ? "OpenAlex · atualização diária pelo GitHub Actions" : "Bibliografia verificada · último catálogo disponível");
+      sourceKind === "daily" ? "OpenAlex · daily update via GitHub Actions" : "Bibliography · last available snapshot",
+      sourceKind === "daily" ? "OpenAlex · atualização diária pelo GitHub Actions" : "Bibliografia · último catálogo disponível");
   }
 
   function renderTrend() {
@@ -395,22 +395,44 @@
       setTranslatedText(byId("pub-sync-state"), "Publication snapshot unavailable", "Catálogo inicial indisponível");
     }
 
+    for (const file of ["openalex-daily.json", "openalex-snapshot.json"]) {
+      try {
+        await loadOpenAlex(file);
+        break;
+      } catch (_) {
+        // Try the checked-in OpenAlex snapshot before retaining the editorial catalog alone.
+      }
+    }
+  }
+
+  async function loadOpenAlex(file) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 16000);
     try {
-      const response = await fetch("./openalex-daily.json", { signal: controller.signal, cache: "no-cache" });
-      if (!response.ok) throw new Error(`Daily data status ${response.status}`);
+      const response = await fetch(`./${file}`, { signal: controller.signal, cache: "no-cache" });
+      if (!response.ok) throw new Error(`OpenAlex data status ${response.status}`);
       const payload = await response.json();
-      if (payload.orcid !== ORCID || !Array.isArray(payload.records) || payload.records.length < 10 ||
-          !Array.isArray(payload.annual_citations) || !payload.annual_citations.length || !payload.fetched_at) {
-        throw new Error("Invalid daily OpenAlex bundle");
+      if (payload.schema_version !== 2 || payload.orcid !== ORCID ||
+          !Array.isArray(payload.records) || payload.records.length < 10 ||
+          !payload.records.every(record => Array.isArray(record.coauthors)) ||
+          !Array.isArray(payload.annual_citations) || !payload.annual_citations.length ||
+          !Number.isFinite(Date.parse(payload.fetched_at))) {
+        throw new Error("Invalid OpenAlex bundle");
       }
+      const source = file === "openalex-daily.json" && !payload.snapshot_fallback ? "daily" : "openalex-snapshot";
       annualCitations = payload.annual_citations.filter(row => Number.isInteger(row.year) &&
         Number.isInteger(row.citations) && row.citations >= 0).sort((a, b) => a.year - b.year);
-      // The manually verified snapshot fills gaps not yet indexed by OpenAlex.
-      loadRecords([...payload.records, ...snapshotRecords], payload.fetched_at, "daily");
-    } catch (_) {
-      // Deliberately retain the dated, reviewed snapshot without inventing numbers.
+      loadRecords([...payload.records, ...snapshotRecords], payload.fetched_at, source);
+
+      const rawByDoi = new Map(payload.records.map(record => [doiKey(record.doi), record]));
+      const papers = uniqueSorted(payload.records).map(paper => ({
+        ...paper,
+        topics: RESEARCH_LINE_ASSIGNMENTS.get(paper.doi) || [],
+        coauthors: rawByDoi.get(paper.doi).coauthors
+      }));
+      window.dispatchEvent(new CustomEvent("konolab:collaboration-data", {
+        detail: { papers, topics: RESEARCH_LINE_METADATA, timestamp: payload.fetched_at, source }
+      }));
     } finally {
       clearTimeout(timeout);
     }

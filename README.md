@@ -18,8 +18,10 @@ Before each deployment, `scripts/update_openalex.py` fetches Filipe's OpenAlex
 author profile and DOI-bearing works matched by ORCID `0000-0001-7062-5450`.
 It produces `dist/openalex-daily.json` inside the deployed Pages artifact.
 Neither an API key nor any Python dependencies are required at this scale.
-If the fetch fails, the workflow fails instead of silently publishing a
-fabricated or incomplete refresh; the previously deployed site remains online.
+If the fetch or validation fails, the script validates and serves the dated
+`dist/openalex-snapshot.json`. The workflow fails if that fallback is invalid.
+Refresh the repository fallback with
+`python3 scripts/update_openalex.py --refresh-snapshot` after a successful fetch.
 
 The public `dist/publications.js` uses the daily data first and merges it with
 the editorially reviewed `dist/publications-snapshot.json` for papers not yet
@@ -32,6 +34,22 @@ bibliography. The citation chart uses the author's OpenAlex `counts_by_year`
 (citations received per calendar year, coverage starting in 2012), which may
 include additional works and will **not** equal Google Scholar figures. The
 Google Scholar indicators remain a dated, researcher-provided snapshot.
+
+## Collaboration views
+
+The publications page shows journal covers, personal indicators and charts,
+the national observatory, KonoLab Global, and the catalog in that order.
+Both collaboration views use coauthor IDs and affiliations on the OpenAlex
+work record. The catalog's editorial DOI, year, and topic rules also apply.
+Catalog-only papers without OpenAlex authorship evidence do not generate edges.
+KonoLab Global counts a DOI once per country and uses Matão as the present-day
+reference. The basemap uses public-domain Natural Earth 1:110m data.
+
+Maintain the manually checked IC roster in `dist/collaborations.js`.
+Include current and former students with confirmed evidence, including
+co-supervision. Keep a mentee visible independently of the publication
+filters and associate an OpenAlex ID only after checking the person's
+identity. Historical records are incomplete.
 
 ## Planned institutional domain
 
