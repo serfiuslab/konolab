@@ -38,7 +38,7 @@ Google Scholar indicators remain a dated, researcher-provided snapshot.
 ## Collaboration views
 
 The publications page shows journal covers, personal indicators and charts,
-the national observatory, KonoLab Global, and the catalog in that order.
+KonoLab Global, the catalog, graphical abstracts, and the national observatory.
 Both collaboration views use coauthor IDs and affiliations on the OpenAlex
 work record. The catalog's editorial DOI, year, and topic rules also apply.
 Catalog-only papers without OpenAlex authorship evidence do not generate edges.
